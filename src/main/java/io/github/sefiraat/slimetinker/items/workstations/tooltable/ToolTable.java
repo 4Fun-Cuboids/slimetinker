@@ -145,12 +145,11 @@ public class ToolTable extends TickingMenuBlock {
         if (itemStack == null || !itemStack.hasItemMeta()) { // No item
             return false;
         }
-        if (!Pdc.hasString(itemStack.getItemMeta(), Keys.PART_CLASS.toString())) { // Not a part
-            return false;
+        String type = Pdc.getString(itemStack, Keys.PART_CLASS.toString());
+        if (type == null) {
+            type = Pdc.getString(itemStack.getItemMeta(), Keys.PART_CLASS.toString());
         }
-        String type = Pdc.getString(itemStack.getItemMeta(), Keys.PART_CLASS.toString());
-        assert type != null;
-        return type.equals(classType);
+        return classType.equals(type);
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
@@ -158,8 +157,31 @@ public class ToolTable extends TickingMenuBlock {
         if (itemStack == null || !itemStack.hasItemMeta()) { // No item
             return false;
         }
+        String partClass = Pdc.getString(itemStack, Keys.PART_CLASS.toString());
+        if (partClass == null) {
+            partClass = Pdc.getString(itemStack.getItemMeta(), Keys.PART_CLASS.toString());
+        }
+        if (Ids.BINDING.equals(partClass)) {
+            return true;
+        }
         String name = ItemUtils.getItemName(itemStack);
-        return name != null && name.startsWith("PART_BINDING_");
+        if (name != null && name.startsWith("PART_BINDING_")) {
+            return true;
+        }
+        String id = io.github.mooy1.infinitylib.common.StackUtils.getIdOrType(itemStack);
+        return id != null && id.startsWith("PART_BINDING_");
+    }
+
+    /** Debug line for craft failures: SF id + PART_CLASS/PART_MATERIAL/PART_TYPE from PDC. */
+    private static String describePart(ItemStack item) {
+        if (item == null) {
+            return "[empty]";
+        }
+        String id = io.github.mooy1.infinitylib.common.StackUtils.getIdOrType(item);
+        String partClass = Pdc.getString(item, Keys.PART_CLASS.toString());
+        String mat = Pdc.getString(item, Keys.PART_MATERIAL.toString());
+        String type = Pdc.getString(item, Keys.PART_TYPE.toString());
+        return "[id=" + id + " class=" + partClass + " mat=" + mat + " type=" + type + "]";
     }
 
     protected void craft(BlockMenu blockMenu, Player player) {
@@ -172,8 +194,14 @@ public class ToolTable extends TickingMenuBlock {
             player.sendMessage(ThemeUtils.ERROR + "Not all items present");
             return;
         }
-        if (!validateClass(head, Ids.HEAD) || !validateBinder(binding) || !validateClass(rod, Ids.ROD)) { // One or more items are not the correct part
+        boolean headOk = validateClass(head, Ids.HEAD);
+        boolean bindOk = validateBinder(binding);
+        boolean rodOk = validateClass(rod, Ids.ROD);
+        if (!headOk || !bindOk || !rodOk) {
             player.sendMessage(ThemeUtils.WARNING + "One or more items are either not Tinker's parts or in the wrong slot?");
+            player.sendMessage(ThemeUtils.WARNING + "Rod(left): " + (rodOk ? "OK" : "FAIL") + " " + describePart(rod));
+            player.sendMessage(ThemeUtils.WARNING + "Bind(mid): " + (bindOk ? "OK" : "FAIL") + " " + describePart(binding));
+            player.sendMessage(ThemeUtils.WARNING + "Head(right): " + (headOk ? "OK" : "FAIL") + " " + describePart(head));
             return;
         }
 

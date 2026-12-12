@@ -6,10 +6,12 @@ import io.github.sefiraat.slimetinker.items.templates.PartTemplate;
 import io.github.sefiraat.slimetinker.items.templates.RepairkitTemplate;
 import io.github.sefiraat.slimetinker.items.workstations.smeltery.DummySmeltery;
 import io.github.sefiraat.slimetinker.items.workstations.workbench.DummyWorkbench;
+import io.github.sefiraat.slimetinker.utils.Ids;
 import io.github.sefiraat.slimetinker.utils.ItemUtils;
 import io.github.sefiraat.slimetinker.utils.SkullTextures;
 import io.github.sefiraat.slimetinker.utils.ThemeUtils;
 import io.github.sefiraat.slimetinker.utils.enums.ThemeItemType;
+import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun5.implementation.items.blocks.UnplaceableBlock;
 import io.github.sefiraat.slimetinker.utils.MaterialCompat;
@@ -252,19 +254,19 @@ public final class Parts {
         ThemeUtils.PASSIVE + "similar materials."
     );
 
-    // Statics for Recipes
-    public static final PartTemplate SHOVEL_HEAD = new PartTemplate(ItemGroups.DUMMY, PART_SHOVEL_HEAD, DummySmeltery.TYPE, new ItemStack[9], "Shovel Head");
-    public static final PartTemplate PICKAXE_HEAD = new PartTemplate(ItemGroups.DUMMY, PART_PICKAXE_HEAD, DummySmeltery.TYPE, new ItemStack[9], "Pickaxe Head");
-    public static final PartTemplate AXE_HEAD = new PartTemplate(ItemGroups.DUMMY, PART_AXE_HEAD, DummySmeltery.TYPE, new ItemStack[9], "Axe Head");
-    public static final PartTemplate HOE_HEAD = new PartTemplate(ItemGroups.DUMMY, PART_HOE_HEAD, DummySmeltery.TYPE, new ItemStack[9], "Hoe Head");
-    public static final PartTemplate SWORD_BLADE = new PartTemplate(ItemGroups.DUMMY, PART_SWORD_BLADE, DummySmeltery.TYPE, new ItemStack[9], "Sword Blade");
-    public static final PartTemplate TOOL_ROD = new PartTemplate(ItemGroups.DUMMY, PART_TOOL_ROD, DummySmeltery.TYPE, new ItemStack[9], "Tool Rod");
+    // Statics for Recipes — partClass/partType so /sf cheat getItem() stamps usable PDC (default IRON).
+    public static final PartTemplate SHOVEL_HEAD = new PartTemplate(ItemGroups.DUMMY, PART_SHOVEL_HEAD, DummySmeltery.TYPE, new ItemStack[9], "Shovel Head", Ids.HEAD, Ids.SHOVEL);
+    public static final PartTemplate PICKAXE_HEAD = new PartTemplate(ItemGroups.DUMMY, PART_PICKAXE_HEAD, DummySmeltery.TYPE, new ItemStack[9], "Pickaxe Head", Ids.HEAD, Ids.PICKAXE);
+    public static final PartTemplate AXE_HEAD = new PartTemplate(ItemGroups.DUMMY, PART_AXE_HEAD, DummySmeltery.TYPE, new ItemStack[9], "Axe Head", Ids.HEAD, Ids.AXE);
+    public static final PartTemplate HOE_HEAD = new PartTemplate(ItemGroups.DUMMY, PART_HOE_HEAD, DummySmeltery.TYPE, new ItemStack[9], "Hoe Head", Ids.HEAD, Ids.HOE);
+    public static final PartTemplate SWORD_BLADE = new PartTemplate(ItemGroups.DUMMY, PART_SWORD_BLADE, DummySmeltery.TYPE, new ItemStack[9], "Sword Blade", Ids.HEAD, Ids.SWORD);
+    public static final PartTemplate TOOL_ROD = new PartTemplate(ItemGroups.DUMMY, PART_TOOL_ROD, DummySmeltery.TYPE, new ItemStack[9], "Tool Rod", Ids.ROD, null);
     public static final RepairkitTemplate REPAIR_KIT = new RepairkitTemplate(ItemGroups.DUMMY, PART_REPAIR_KIT, DummySmeltery.TYPE, new ItemStack[9], "Repair Kit");
-    public static final PartTemplate HELM_PLATE = new PartTemplate(ItemGroups.DUMMY, PART_HELM_PLATES, DummySmeltery.TYPE, new ItemStack[9], "Helmet Plates");
-    public static final PartTemplate CHEST_PLATE = new PartTemplate(ItemGroups.DUMMY, PART_CHEST_PLATES, DummySmeltery.TYPE, new ItemStack[9], "Chestplate Plates");
-    public static final PartTemplate LEG_PLATE = new PartTemplate(ItemGroups.DUMMY, PART_LEG_PLATES, DummySmeltery.TYPE, new ItemStack[9], "Legging Plates");
-    public static final PartTemplate BOOT_PLATE = new PartTemplate(ItemGroups.DUMMY, PART_BOOTS_PLATES, DummySmeltery.TYPE, new ItemStack[9], "Boot Plates");
-    public static final PartTemplate MAIL_LINKS = new PartTemplate(ItemGroups.DUMMY, PART_MAIL_LINKS, DummySmeltery.TYPE, new ItemStack[9], "Mail Links");
+    public static final PartTemplate HELM_PLATE = new PartTemplate(ItemGroups.DUMMY, PART_HELM_PLATES, DummySmeltery.TYPE, new ItemStack[9], "Helmet Plates", Ids.PLATE, Ids.HELMET);
+    public static final PartTemplate CHEST_PLATE = new PartTemplate(ItemGroups.DUMMY, PART_CHEST_PLATES, DummySmeltery.TYPE, new ItemStack[9], "Chestplate Plates", Ids.PLATE, Ids.CHESTPLATE);
+    public static final PartTemplate LEG_PLATE = new PartTemplate(ItemGroups.DUMMY, PART_LEG_PLATES, DummySmeltery.TYPE, new ItemStack[9], "Legging Plates", Ids.PLATE, Ids.LEGGINGS);
+    public static final PartTemplate BOOT_PLATE = new PartTemplate(ItemGroups.DUMMY, PART_BOOTS_PLATES, DummySmeltery.TYPE, new ItemStack[9], "Boot Plates", Ids.PLATE, Ids.BOOTS);
+    public static final PartTemplate MAIL_LINKS = new PartTemplate(ItemGroups.DUMMY, PART_MAIL_LINKS, DummySmeltery.TYPE, new ItemStack[9], "Mail Links", Ids.LINKS, null);
 
     public static void set(SlimeTinker p) {
 
@@ -292,21 +294,33 @@ public final class Parts {
         }).register(p);
         new UnplaceableBlock(ItemGroups.PARTS, PART_REPAIR_KIT_DUMMY, DummySmeltery.TYPE, ItemUtils.getMiddleOnlyRecipe(Casts.CAST_REPAIRKIT.item())).register(p);
 
-        // Real ones, not in recipe book due to the variations
-        SHOVEL_HEAD.register(p);
-        PICKAXE_HEAD.register(p);
-        AXE_HEAD.register(p);
-        HOE_HEAD.register(p);
-        SWORD_BLADE.register(p);
-        TOOL_ROD.register(p);
+        // Real ones, not in recipe book due to the variations (guide uses *_DUMMY entries above)
+        registerHidden(SHOVEL_HEAD, p);
+        registerHidden(PICKAXE_HEAD, p);
+        registerHidden(AXE_HEAD, p);
+        registerHidden(HOE_HEAD, p);
+        registerHidden(SWORD_BLADE, p);
+        registerHidden(TOOL_ROD, p);
 
-        REPAIR_KIT.register(p);
+        registerHidden(REPAIR_KIT, p);
 
-        HELM_PLATE.register(p);
-        CHEST_PLATE.register(p);
-        LEG_PLATE.register(p);
-        BOOT_PLATE.register(p);
+        registerHidden(HELM_PLATE, p);
+        registerHidden(CHEST_PLATE, p);
+        registerHidden(LEG_PLATE, p);
+        registerHidden(BOOT_PLATE, p);
+        registerHidden(MAIL_LINKS, p);
 
+    }
+
+    /**
+     * Hides a runtime-only template from the guide. {@link SlimefunItem#register} re-reads
+     * {@code hide-in-guide} from Items.yml, so an entry written while the item was still visible
+     * would un-hide it; hiding again after registering keeps the stored value from overriding this.
+     */
+    private static void registerHidden(SlimefunItem item, SlimeTinker p) {
+        item.setHidden(true); // default written to Items.yml on a fresh server
+        item.register(p);
+        item.setHidden(true); // overrides a stale "hide-in-guide: false" from earlier builds
     }
 
 }

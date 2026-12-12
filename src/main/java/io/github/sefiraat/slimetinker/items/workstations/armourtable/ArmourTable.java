@@ -130,12 +130,11 @@ public class ArmourTable extends MenuBlock {
         if (itemStack == null || !itemStack.hasItemMeta()) { // No item
             return false;
         }
-        if (!Pdc.hasString(itemStack.getItemMeta(), Keys.PART_CLASS.toString())) { // Not a part
-            return false;
+        String type = Pdc.getString(itemStack, Keys.PART_CLASS.toString());
+        if (type == null) {
+            type = Pdc.getString(itemStack.getItemMeta(), Keys.PART_CLASS.toString());
         }
-        String type = Pdc.getString(itemStack.getItemMeta(), Keys.PART_CLASS.toString());
-        assert type != null;
-        return type.equals(classType);
+        return classType.equals(type);
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
@@ -143,7 +142,15 @@ public class ArmourTable extends MenuBlock {
         if (itemStack == null || !itemStack.hasItemMeta()) { // No item
             return false;
         }
-        return StackUtils.getIdOrType(itemStack).startsWith("PART_GAMBESON_");
+        String partClass = Pdc.getString(itemStack, Keys.PART_CLASS.toString());
+        if (partClass == null) {
+            partClass = Pdc.getString(itemStack.getItemMeta(), Keys.PART_CLASS.toString());
+        }
+        if (Ids.GAMBESON.equals(partClass)) {
+            return true;
+        }
+        String id = StackUtils.getIdOrType(itemStack);
+        return id != null && id.startsWith("PART_GAMBESON_");
     }
 
     protected void craft(BlockMenu blockMenu, Player player) {

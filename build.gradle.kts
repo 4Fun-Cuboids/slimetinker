@@ -16,9 +16,15 @@ github {
 }
 
 java {
+    // Build on the installed JDK 27, emit Java 21 bytecode so Shadow's ASM
+    // can relocate and Paper 26.3 (Java 25+) can still load the jar.
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(8))
+        languageVersion.set(JavaLanguageVersion.of(27))
     }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.release.set(21)
 }
 
 repositories {
@@ -32,7 +38,8 @@ repositories {
 
 dependencies {
     implementation("com.github.Slimefun5:SlimefunMetrics:master-SNAPSHOT")
-    githubCompileOnly("Slimefun5:Slimefun5:gh-v5.2.3.2")
+    // 5.3.3.8 has ItemTextResolver / ItemTextBlocks; the older gh-v5.2.3.2 compile jar does not.
+    compileOnly(files("../../server-test/plugins/Slimefun-5.3.3.8.jar"))
     compileOnly("org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT")
     compileOnly("com.google.code.findbugs:jsr305:3.0.2")
 
