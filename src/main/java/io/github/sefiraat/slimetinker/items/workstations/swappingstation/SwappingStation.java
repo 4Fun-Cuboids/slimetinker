@@ -115,6 +115,10 @@ public class SwappingStation extends MenuBlock {
         ItemUtils.rebuildTinkerLore(newTool);
         ItemUtils.rebuildTinkerName(newTool);
 
+        if (!blockMenu.fits(newTool, OUTPUT_SLOT)) {
+            player.sendMessage(ThemeUtils.WARNING + "Clear the output slot first");
+            return;
+        }
         blockMenu.pushItem(newTool, OUTPUT_SLOT);
         blockMenu.getItemInSlot(INPUT_ITEM).setAmount(blockMenu.getItemInSlot(INPUT_ITEM).getAmount() - 1);
         blockMenu.getItemInSlot(INPUT_PART).setAmount(blockMenu.getItemInSlot(INPUT_PART).getAmount() - 1);
@@ -155,6 +159,10 @@ public class SwappingStation extends MenuBlock {
         ItemUtils.rebuildTinkerLore(newArmour);
         ItemUtils.rebuildTinkerName(newArmour);
 
+        if (!blockMenu.fits(newArmour, OUTPUT_SLOT)) {
+            player.sendMessage(ThemeUtils.WARNING + "Clear the output slot first");
+            return;
+        }
         blockMenu.pushItem(newArmour, OUTPUT_SLOT);
         blockMenu.getItemInSlot(INPUT_ITEM).setAmount(blockMenu.getItemInSlot(INPUT_ITEM).getAmount() - 1);
         blockMenu.getItemInSlot(INPUT_PART).setAmount(blockMenu.getItemInSlot(INPUT_PART).getAmount() - 1);

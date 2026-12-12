@@ -205,7 +205,12 @@ public class ToolTable extends TickingMenuBlock {
             return;
         }
 
-        blockMenu.pushItem(getTool(head, binding, rod).clone(), OUTPUT_SLOT);
+        ItemStack tool = getTool(head, binding, rod).clone();
+        if (!blockMenu.fits(tool, OUTPUT_SLOT)) {
+            player.sendMessage(ThemeUtils.WARNING + "Clear the output slot first");
+            return;
+        }
+        blockMenu.pushItem(tool, OUTPUT_SLOT);
         blockMenu.getItemInSlot(INPUT_HEAD).setAmount(blockMenu.getItemInSlot(INPUT_HEAD).getAmount() - 1);
         blockMenu.getItemInSlot(INPUT_BINDING).setAmount(blockMenu.getItemInSlot(INPUT_BINDING).getAmount() - 1);
         blockMenu.getItemInSlot(INPUT_ROD).setAmount(blockMenu.getItemInSlot(INPUT_ROD).getAmount() - 1);
