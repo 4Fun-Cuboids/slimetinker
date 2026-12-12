@@ -51,6 +51,11 @@ public class RepairBench extends MenuBlock {
             return;
         }
 
+        if (item.getItemMeta() instanceof Damageable damageable && damageable.getDamage() == 0) {
+            player.sendMessage(ThemeUtils.WARNING + "This item is not damaged.");
+            return;
+        }
+
         // No kit!
         if (kit == null || !RepairkitTemplate.isRepairKit(kit)) {
             player.sendMessage(ThemeUtils.WARNING + "Input a repair kit into the second slot.");

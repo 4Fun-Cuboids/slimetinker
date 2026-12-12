@@ -4,6 +4,7 @@ import io.github.sefiraat.slimetinker.SlimeTinker;
 import io.github.sefiraat.slimetinker.itemgroups.ItemGroups;
 import io.github.sefiraat.slimetinker.items.templates.PartTemplate;
 import io.github.sefiraat.slimetinker.items.templates.RepairkitTemplate;
+import io.github.sefiraat.slimetinker.items.tinkermaterials.elements.MaterialTrait;
 import io.github.sefiraat.slimetinker.items.workstations.smeltery.DummySmeltery;
 import io.github.sefiraat.slimetinker.items.workstations.workbench.DummyWorkbench;
 import io.github.sefiraat.slimetinker.utils.Ids;
@@ -13,6 +14,7 @@ import io.github.sefiraat.slimetinker.utils.ThemeUtils;
 import io.github.sefiraat.slimetinker.utils.enums.ThemeItemType;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
+import io.github.thebusybiscuit.slimefun5.api.recipes.RecipeType;
 import io.github.thebusybiscuit.slimefun5.implementation.items.blocks.UnplaceableBlock;
 import io.github.sefiraat.slimetinker.utils.MaterialCompat;
 import io.github.thebusybiscuit.slimefun5.libraries.xseries.XMaterial;
@@ -270,6 +272,16 @@ public final class Parts {
 
     public static void set(SlimeTinker p) {
 
+        // Guide display stacks referenced in recipes — register before traits/parts use them.
+        registerDisplayItem(p, MaterialTrait.PROP_HEAD);
+        registerDisplayItem(p, MaterialTrait.PROP_BINDING);
+        registerDisplayItem(p, MaterialTrait.PROP_ROD);
+        registerDisplayItem(p, MaterialTrait.PROP_PLATES);
+        registerDisplayItem(p, MaterialTrait.PROP_GAMBESON);
+        registerDisplayItem(p, MaterialTrait.PROP_LINKS);
+        registerDisplayItem(p, PART_BINDING_GENERAL_DISPLAY);
+        registerDisplayItem(p, PART_GAMBESON_GENERAL_DISPLAY);
+
         // Dummies for the recipe book
         new UnplaceableBlock(ItemGroups.PARTS, PART_SHOVEL_HEAD_DUMMY, DummySmeltery.TYPE, ItemUtils.getMiddleOnlyRecipe(Casts.CAST_SHOVELHEAD.item())).register(p);
         new UnplaceableBlock(ItemGroups.PARTS, PART_PICKAXE_HEAD_DUMMY, DummySmeltery.TYPE, ItemUtils.getMiddleOnlyRecipe(Casts.CAST_PICKAXEHEAD.item())).register(p);
@@ -321,6 +333,14 @@ public final class Parts {
         item.setHidden(true); // default written to Items.yml on a fresh server
         item.register(p);
         item.setHidden(true); // overrides a stale "hide-in-guide: false" from earlier builds
+    }
+
+    /** Registers PROP_* / *_GENERAL_DISPLAY stacks so recipe book checks do not flag missing IDs. */
+    private static void registerDisplayItem(SlimeTinker p, SlimefunItemStack stack) {
+        UnplaceableBlock item = new UnplaceableBlock(ItemGroups.DUMMY, stack, RecipeType.NULL, new ItemStack[9]);
+        item.setHidden(true);
+        item.register(p);
+        item.setHidden(true);
     }
 
 }

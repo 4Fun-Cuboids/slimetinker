@@ -1,6 +1,6 @@
 package io.github.sefiraat.slimetinker.items.workstations.armourtable;
 
-import io.github.mooy1.infinitylib.machines.MenuBlock;
+import io.github.mooy1.infinitylib.machines.TickingMenuBlock;
 import io.github.sefiraat.slimetinker.items.Guide;
 import io.github.sefiraat.slimetinker.items.templates.ArmourDefinition;
 import io.github.sefiraat.slimetinker.utils.GUIItems;
@@ -8,12 +8,9 @@ import io.github.sefiraat.slimetinker.utils.Ids;
 import io.github.sefiraat.slimetinker.utils.PartValidation;
 import io.github.sefiraat.slimetinker.utils.ThemeUtils;
 import io.github.thebusybiscuit.slimefun5.api.items.ItemGroup;
-import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun5.api.recipes.RecipeType;
 import io.github.thebusybiscuit.slimefun5.utils.ChestMenuUtils;
-import me.mrCookieSlime.CSCoreLibPlugin.Configuration.Config;
-import me.mrCookieSlime.Slimefun.Objects.handlers.BlockTicker;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenu;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenuPreset;
 import org.bukkit.Location;
@@ -24,7 +21,7 @@ import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nonnull;
 
-public class ArmourTable extends MenuBlock {
+public class ArmourTable extends TickingMenuBlock {
 
     protected static final int PREVIEW_SLOT = 38;
     protected static final int CRAFT_BUTTON = 40;
@@ -39,51 +36,45 @@ public class ArmourTable extends MenuBlock {
     private static final int INPUT_PLATES = 11;
     private static final int INPUT_GAMBESON = 13;
     private static final int INPUT_MAIL_LINK = 15;
-    private BlockMenu menu;
 
     public ArmourTable(ItemGroup itemGroup, SlimefunItemStack item, RecipeType recipeType, ItemStack[] recipe) {
         super(itemGroup, item, recipeType, recipe);
-
-        addItemHandler(new BlockTicker() {
-            @Override
-            public boolean isSynchronized() {
-                return true;
-            }
-
-            @Override
-            public void tick(Block block, SlimefunItem item, Config data) {
-                previewCraft();
-            }
-        });
     }
 
-    protected void previewCraft() {
-        if (menu.hasViewer()) {
+    @Override
+    protected void tick(@Nonnull Block block, @Nonnull BlockMenu blockMenu) {
+        previewCraft(blockMenu);
+    }
 
-            ItemStack plates = menu.getItemInSlot(INPUT_PLATES);
-            ItemStack gambeson = menu.getItemInSlot(INPUT_GAMBESON);
-            ItemStack links = menu.getItemInSlot(INPUT_MAIL_LINK);
+    /** Inventory preview must run on the main thread (previous BlockTicker was synchronized). */
+    @Override
+    protected boolean synchronous() {
+        return true;
+    }
+
+    protected void previewCraft(@Nonnull BlockMenu blockMenu) {
+        if (blockMenu.hasViewer()) {
+            ItemStack plates = blockMenu.getItemInSlot(INPUT_PLATES);
+            ItemStack gambeson = blockMenu.getItemInSlot(INPUT_GAMBESON);
+            ItemStack links = blockMenu.getItemInSlot(INPUT_MAIL_LINK);
 
             if (plates == null || gambeson == null || links == null) { // Missing one or more items
-                clearPreview();
+                clearPreview(blockMenu);
                 return;
             }
 
             if (!validate(plates, gambeson, links)) { // One or more items are not the correct part
-                clearPreview();
+                clearPreview(blockMenu);
                 return;
             }
 
             // All items are valid, lets preview the item!
-            menu.replaceExistingItem(PREVIEW_SLOT, getTool(plates, gambeson, links));
-            return;
-
+            blockMenu.replaceExistingItem(PREVIEW_SLOT, getTool(plates, gambeson, links));
         }
-        clearPreview();
     }
 
-    protected void clearPreview() {
-        menu.replaceExistingItem(PREVIEW_SLOT, GUIItems.MENU_PREVIEW);
+    protected void clearPreview(BlockMenu blockMenu) {
+        blockMenu.replaceExistingItem(PREVIEW_SLOT, GUIItems.MENU_PREVIEW);
     }
 
     protected ItemStack getTool(ItemStack p, ItemStack g, ItemStack l) {
@@ -206,7 +197,6 @@ public class ArmourTable extends MenuBlock {
     @Override
     protected void onNewInstance(@Nonnull BlockMenu blockMenu, @Nonnull Block b) {
         super.onNewInstance(blockMenu, b);
-        this.menu = blockMenu;
         blockMenu.addMenuClickHandler(CRAFT_BUTTON, (player, i, itemStack, clickAction) -> {
             craft(blockMenu, player);
             return false;
@@ -214,4 +204,3 @@ public class ArmourTable extends MenuBlock {
     }
 
 }
-

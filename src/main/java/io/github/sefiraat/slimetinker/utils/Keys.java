@@ -85,8 +85,11 @@ public final class Keys {
     public static final NamespacedKey WS_DUMMY_SMELTERY = create("dummy-smeltery");
     public static final NamespacedKey WS_DUMMY_SMELTERY_M = create("dummy-smeltery-molten");
     public static final NamespacedKey WS_DUMMY_SMELTERY_A = create("dummy-smeltery-alloy");
+    public static final NamespacedKey WS_DUMMY_SMELTERY_MULTI = create("dummy-smeltery-multi");
+    public static final NamespacedKey WS_DUMMY_SMELTERY_TRAIT = create("dummy-smeltery-trait");
     public static final NamespacedKey WS_DUMMY_TOOL_TABLE = create("dummy-table");
-    public static final NamespacedKey WS_DUMMY_ARMOUR_TABLE = create("dummy-table");
+    public static final NamespacedKey WS_DUMMY_ARMOUR_TABLE = create("dummy-armour-table");
+    public static final NamespacedKey WS_DUMMY_MOD_STATION = create("dummy-mod-station");
     public static final NamespacedKey WS_DUMMY_WORKBENCH = create("dummy-workbench");
 
     @Nonnull

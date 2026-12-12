@@ -16,7 +16,6 @@ import io.github.thebusybiscuit.slimefun5.utils.ChestMenuUtils;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenu;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenuPreset;
 import org.bukkit.Location;
-import io.github.thebusybiscuit.slimefun5.libraries.keys.NamespacedKey;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockBreakEvent;
@@ -170,17 +169,20 @@ public class SwappingStation extends MenuBlock {
 
     private void checkAndChangeExplosiveness(ItemStack newTool, ItemMeta im, String partMaterial, String partClass) {
         Preconditions.checkNotNull(Slimefun.instance(), "Slimefun is null, that's... not great?");
-        String sfIDKey = new NamespacedKey(Slimefun.instance(), "slimefun_item").toString();
-        String sID = Pdc.getString(im, sfIDKey);
+        String sID = Slimefun.getItemDataService().getItemData(im).orElse(null);
+        if (sID == null) {
+            // Not a valid Slimefun tool — do not invent an id like "null_EXP".
+            return;
+        }
 
         if (isExplosivePart(partMaterial, partClass) && !ItemUtils.isToolExplosive(newTool)) {
             // Part IS explosive but the tool is NOT - we need to make it explosive!
             sID = sID + "_EXP";
-            Pdc.setString(im, sfIDKey, sID);
+            Slimefun.getItemDataService().setItemData(im, sID);
         } else if (!isExplosivePart(partMaterial, partClass) && ItemUtils.isToolExplosive(newTool)) {
-            // Part is NOT explosive but the tool IS - we need to make it explosive!
+            // Part is NOT explosive but the tool IS - we need to make it non-explosive!
             sID = sID.replace("_EXP", "");
-            Pdc.setString(im, sfIDKey, sID);
+            Slimefun.getItemDataService().setItemData(im, sID);
         }
     }
 

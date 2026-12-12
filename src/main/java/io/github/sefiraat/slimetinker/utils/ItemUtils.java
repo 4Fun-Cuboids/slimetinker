@@ -733,14 +733,20 @@ public final class ItemUtils {
         i.setItemMeta(im);
     }
 
-    public static boolean isToolExplosive(@Nonnull ItemStack itemStack) {
+    public static boolean isToolExplosive(@Nullable ItemStack itemStack) {
+        if (itemStack == null || !itemStack.hasItemMeta()) {
+            return false;
+        }
         return isToolExplosive(itemStack.getItemMeta());
     }
 
-    public static boolean isToolExplosive(@Nonnull ItemMeta im) {
-        String sfIDKey = new NamespacedKey(Slimefun.instance(), "slimefun_item").toString();
-        String sID = Pdc.getString(im, sfIDKey);
-        return sID.contains("_EXP");
+    public static boolean isToolExplosive(@Nullable ItemMeta im) {
+        if (im == null) {
+            return false;
+        }
+        return Slimefun.getItemDataService().getItemData(im)
+            .map(sID -> sID.contains("_EXP"))
+            .orElse(false);
     }
 
     public static boolean isToolExplosive(@Nonnull String headMaterial, String rodMaterial) {

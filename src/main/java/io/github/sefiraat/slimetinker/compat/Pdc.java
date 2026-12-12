@@ -1,7 +1,10 @@
 package io.github.sefiraat.slimetinker.compat;
 
+import java.util.Collections;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 import io.github.sefiraat.slimetinker.SlimeTinker;
@@ -21,12 +24,19 @@ import org.bukkit.persistence.PersistentDataType;
  * rejects upper-case segments like {@code ST_Class}, so writes were silently skipped
  * and Tool/Armour tables rejected every part.
  * <p>
- * All keys are normalised to {@code [a-z0-9_-./]} before use.
+ * Keys are normalised to lower-case. Bare keys (no {@code :}) always use the
+ * {@code slimetinker} namespace — never {@code minecraft:} (Paper's
+ * {@code NamespacedKey.fromString("st_class")} would otherwise invent that).
+ * Namespaced keys go through {@code fromString}. Invalid keys return {@code null}
+ * (read/write skipped) and are logged once at warning level.
  * <p>
+ * Typed reads use {@code has} + try/catch so mismatched tag types do not throw.
  * Slimefun 5 {@link SlimefunItemStack} is a wrapper (not an {@link ItemStack});
  * writes go through {@code editMeta}, reads through {@code getItemMeta}.
  */
 public final class Pdc {
+
+    private static final Set<String> LOGGED_BAD_KEYS = Collections.newSetFromMap(new ConcurrentHashMap<>());
 
     private Pdc() {}
 
@@ -39,16 +49,21 @@ public final class Pdc {
         if (normalized == null || normalized.isEmpty()) {
             return null;
         }
-        NamespacedKey key = NamespacedKey.fromString(normalized);
-        if (key != null) {
-            return key;
+        try {
+            // Bare key → slimetinker (Paper fromString would map it to minecraft:)
+            if (normalized.indexOf(':') < 0) {
+                return new NamespacedKey("slimetinker", normalized);
+            }
+            return NamespacedKey.fromString(normalized);
+        } catch (IllegalArgumentException e) {
+            if (LOGGED_BAD_KEYS.add(normalized)) {
+                SlimeTinker plugin = SlimeTinker.getInstance();
+                if (plugin != null) {
+                    plugin.getLogger().warning("Pdc: invalid NamespacedKey '" + normalized + "' — skipped");
+                }
+            }
+            return null;
         }
-        // Bare key → slimetinker namespace (never minecraft:)
-        int colon = normalized.indexOf(':');
-        if (colon < 0) {
-            return new NamespacedKey("slimetinker", normalized);
-        }
-        return null;
     }
 
     /**
