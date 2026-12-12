@@ -1,0 +1,17 @@
+# STAudit phase 2 | server 26.3-249-1a995d6 (MC: 26.3) | bukkit 26.3.build.249-stable | java 27.0.1.0.3 | Oracle Corporation
+# SlimeTinker jar: 1.0.0-UNOFFICIAL enabled=true
+PASS | PERS-10 chest still there | CHEST
+PASS | PERS-10 slot 0 | sf=PartTemplate - 'PART_PICKAXE_HEAD' (SlimeTinker v1.0.0-UNOFFICIAL) pdc={slimefun:slimefun_item=String:PART_PICKAXE_HEAD, slimetinker:st_class=String:HEAD, slimetinker:st_material=String:IRON, slimetinker:st_type=String:PICK}
+PASS | PERS-11 slot 0 still accepted by Tool Table after restart | HEAD
+PASS | PERS-10 slot 1 | sf=PartTemplate - 'PART_TOOL_ROD' (SlimeTinker v1.0.0-UNOFFICIAL) pdc={slimefun:slimefun_item=String:PART_TOOL_ROD, slimetinker:st_class=String:ROD, slimetinker:st_material=String:IRON}
+PASS | PERS-11 slot 1 still accepted by Tool Table after restart | ROD
+PASS | PERS-10 slot 2 | sf=PartTemplate - 'PART_BINDING_STRING' (SlimeTinker v1.0.0-UNOFFICIAL) pdc={slimefun:slimefun_item=String:PART_BINDING_STRING, slimetinker:st_class=String:BINDING, slimetinker:st_material=String:STRING}
+PASS | PERS-10 slot 3 | sf=ToolTemplate - 'TOOL_PICKAXE' (SlimeTinker v1.0.0-UNOFFICIAL) pdc={slimefun:slimefun_item=String:TOOL_PICKAXE, slimetinker:st_currentexp=Integer:0, slimetinker:st_level=Integer:0, slimetinker:st_material_binder=String:STRING, slimetinker:st_material_head=String:IRON, slimetinker:st_material_rod=String:IRON, slimetinker:st_modifier_slots=Integer:0, slimetinker:st_nextlevelexp=Double:100.0, slimetinker:st_tool=String:Y, slimetinker:st_tool_type=String:PICK, slimetinker:st_type_head=String:HEAD}
+PASS | PERS-10 slot 4 | sf=PartTemplate - 'PART_BINDING_STRING' (SlimeTinker v1.0.0-UNOFFICIAL) pdc={slimefun:slimefun_item=String:PART_BINDING_STRING}
+PASS | PERS-12 dropped tool entity PDC | {slimefun:slimefun_item=String:TOOL_PICKAXE, slimetinker:st_currentexp=Integer:0, slimetinker:st_level=Integer:0, slimetinker:st_material_binder=String:STRING, slimetinker:st_material_head=String:IRON, slimetinker:st_material_rod=String:IRON, slimetinker:st_modifier_slots=Integer:0, slimetinker:st_nextlevelexp=Double:100.0, slimetinker:st_tool=String:Y, slimetinker:st_tool_type=String:PICK, slimetinker:st_type_head=String:HEAD}
+PASS | PERS-13 item0 | 
+PASS | PERS-13 item1 | 
+PASS | PERS-13 item2 | 
+PASS | PERS-13 item3 | 
+PASS | PERS-13 item4 | 
+# SUMMARY phase 2: PASS=14 FAIL=0 INFO=0

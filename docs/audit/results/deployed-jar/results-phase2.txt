@@ -1,0 +1,5 @@
+# STAudit phase 2 | server 26.3-249-1a995d6 (MC: 26.3) | bukkit 26.3.build.249-stable | java 27.0.1.0.3 | Oracle Corporation
+# SlimeTinker jar: 1.0.0-UNOFFICIAL enabled=true
+PASS | PERS-10 chest still there | CHEST
+FAIL | PERS-12 dropped entity after restart | EXCEPTION java.lang.NullPointerException: Cannot invoke "String.length()" because "name" is null @ java.base/java.util.UUID.fromString(UUID.java:290) <- STAudit.jar//audit.STAudit.lambda$phase2$1(STAudit.java:965) <- STAudit.jar//audit.STAudit.test(STAudit.java:86) <- STAudit.jar//audit.STAudit.phase2(STAudit.java:962) <- STAudit.jar//audit.STAudit.runAll(STAudit.java:119) <- org.bukkit.craftbukkit.scheduler.CraftTask.run(CraftTask.java:78)
+# SUMMARY phase 2: PASS=1 FAIL=1 INFO=0

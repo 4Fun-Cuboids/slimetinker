@@ -1,0 +1,40 @@
+--- a/plugins/Slimefun/config.yml
++++ b/plugins/Slimefun/config.yml
+@@ -5,7 +5,7 @@ options:
+   # Note: When running a stable build auto-updates ONLY update to other stable builds! Perfect eh?
+   # You can download the latest stable build here: https://thebusybiscuit.github.io/builds/TheBusyBiscuit/Slimefun5/stable/
+   # Values: true | false
+-  auto-update: true
++  auto-update: false
+   # bStats metrics module. Reports anonymous usage stats to this fork's own bStats project (id 31272).
+   # On by default (standard bStats opt-out). Set to false to disable. Values: true | false
+   metrics-service: true
+@@ -205,9 +205,9 @@ talismans:
+   use-actionbar: true
+ metrics:
+   # Let the metrics module auto-download its own updates. Values: true | false
+-  auto-update: true
++  auto-update: false
+   # Enable the separate analytics service. Values: true | false
+   analytics: true
+   # Consolidate metrics: when true, Slimefun ADDONS that report through this fork's metrics module do NOT
+   # start their own separate bStats project - the core plugin reports the installed addons instead (its
+   # "Addons" chart), so you get one clean data source rather than a scattered per-addon player count.
+#
+# --- optional / admin decision (apply separately if desired) ---
+#
+# --- a/plugins/Slimefun/config.yml
+# +++ b/plugins/Slimefun/config.yml
+# @@ options.metrics-service @@
+# -  metrics-service: true
+# +  metrics-service: false
+#
+# @@ metrics.analytics @@
+# -  analytics: true
+# +  analytics: false
+#
+# @@ bug-reports.enabled @@
+# -  enabled: true
+# +  enabled: false
+#
+# Also consider plugins/bStats/config.yml → enabled: false (global for all plugins).

@@ -1,0 +1,5 @@
+name: STAudit
+version: 1.0
+main: audit.STAudit
+api-version: '1.21'
+depend: [Slimefun, SlimeTinker]
