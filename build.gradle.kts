@@ -1,19 +1,11 @@
 plugins {
     java
     id("com.gradleup.shadow")
-    id("io.github.intisy.github-gradle") version "1.8.3"
 }
 
 group = "dev.sefiraat"
 version = "1.0.0-UNOFFICIAL"
 description = "SlimeTinker is a Slimefun addon that recreates Tinker's Construct within Slimefun."
-
-github {
-    accessToken = System.getenv("GITHUB_TOKEN") ?: ""
-    publish {
-        tag = System.getenv("GITHUB_REF_NAME")
-    }
-}
 
 // Java 21 bytecode, whatever JDK runs Gradle, so Shadow's ASM can relocate
 // and Paper 26.3 (Java 25+) can still load the jar.
@@ -33,6 +25,10 @@ repositories {
         patternLayout { artifact("[revision]/[module]-[revision].[ext]") }
         metadataSources { artifact() }
     }
+    ivy("https://github.com/Slimefun5/InfinityLib/releases/download") {
+        patternLayout { artifact("[revision]/[module].[ext]") }
+        metadataSources { artifact() }
+    }
 }
 
 dependencies {
@@ -41,7 +37,7 @@ dependencies {
     compileOnly("org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT")
     compileOnly("com.google.code.findbugs:jsr305:3.0.2")
 
-    githubImplementation("Slimefun5:InfinityLib:v1.3.13")
+    implementation("Slimefun5:InfinityLib:v1.3.13")
         implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT")
 
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
