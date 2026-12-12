@@ -1,21 +1,16 @@
 package io.github.sefiraat.slimetinker.items.workstations.armourtable;
 
-import io.github.mooy1.infinitylib.common.StackUtils;
-import io.github.mooy1.infinitylib.machines.MenuBlock;
+import io.github.mooy1.infinitylib.machines.TickingMenuBlock;
 import io.github.sefiraat.slimetinker.items.Guide;
 import io.github.sefiraat.slimetinker.items.templates.ArmourDefinition;
 import io.github.sefiraat.slimetinker.utils.GUIItems;
 import io.github.sefiraat.slimetinker.utils.Ids;
-import io.github.sefiraat.slimetinker.utils.Keys;
+import io.github.sefiraat.slimetinker.utils.PartValidation;
 import io.github.sefiraat.slimetinker.utils.ThemeUtils;
 import io.github.thebusybiscuit.slimefun5.api.items.ItemGroup;
-import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun5.api.recipes.RecipeType;
-import io.github.sefiraat.slimetinker.compat.Pdc;
 import io.github.thebusybiscuit.slimefun5.utils.ChestMenuUtils;
-import me.mrCookieSlime.CSCoreLibPlugin.Configuration.Config;
-import me.mrCookieSlime.Slimefun.Objects.handlers.BlockTicker;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenu;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenuPreset;
 import org.bukkit.Location;
@@ -23,12 +18,11 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 
 import javax.annotation.Nonnull;
 import io.github.sefiraat.slimetinker.i18n.Messages;
 
-public class ArmourTable extends MenuBlock {
+public class ArmourTable extends TickingMenuBlock {
 
     protected static final int PREVIEW_SLOT = 38;
     protected static final int CRAFT_BUTTON = 40;
@@ -43,66 +37,59 @@ public class ArmourTable extends MenuBlock {
     private static final int INPUT_PLATES = 11;
     private static final int INPUT_GAMBESON = 13;
     private static final int INPUT_MAIL_LINK = 15;
-    private BlockMenu menu;
 
     public ArmourTable(ItemGroup itemGroup, SlimefunItemStack item, RecipeType recipeType, ItemStack[] recipe) {
         super(itemGroup, item, recipeType, recipe);
-
-        addItemHandler(new BlockTicker() {
-            @Override
-            public boolean isSynchronized() {
-                return true;
-            }
-
-            @Override
-            public void tick(Block block, SlimefunItem item, Config data) {
-                previewCraft();
-            }
-        });
     }
 
-    protected void previewCraft() {
-        if (menu.hasViewer()) {
+    /**
+     * @implNote The preview used to run from a ticker that ignored its block and drew into a single
+     *           {@code menu} field, overwritten by every table that loaded - so only the last loaded table
+     *           ever showed a preview. The ticking menu block hands each table its own menu.
+     */
+    @Override
+    protected void tick(@Nonnull Block block, @Nonnull BlockMenu blockMenu) {
+        previewCraft(blockMenu);
+    }
 
-            ItemStack plates = menu.getItemInSlot(INPUT_PLATES);
-            ItemStack gambeson = menu.getItemInSlot(INPUT_GAMBESON);
-            ItemStack links = menu.getItemInSlot(INPUT_MAIL_LINK);
+    protected void previewCraft(@Nonnull BlockMenu blockMenu) {
+        if (blockMenu.hasViewer()) {
+
+            ItemStack plates = blockMenu.getItemInSlot(INPUT_PLATES);
+            ItemStack gambeson = blockMenu.getItemInSlot(INPUT_GAMBESON);
+            ItemStack links = blockMenu.getItemInSlot(INPUT_MAIL_LINK);
 
             if (plates == null || gambeson == null || links == null) {
-                clearPreview();
+                clearPreview(blockMenu);
                 return;
             }
 
             if (!validate(plates, gambeson, links)) {
-                clearPreview();
+                clearPreview(blockMenu);
                 return;
             }
 
-            menu.replaceExistingItem(PREVIEW_SLOT, getTool(plates, gambeson, links));
+            blockMenu.replaceExistingItem(PREVIEW_SLOT, getTool(plates, gambeson, links));
             return;
 
         }
-        clearPreview();
+        clearPreview(blockMenu);
     }
 
-    protected void clearPreview() {
-        menu.replaceExistingItem(PREVIEW_SLOT, GUIItems.MENU_PREVIEW);
+    protected void clearPreview(@Nonnull BlockMenu blockMenu) {
+        blockMenu.replaceExistingItem(PREVIEW_SLOT, GUIItems.MENU_PREVIEW);
     }
 
     protected ItemStack getTool(ItemStack p, ItemStack g, ItemStack l) {
 
-        ItemMeta pm = p.getItemMeta();
-        ItemMeta gm = g.getItemMeta();
-        ItemMeta lm = l.getItemMeta();
-
         ItemStack armour;
 
         ArmourDefinition armourDefinition = new ArmourDefinition(
-            Pdc.getString(pm, Keys.PART_CLASS.toString()),
-            Pdc.getString(pm, Keys.PART_TYPE.toString()),
-            Pdc.getString(pm, Keys.PART_MATERIAL.toString()),
-            Pdc.getString(gm, Keys.PART_MATERIAL.toString()),
-            Pdc.getString(lm, Keys.PART_MATERIAL.toString())
+            Ids.PLATE,
+            PartValidation.type(p, PartValidation.ARMOUR_PLATE_TYPES),
+            PartValidation.material(p, Ids.PLATE),
+            PartValidation.material(g, Ids.GAMBESON),
+            PartValidation.material(l, Ids.LINKS)
         );
 
         switch (armourDefinition.getPartType()) {
@@ -127,23 +114,16 @@ public class ArmourTable extends MenuBlock {
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     protected boolean validateClass(ItemStack itemStack, String classType) {
-        if (itemStack == null || !itemStack.hasItemMeta()) {
-            return false;
+        if (Ids.PLATE.equals(classType)) {
+            return PartValidation.material(itemStack, Ids.PLATE) != null
+                && PartValidation.type(itemStack, PartValidation.ARMOUR_PLATE_TYPES) != null;
         }
-        if (!Pdc.hasString(itemStack.getItemMeta(), Keys.PART_CLASS.toString())) {
-            return false;
-        }
-        String type = Pdc.getString(itemStack.getItemMeta(), Keys.PART_CLASS.toString());
-        assert type != null;
-        return type.equals(classType);
+        return PartValidation.material(itemStack, classType) != null;
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     protected boolean validateGambeson(ItemStack itemStack) {
-        if (itemStack == null || !itemStack.hasItemMeta()) {
-            return false;
-        }
-        return StackUtils.getIdOrType(itemStack).startsWith("PART_GAMBESON_");
+        return PartValidation.material(itemStack, Ids.GAMBESON) != null;
     }
 
     protected void craft(BlockMenu blockMenu, Player player) {
@@ -220,7 +200,6 @@ public class ArmourTable extends MenuBlock {
     @Override
     protected void onNewInstance(@Nonnull BlockMenu blockMenu, @Nonnull Block b) {
         super.onNewInstance(blockMenu, b);
-        this.menu = blockMenu;
         blockMenu.addMenuClickHandler(CRAFT_BUTTON, (player, i, itemStack, clickAction) -> {
             craft(blockMenu, player);
             return false;

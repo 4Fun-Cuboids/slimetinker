@@ -5,13 +5,11 @@ import io.github.sefiraat.slimetinker.items.Guide;
 import io.github.sefiraat.slimetinker.items.templates.ToolDefinition;
 import io.github.sefiraat.slimetinker.utils.GUIItems;
 import io.github.sefiraat.slimetinker.utils.Ids;
-import io.github.sefiraat.slimetinker.utils.ItemUtils;
-import io.github.sefiraat.slimetinker.utils.Keys;
+import io.github.sefiraat.slimetinker.utils.PartValidation;
 import io.github.sefiraat.slimetinker.utils.ThemeUtils;
 import io.github.thebusybiscuit.slimefun5.api.items.ItemGroup;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun5.api.recipes.RecipeType;
-import io.github.sefiraat.slimetinker.compat.Pdc;
 import io.github.thebusybiscuit.slimefun5.utils.ChestMenuUtils;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenu;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenuPreset;
@@ -21,7 +19,6 @@ import org.bukkit.entity.Breedable;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 
 import javax.annotation.Nonnull;
 import io.github.sefiraat.slimetinker.i18n.Messages;
@@ -75,18 +72,14 @@ public class ToolTable extends TickingMenuBlock {
 
     protected ItemStack getTool(@Nonnull ItemStack head, @Nonnull ItemStack binding, @Nonnull ItemStack rod) {
 
-        ItemMeta hm = head.getItemMeta();
-        ItemMeta bm = binding.getItemMeta();
-        ItemMeta rm = rod.getItemMeta();
-
         ItemStack tool;
 
         ToolDefinition toolDefinition = new ToolDefinition(
-            Pdc.getString(hm, Keys.PART_CLASS.toString()),
-            Pdc.getString(hm, Keys.PART_TYPE.toString()),
-            Pdc.getString(hm, Keys.PART_MATERIAL.toString()),
-            Pdc.getString(bm, Keys.PART_MATERIAL.toString()),
-            Pdc.getString(rm, Keys.PART_MATERIAL.toString())
+            Ids.HEAD,
+            PartValidation.type(head, PartValidation.TOOL_HEAD_TYPES),
+            PartValidation.material(head, Ids.HEAD),
+            PartValidation.material(binding, Ids.BINDING),
+            PartValidation.material(rod, Ids.ROD)
         );
 
         if (
@@ -142,24 +135,16 @@ public class ToolTable extends TickingMenuBlock {
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     protected boolean validateClass(ItemStack itemStack, String classType) {
-        if (itemStack == null || !itemStack.hasItemMeta()) {
-            return false;
+        if (Ids.HEAD.equals(classType)) {
+            return PartValidation.material(itemStack, Ids.HEAD) != null
+                && PartValidation.type(itemStack, PartValidation.TOOL_HEAD_TYPES) != null;
         }
-        if (!Pdc.hasString(itemStack.getItemMeta(), Keys.PART_CLASS.toString())) {
-            return false;
-        }
-        String type = Pdc.getString(itemStack.getItemMeta(), Keys.PART_CLASS.toString());
-        assert type != null;
-        return type.equals(classType);
+        return PartValidation.material(itemStack, classType) != null;
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     protected boolean validateBinder(ItemStack itemStack) {
-        if (itemStack == null || !itemStack.hasItemMeta()) {
-            return false;
-        }
-        String name = ItemUtils.getItemName(itemStack);
-        return name != null && name.startsWith("PART_BINDING_");
+        return PartValidation.material(itemStack, Ids.BINDING) != null;
     }
 
     protected void craft(BlockMenu blockMenu, Player player) {
