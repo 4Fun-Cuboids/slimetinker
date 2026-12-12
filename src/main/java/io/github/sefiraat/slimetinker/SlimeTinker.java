@@ -16,9 +16,8 @@ import io.github.thebusybiscuit.slimefun5.core.guide.wiki.WikiText;
 import io.github.thebusybiscuit.slimefun5.core.guide.wiki.WikiTopic;
 import io.github.thebusybiscuit.slimefun5.libraries.xseries.XMaterial;
 
-import io.github.sefiraat.slimetinker.i18n.TinkerItemResolver;
 import io.github.sefiraat.slimetinker.i18n.TinkerLang;
-import io.github.sefiraat.slimetinker.itemgroups.GuideCategoryListener;
+import io.github.sefiraat.slimetinker.i18n.TinkerTranslationListener;
 import io.github.sefiraat.slimetinker.itemgroups.ItemGroups;
 import io.github.sefiraat.slimetinker.items.Casts;
 import io.github.sefiraat.slimetinker.items.Dies;
@@ -34,6 +33,9 @@ import io.github.sefiraat.slimetinker.managers.DispatchManager;
 import io.github.sefiraat.slimetinker.managers.MemoryManager;
 import io.github.sefiraat.slimetinker.managers.TraitManager;
 import io.github.sefiraat.slimetinker.runnables.RunnableManager;
+import io.github.sefiraat.slimetinker.utils.Ids;
+import io.github.sefiraat.slimetinker.utils.Keys;
+import io.github.sefiraat.slimetinker.utils.ThemeUtils;
 import io.github.thebusybiscuit.slimefun5.api.SlimefunAddon;
 import io.github.thebusybiscuit.slimefun5.implementation.Slimefun;
 import io.github.thebusybiscuit.slimefun5.libraries.dough.updater.BlobBuildUpdater;
@@ -73,7 +75,9 @@ public class SlimeTinker extends JavaPlugin implements SlimefunAddon {
         
         instance = this;
 
-        // Startup banner intentionally omitted: Slimefun core logs every installed addon uniformly.
+        getLogger().info("########################################");
+        getLogger().info("   Slime Tinker - Created by Sefiraat   ");
+        getLogger().info("########################################");
 
         ItemGroups.set(this);
         Materials.set(this);
@@ -86,12 +90,22 @@ public class SlimeTinker extends JavaPlugin implements SlimefunAddon {
 
         traitManager = new TraitManager();
         tinkerMaterialManager = new TinkerMaterialManager();
-
-        getServer().getPluginManager().registerEvents(new GuideCategoryListener(), this);
-
         runnableManager = new RunnableManager();
         dispatchManager = new DispatchManager();
         memoryManager = new MemoryManager();
+
+        // Boot self-check: cast-map parts must carry PART_CLASS or Tool Table will reject everything.
+        try {
+            org.bukkit.inventory.ItemStack sample = Parts.PICKAXE_HEAD.getStack("IRON", Ids.HEAD, Ids.PICKAXE, net.md_5.bungee.api.ChatColor.WHITE);
+            String sampleClass = io.github.sefiraat.slimetinker.compat.Pdc.getString(sample, Keys.PART_CLASS.toString());
+            if (Ids.HEAD.equals(sampleClass)) {
+                getLogger().info("PDC part tags OK (sample PART_CLASS=" + sampleClass + ", key=" + Keys.PART_CLASS + ")");
+            } else {
+                getLogger().severe("PDC part tags BROKEN — Tool Table will reject parts (PART_CLASS=" + sampleClass + ", key=" + Keys.PART_CLASS + ")");
+            }
+        } catch (Throwable t) {
+            getLogger().severe("PDC part tag self-check failed: " + t.getMessage());
+        }
 
         this.listenerManager = new ListenerManager(this, this.getServer().getPluginManager());
 
@@ -101,9 +115,22 @@ public class SlimeTinker extends JavaPlugin implements SlimefunAddon {
 
         Slimefun.getItemTranslationService().registerTranslations(this);
         TinkerLang.load(this);
-        // Assembled tools/armour/parts are named+lored at runtime from their PDC, so they route through
-        // core's per-viewer packet layer via an item-aware resolver (replaces the old re-skin listener).
-        Slimefun.getItemTranslationService().registerResolver(new TinkerItemResolver());
+        new TinkerTranslationListener(this);
+        // ItemTextResolver (SF 5.3+) — isolated hook so older SF still boots.
+        io.github.sefiraat.slimetinker.i18n.TinkerItemTextResolverHook.register(getLogger());
+        if (getConfig().getBoolean("dump-en-items", false)) {
+            String yaml = ThemeUtils.dumpCapturedEnglishYaml();
+            if (yaml != null) {
+                java.nio.file.Path out = getDataFolder().toPath().resolve("dump-en-items.yml");
+                try {
+                    java.nio.file.Files.createDirectories(out.getParent());
+                    java.nio.file.Files.writeString(out, yaml);
+                    getLogger().info("Dumped captured English item names to " + out);
+                } catch (Exception e) {
+                    getLogger().warning("Failed to dump en items: " + e.getMessage());
+                }
+            }
+        }
         registerWiki();
     }
 

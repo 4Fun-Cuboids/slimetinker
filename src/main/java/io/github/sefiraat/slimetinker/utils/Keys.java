@@ -1,7 +1,8 @@
 package io.github.sefiraat.slimetinker.utils;
 
-import io.github.sefiraat.slimetinker.SlimeTinker;
 import io.github.thebusybiscuit.slimefun5.libraries.keys.NamespacedKey;
+
+import java.util.Locale;
 
 import javax.annotation.Nonnull;
 
@@ -84,23 +85,33 @@ public final class Keys {
     public static final NamespacedKey WS_DUMMY_SMELTERY = create("dummy-smeltery");
     public static final NamespacedKey WS_DUMMY_SMELTERY_M = create("dummy-smeltery-molten");
     public static final NamespacedKey WS_DUMMY_SMELTERY_A = create("dummy-smeltery-alloy");
+    public static final NamespacedKey WS_DUMMY_SMELTERY_MULTI = create("dummy-smeltery-multi");
+    public static final NamespacedKey WS_DUMMY_SMELTERY_TRAIT = create("dummy-smeltery-trait");
     public static final NamespacedKey WS_DUMMY_TOOL_TABLE = create("dummy-table");
-    public static final NamespacedKey WS_DUMMY_ARMOUR_TABLE = create("dummy-table");
+    public static final NamespacedKey WS_DUMMY_ARMOUR_TABLE = create("dummy-armour-table");
+    public static final NamespacedKey WS_DUMMY_MOD_STATION = create("dummy-mod-station");
     public static final NamespacedKey WS_DUMMY_WORKBENCH = create("dummy-workbench");
 
     @Nonnull
     public static NamespacedKey create(@Nonnull String key) {
-        return new NamespacedKey(SlimeTinker.getInstance(), key);
+        // Hardcode namespace — never SlimeTinker.getInstance(). Static Keys fields can
+        // initialise before onEnable sets the instance; SF5 then falls back to "minecraft:..."
+        // and Tool/Armour validation cannot find part data written under slimetinker:*.
+        // Paper 26+ also requires [a-z0-9_-./] in both segments.
+        return new NamespacedKey("slimetinker", key.toLowerCase(Locale.ROOT));
     }
 
     @Nonnull
-    public static io.github.thebusybiscuit.slimefun5.libraries.keys.NamespacedKey sfKey(@Nonnull NamespacedKey key) {
-        return new io.github.thebusybiscuit.slimefun5.libraries.keys.NamespacedKey(key.getNamespace(), key.getKey());
+    public static NamespacedKey sfKey(@Nonnull NamespacedKey key) {
+        return new NamespacedKey(
+            key.getNamespace().toLowerCase(Locale.ROOT),
+            key.getKey().toLowerCase(Locale.ROOT)
+        );
     }
 
     @Nonnull
-    public static io.github.thebusybiscuit.slimefun5.libraries.keys.NamespacedKey sfCreate(@Nonnull String key) {
-        return new io.github.thebusybiscuit.slimefun5.libraries.keys.NamespacedKey("slimetinker", key);
+    public static NamespacedKey sfCreate(@Nonnull String key) {
+        return new NamespacedKey("slimetinker", key.toLowerCase(Locale.ROOT));
     }
 
 }

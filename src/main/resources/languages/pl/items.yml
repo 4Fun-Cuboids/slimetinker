@@ -1513,3 +1513,229 @@ PART_PLATES_BOOTSANNIVERSARIUM:
   name: "&x&3&2&B&4&1&EAnniversarium&x&4&2&C&8&F&5 Płyty butów"
 PART_REPAIR_KIT_ANNIVERSARIUM:
   name: "&x&3&2&B&4&1&EAnniversarium&x&4&2&C&8&F&5 Zestaw naprawczy"
+
+# --- filled by audit/tools/fill-item-i18n-gaps.py (J2) ---
+"10_YEARS_OF_(SLIME)FUN!_TRAIT_PROP_PLATES_INGOT_CAST_ANNIVERSARIUM":
+  name: "&aTrait : 10 YEARS OF (SLIME)FUN!"
+  lore:
+    - "&eTrait"
+ARMOUR_BOOTS:
+  name: "&aButy Majsterkowicza"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eZbroja"
+ARMOUR_CHESTPLATE:
+  name: "&aNapierśnik Majsterkowicza"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eZbroja"
+ARMOUR_HELM:
+  name: "&aHełm Majsterkowicza"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eZbroja"
+ARMOUR_LEGGINGS:
+  name: "&aNogawice Majsterkowicza"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eZbroja"
+"BRAINS,_NOT_BRAWN_TRAIT_PROP_HEAD_COPPER_DUST":
+  name: "&aTrait : BRAINS, NOT BRAWN"
+  lore:
+    - "&eTrait"
+"CHARGED_HEAD_+_TRAIT_PROP_HEAD_COBALT_INGOT":
+  name: "&aTrait : CHARGED HEAD +"
+  lore:
+    - "&eTrait"
+"CHARGED_HEAD_-_TRAIT_PROP_HEAD_NICKEL_INGOT":
+  name: "&aTrait : CHARGED HEAD -"
+  lore:
+    - "&eTrait"
+"CHARGED_ROD_+_TRAIT_PROP_ROD_COBALT_INGOT":
+  name: "&aTrait : CHARGED ROD +"
+  lore:
+    - "&eTrait"
+"CHARGED_ROD_-_TRAIT_PROP_ROD_NICKEL_INGOT":
+  name: "&aTrait : CHARGED ROD -"
+  lore:
+    - "&eTrait"
+"EJECT!_TRAIT_PROP_LINKS_ALUMINUM_BRONZE_INGOT":
+  name: "&aTrait : EJECT!"
+  lore:
+    - "&eTrait"
+"IT'S_ALL_YOU_NEED_TRAIT_PROP_LINKS_INGOT_CAST_LOVE":
+  name: "&aTrait : IT'S ALL YOU NEED"
+  lore:
+    - "&eTrait"
+"LADDER_SIMULATOR™_TRAIT_PROP_HEAD_INGOT_CAST_BOOMERITE":
+  name: "&aTrait : LADDER SIMULATOR™"
+  lore:
+    - "&eTrait"
+"MAGNESIGHT™_TRAIT_PROP_LINKS_MAGNESIUM_DUST":
+  name: "&aTrait : MAGNESIGHT™"
+  lore:
+    - "&eTrait"
+"MAGNETIC_+_TRAIT_PROP_LINKS_COBALT_INGOT":
+  name: "&aTrait : MAGNETIC +"
+  lore:
+    - "&eTrait"
+"MAGNETIC_+_TRAIT_PROP_PLATES_COBALT_INGOT":
+  name: "&aTrait : MAGNETIC +"
+  lore:
+    - "&eTrait"
+"MAGNETIC_-_TRAIT_PROP_LINKS_NICKEL_INGOT":
+  name: "&aTrait : MAGNETIC -"
+  lore:
+    - "&eTrait"
+"MAGNETIC_-_TRAIT_PROP_PLATES_NICKEL_INGOT":
+  name: "&aTrait : MAGNETIC -"
+  lore:
+    - "&eTrait"
+"NON-CORROSIVE_TRAIT_PROP_PLATES_TIN_DUST":
+  name: "&aTrait : NON-CORROSIVE"
+  lore:
+    - "&eTrait"
+PART_AXE_HEAD:
+  name: "&bGłowica siekiery"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eCzęść"
+PART_BOOTS_PLATES:
+  name: "&bPłyty butów"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eCzęść"
+PART_CHEST_PLATES:
+  name: "&bPłyty napierśnika"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eCzęść"
+PART_HELM_PLATES:
+  name: "&bPłyty hełmu"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eCzęść"
+PART_HOE_HEAD:
+  name: "&bGłowica motyki"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eCzęść"
+PART_LEG_PLATES:
+  name: "&bPłyty nogawic"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eCzęść"
+PART_MAIL_LINKS:
+  name: "&bSploty kolczugi"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eCzęść"
+PART_PICKAXE_HEAD:
+  name: "&bGłowica kilofa"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eCzęść"
+PART_REPAIR_KIT:
+  name: "&bZestaw naprawczy"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eCzęść"
+PART_SHOVEL_HEAD:
+  name: "&bGłowica łopaty"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eCzęść"
+PART_SWORD_BLADE:
+  name: "&bOstrze miecza"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eCzęść"
+PART_TOOL_ROD:
+  name: "&bTrzonek narzędzia"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eCzęść"
+"SCARPAAARR!_TRAIT_PROP_LINKS_BRASS_INGOT":
+  name: "&aTrait : SCARPAAARR!"
+  lore:
+    - "&eTrait"
+TOOL_AXE:
+  name: "&aSiekiera Majsterkowicza"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eNarzędzie"
+TOOL_AXE_EXP:
+  name: "&aWybuchowa siekiera Majsterkowicza"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eNarzędzie"
+TOOL_HOE:
+  name: "&aMotyka Majsterkowicza"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eNarzędzie"
+TOOL_HOE_EXP:
+  name: "&aWybuchowa motyka Majsterkowicza"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eNarzędzie"
+TOOL_PICKAXE:
+  name: "&aKilof Majsterkowicza"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eNarzędzie"
+TOOL_PICKAXE_EXP:
+  name: "&aWybuchowy kilof Majsterkowicza"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eNarzędzie"
+TOOL_SHOVEL:
+  name: "&aŁopata Majsterkowicza"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eNarzędzie"
+TOOL_SHOVEL_EXP:
+  name: "&aWybuchowa łopata Majsterkowicza"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eNarzędzie"
+TOOL_SWORD:
+  name: "&aMiecz Majsterkowicza"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eNarzędzie"
+TOOL_SWORD_EXP:
+  name: "&aWybuchowy miecz Majsterkowicza"
+  lore:
+    - "&7Template / runtime stack."
+    - ""
+    - "&eNarzędzie"
+"WHO_NEEDS_PRESSURE_PLATES?_TRAIT_PROP_LINKS_REDSTONE_ALLOY":
+  name: "&aTrait : WHO NEEDS PRESSURE PLATES?"
+  lore:
+    - "&eTrait"

@@ -16,7 +16,6 @@ import io.github.thebusybiscuit.slimefun5.utils.ChestMenuUtils;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenu;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenuPreset;
 import org.bukkit.Location;
-import io.github.thebusybiscuit.slimefun5.libraries.keys.NamespacedKey;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockBreakEvent;
@@ -41,6 +40,7 @@ public class SwappingStation extends MenuBlock {
         ItemStack item = blockMenu.getItemInSlot(INPUT_ITEM);
         ItemStack part = blockMenu.getItemInSlot(INPUT_PART);
 
+        // No tool dummy!
         if (item == null) {
             player.sendMessage(ThemeUtils.WARNING + "Input a tool into the first slot.");
             return;
@@ -114,6 +114,10 @@ public class SwappingStation extends MenuBlock {
         ItemUtils.rebuildTinkerLore(newTool);
         ItemUtils.rebuildTinkerName(newTool);
 
+        if (!blockMenu.fits(newTool, OUTPUT_SLOT)) {
+            player.sendMessage(ThemeUtils.WARNING + "Clear the output slot first");
+            return;
+        }
         blockMenu.pushItem(newTool, OUTPUT_SLOT);
         blockMenu.getItemInSlot(INPUT_ITEM).setAmount(blockMenu.getItemInSlot(INPUT_ITEM).getAmount() - 1);
         blockMenu.getItemInSlot(INPUT_PART).setAmount(blockMenu.getItemInSlot(INPUT_PART).getAmount() - 1);
@@ -154,6 +158,10 @@ public class SwappingStation extends MenuBlock {
         ItemUtils.rebuildTinkerLore(newArmour);
         ItemUtils.rebuildTinkerName(newArmour);
 
+        if (!blockMenu.fits(newArmour, OUTPUT_SLOT)) {
+            player.sendMessage(ThemeUtils.WARNING + "Clear the output slot first");
+            return;
+        }
         blockMenu.pushItem(newArmour, OUTPUT_SLOT);
         blockMenu.getItemInSlot(INPUT_ITEM).setAmount(blockMenu.getItemInSlot(INPUT_ITEM).getAmount() - 1);
         blockMenu.getItemInSlot(INPUT_PART).setAmount(blockMenu.getItemInSlot(INPUT_PART).getAmount() - 1);
@@ -161,17 +169,20 @@ public class SwappingStation extends MenuBlock {
 
     private void checkAndChangeExplosiveness(ItemStack newTool, ItemMeta im, String partMaterial, String partClass) {
         Preconditions.checkNotNull(Slimefun.instance(), "Slimefun is null, that's... not great?");
-        String sfIDKey = new NamespacedKey(Slimefun.instance(), "slimefun_item").toString();
-        String sID = Pdc.getString(im, sfIDKey);
+        String sID = Slimefun.getItemDataService().getItemData(im).orElse(null);
+        if (sID == null) {
+            // Not a valid Slimefun tool — do not invent an id like "null_EXP".
+            return;
+        }
 
         if (isExplosivePart(partMaterial, partClass) && !ItemUtils.isToolExplosive(newTool)) {
             // Part IS explosive but the tool is NOT - we need to make it explosive!
             sID = sID + "_EXP";
-            Pdc.setString(im, sfIDKey, sID);
+            Slimefun.getItemDataService().setItemData(im, sID);
         } else if (!isExplosivePart(partMaterial, partClass) && ItemUtils.isToolExplosive(newTool)) {
-            // Part is NOT explosive but the tool IS - strip the explosive variant.
+            // Part is NOT explosive but the tool IS - we need to make it non-explosive!
             sID = sID.replace("_EXP", "");
-            Pdc.setString(im, sfIDKey, sID);
+            Slimefun.getItemDataService().setItemData(im, sID);
         }
     }
 

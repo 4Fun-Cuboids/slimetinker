@@ -40,11 +40,14 @@ public class PlayerDamagedListener implements Listener {
         friend.setCause(event.getCause());
         friend.setInitialDamage(event.getDamage());
 
+        // Properties
         checkTool(friend);
         checkArmour(friend);
 
+        // Mods
         modChecks(event, player.getInventory().getItemInHand());
 
+        // Settle
         settlePotionEffects(friend);
         event.setDamage(friend.getDamageOverride() == null ? event.getDamage() * friend.getDamageMod() : friend.getDamageOverride());
         if (friend.getDamageMod() == 0 || friend.isCancelEvent()) {
@@ -67,12 +70,15 @@ public class PlayerDamagedListener implements Listener {
         friend.setCause(event.getCause());
         friend.setInitialDamage(event.getDamage());
 
+        // Properties
         checkTool(friend);
         checkArmour(friend);
 
         if (friend.isActionTaken()) {
+            // Mods
             modChecks(event, player.getInventory().getItemInHand());
 
+            // Settle
             settlePotionEffects(friend);
             event.setDamage(friend.getDamageOverride() == null ? event.getDamage() * friend.getDamageMod() : friend.getDamageOverride());
             if (friend.getDamageMod() == 0 || friend.isCancelEvent()) {
@@ -81,10 +87,10 @@ public class PlayerDamagedListener implements Listener {
         }
     }
 
-    private void modChecks(EntityDamageEvent event, ItemStack heldItem) {
+    private void modChecks(EntityDamageEvent event, ItemStack heldItem) { // Entity Damaging player
         Map<String, Integer> modLevels = Modifications.getAllModLevels(heldItem);
 
-        if (event instanceof EntityDamageByEntityEvent && modLevels.containsKey(MaterialCompat.safe(XMaterial.DIAMOND).toString())) {
+        if (event instanceof EntityDamageByEntityEvent && modLevels.containsKey(MaterialCompat.safe(XMaterial.DIAMOND).toString())) { // DIAMOND
             modCheckDiamond((EntityDamageByEntityEvent) event, modLevels.get(MaterialCompat.safe(XMaterial.DIAMOND).toString()));
         }
 

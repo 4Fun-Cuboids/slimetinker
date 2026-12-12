@@ -55,12 +55,17 @@ public final class ItemUtils {
     @Nullable
     public static String getItemName(ItemStack itemStack) {
         SlimefunItem slimefunItem = SlimefunItem.getByItem(itemStack);
-        if (slimefunItem == null) {
-            if (!itemStack.hasItemMeta()) {
-                return itemStack.getType().toString();
-            }
-        } else {
+        if (slimefunItem != null) {
             return slimefunItem.getId();
+        }
+        // SF5 + CraftEngine often makes getByItem null even for real SF items; fall back to
+        // ItemDataService / material so binder validation still sees PART_BINDING_* ids.
+        String id = io.github.mooy1.infinitylib.common.StackUtils.getId(itemStack);
+        if (id != null) {
+            return id;
+        }
+        if (!itemStack.hasItemMeta()) {
+            return itemStack.getType().toString();
         }
         return null;
     }
@@ -728,14 +733,20 @@ public final class ItemUtils {
         i.setItemMeta(im);
     }
 
-    public static boolean isToolExplosive(@Nonnull ItemStack itemStack) {
+    public static boolean isToolExplosive(@Nullable ItemStack itemStack) {
+        if (itemStack == null || !itemStack.hasItemMeta()) {
+            return false;
+        }
         return isToolExplosive(itemStack.getItemMeta());
     }
 
-    public static boolean isToolExplosive(@Nonnull ItemMeta im) {
-        String sfIDKey = new NamespacedKey(Slimefun.instance(), "slimefun_item").toString();
-        String sID = Pdc.getString(im, sfIDKey);
-        return sID.contains("_EXP");
+    public static boolean isToolExplosive(@Nullable ItemMeta im) {
+        if (im == null) {
+            return false;
+        }
+        return Slimefun.getItemDataService().getItemData(im)
+            .map(sID -> sID.contains("_EXP"))
+            .orElse(false);
     }
 
     public static boolean isToolExplosive(@Nonnull String headMaterial, String rodMaterial) {

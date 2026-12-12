@@ -1,108 +1,132 @@
-<p align="center">
-<img width="800" src="https://github.com/Sefiraat/SlimeTinker/blob/master/images/logo/logo.svg"><br><br>
-</p>
+# SlimeThinkers
 
-# SlimeTinker
+Fork / port **SlimeTinker** pod **Slimefun 5** + **Paper 26.x** (Mercaria / Cuboids).
 
-[![Build Status](https://Slimefun5.github.io/builds/Slimefun5/SlimeTinker/stable/badge.svg)](https://Slimefun5.github.io/builds/Slimefun5/SlimeTinker/stable)
-![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/Slimefun5/SlimeTinker/total)
-[![GitHub Followers](https://img.shields.io/github/followers/Slimefun5?style=social)](https://github.com/Slimefun5)
-[![GitHub Stars](https://img.shields.io/github/stars/Slimefun5/SlimeTinker?style=social)](https://github.com/Slimefun5/SlimeTinker)
+Oryginał: [Sefiraat/SlimeTinker](https://github.com/Sefiraat/SlimeTinker) · baza SF5: [Slimefun5/SlimeTinker](https://github.com/Slimefun5/SlimeTinker)
 
-A Slimefun addon inspired by Tinkers' Construct that adds customizable tools and armor with unique traits.
+---
 
-## Requirements
-- Java 25
-- Paper 1.16.* - 26.1.*
-- [Slimefun 5](https://github.com/Slimefun5/Slimefun5)
+## Cel tego forka
 
-## Info
+Addon ma działać jak Tinker’s Construct w Slimefunie: części → stół → tool/armour z traitami i levelowaniem.
 
-For more information about SlimeTinker, please visit my <a href="https://sefiraat.dev/slimetinker/basics">documentation</a> page.
+Na Paperze 26 + SF 5.3.x oryginalna logika (Custom Model / stare PDC / nazwy itemów) **nie składała się** — craft na Tool/Armour Table padał, `/sf cheat` dawał bezużyteczne template’y, a guide/nazwy pod SF5 wymagały resolvera tekstu.
 
-## Features include:
+---
 
-* The ability to melt all Vanilla and Core Slimefun metals and alloys.
-* Casting out metals into nuggets, ingots and blocks for all metals.
-* Casting into tools parts (Axe Heads, Sword Blades etc.) and casting into Armour Plates and Chain Mail Links.
-* Creation of custom tools based on any combination of Head, Binding and Rod parts for a unique tool
-* Creation of custom armour peices based on any combination of Plates, Gambeson and Mail Link parts for a unique armour
-  peice
-* Each Part/metal combination has a specific trait. Traits range from Auto smelting to Levitation, invisibilty to 3x3
-  mining.
-* Tools and Armour peices level as you use them, as they level they unlock new Modifier slots and can promote from
-  Stone > Gold > Iron > Diamond and Netherite or Leather > Chain > Iron > Diamond > Netherite.
-* Modifier slots can be used to add special modifiers to the tool from bonus drops (on top of looting/fortune) to more
-  haste, damage and more.
-* Tools and armour do not break, they just stop working until you repair them using the same metal type the tool is made
-  of. Armour will fall off when in need of repair
-* Parts can be swapped out at will leaving the tool/armour peices level/mods intact. Want to start with Copper to level
-  faster THEN swap to Reinforced for 3x3? Go for it!
-* All effects/mods (when applicable) work with Vanilla Enchants. Damage, exp and durability modifications are all
-  stackable and work nicely with each other.
-* Configurable traits. You can disable any trait you don't want in the configuration file.
+## Środowisko docelowe
 
-For a more detailed look, check out the video from Boomer_1 who runs through the basics of Tinker!
-[![Boomer shows off SlimeTinker](https://res.cloudinary.com/marcomontalbano/image/upload/v1626509062/video_to_markdown/images/youtube--gAUoxj-h26s-c05b58ac6eb4c4700831b2b3070cd403.jpg)](https://youtu.be/gAUoxj-h26s "Boomer shows off SlimeTinker")
+| | |
+|---|---|
+| Server | Paper **26.3** |
+| Slimefun | **5.3.3.8** |
+| Java (runtime) | 25+ (Paper) |
+| Bytecode build | Java **21** (`options.release = 21`) |
+| Soft-depend | InfinityExpansion, SlimefunWarfare, DynaTech, LiteXpansion, TranscEndence, Networks |
 
-## Planned Features include:
+---
 
-* Addition of molten metal types from even more addons!
-* Additional tiers of smeltery that will allow for further automation.
+## Co było nie tak (względem oryginału / starego portu)
 
-## Configuration
+### 1. Persistent Data (PDC) — główna przyczyna padającego craftu
 
-SlimeTinker now supports disabling traits. All the traits are enabled by default. To disable a trait, open the file `/plugins/SlimeTinker/traits.yml`, disable the part under a specific material.
+- Paper wymaga kluczy PDC w formacie `[a-z0-9_-./]` i poprawnego namespace.
+- Stary kod / wrapper nie trzymał się namespace `slimetinker` (w praktyce wpadało w `minecraft:` albo klucze były odrzucane po cichu).
+- Części **wyglądały** OK, ale stół nie czytał `PART_CLASS` / materiału → craft „nie ten slot” / odrzut.
 
-## Suggestions?
+### 2. Walidacja bindera / gambesonu
 
-SlimeTinker has a LOT of properties and effects and I simply do not have enough ideas to flesh out all of it. So I
-really would welcome any and all suggestions in the Slimefun Addon Community Discord (be sure to stick to the
-slimetinker channel!). If you have ideas, please use this [invite](https://discord.gg/CbBYZBEWdR)
+- Tool Table / Armour Table brały binder przez `SlimefunItem.getByItem(...)`.
+- Dla sformowanych części (PDC, nie „surowy” SF item) to wracało `null` → odrzut mimo poprawnego itemu.
+- Naprawa: odczyt **PDC** (+ fallback po ID), nie `getByItem`.
 
-## Credits
+### 3. `/sf cheat` i formowanie PDC
 
-Big thanks to [Riley](https://github.com/Mooy1) for the great InfinityLib which sped things up greatly. Another big
-thanks to [Martin](https://github.com/martinbrom) who helped us out with ideas and direction. Thanks
-to [Boomer](https://www.youtube.com/channel/UC2ZmER18YBRYube-62-JVpA) for testing, feeding back and breaking things for
-me!
+- Dawniej SF clone/`getItem()` zwracał stack **bez** PDC tool/part — cheatowe części nie przechodziły stołów.
+- Naprawa: override `getItem()` na template’ach (domyślnie Iron / String albo Iron-String-Iron) + stamp PDC na stackach materiałów.
+- **Dziś** `/sf cheat` na template’ach SlimeTinker też dostaje sformowany stack z PDC (ten sam `getItem()`). `/st cheat` to wygodniejsze GUI + skróty tool/parts/armour.
 
-## Thanks!
+### 4. Nazwy itemów w Slimefun 5
 
-A big thanks to the owners of **mct.tantrum.org** who have tested nearly everything I have made and really given me direction and drive to make these things and was the first server willing to take the buggy mess that Tinker was, at first, onto their server!
+- W SF5 wyświetlana nazwa w guide/packetach to **zawsze ID**, chyba że jest `ItemTextResolver` / tłumaczenia.
+- Dopisany resolver + `languages/en/items.yml` (oraz composer nazw tool/part), żeby guide i itemy nie wyglądały jak surowe ID.
 
-A big shout-out to GentlemanCheesy who puts a lot of time and effort into making skull textures for me across many of my addons. Without these they would be far blander and certainly not be half as attractive as they are!
+### 5. Build / API
 
-## Developer API
+- Zależność SF podbita do **5.3.3.8** (API z `ItemTextResolver` / blokami tekstu).
+- Wcześniejsze fixy z linii SF5 (reflekcja `TileState`, izolacja eventów 1.8+, strip legacy `me.mrCookieSlime` z jar) zostają w historii — potrzebne, żeby jar w ogóle żył na nowym Paperze.
 
-You can easily depend on this project using [github-gradle](https://github.com/intisy/github-gradle).
+---
 
-In your `build.gradle.kts`:
+## Co zostało przerobione w tym forku (skrót plików)
 
-```kotlin
-plugins {
-    id("io.github.intisy.github-gradle") version "1.8.2.1"
-}
+| Obszar | Pliki / zmiany |
+|---|---|
+| PDC | `compat/Pdc.java` — natywny Bukkit PDC; `utils/Keys.java` — hardcodowany namespace `slimetinker` |
+| Stoły | `ToolTable.java`, `ArmourTable.java` — walidacja po PDC |
+| Cheat / stacki | `PartTemplate`, `ToolTemplate`, `ToolTemplateExplosive`, `ArmourTemplate`, `RepairkitTemplate` — `getItem()` z PDC; `TinkerMaterial` — PDC na head/rod/binding/plates/links/gambeson/repair |
+| Rejestracja części | `Parts.java`, `Guide.java` — `partClass` / `partType` przy konstruktorach |
+| i18n SF5 | `TinkerItemTextResolver`, `TinkerItemTextResolverHook`, `TinkerNameComposer`; `languages/en/items.yml`; hook w `SlimeTinker.onEnable` |
+| Komendy | `Commands.java` — bezpieczny `/st inspect`, `giveparts`, poprawki `generateitem` |
+| Build | `build.gradle.kts` — compileOnly SF 5.3.3.8 |
 
-dependencies {
-    "githubCompileOnly"("Slimefun5:SlimeTinker:v1.1.3.2.14")
-}
+---
+
+## Komendy
+
+| Komenda | Opis |
+|---|---|
+| `/slimetinker` (`/st`, `/tinker`) | Root |
+| `/st cheat` | **GUI** jak `/sf cheat` — kategorie + klik = stack z PDC |
+| `/st cheat <id> [amount]` | Szybkie dawanie po ID |
+| `/st cheat tool\|parts\|armour …` | Gotowy tool / części / armour (domyślnie Iron-String-Iron) |
+| `/st inspect` | Dump PDC tool/part |
+| `/st giveparts` / `/st generateitem` | Alias ścieżek jak wyżej (materiały wymagane) |
+
+`/sf cheat` na itemach SlimeTinker używa nadpisanego `getItem()` → stack z PDC (np. część IRON / binding STRING). `/st cheat` jest wygodniejszy (GUI + gotowe zestawy), ale nie jest już jedynym sposobem na „działający” stack.
+
+---
+
+## Znane problemy / audyt 12.12.2026
+
+Pełny raport audytu Paper 26.3 + SF 5.3.3.8 leży **poza tym repozytorium GitHub**, w katalogu roboczym workspace: `audit/RAPORT-AUDYT.md` (obok `ports/SlimeTinker`). Pakiety A–J (fits, PDC, walidacja części, RecipeType, metrics config itd.) są opisane w `audit/prompt-cursor-*.md`.
+
+---
+
+## Build
+
+```bash
+cd ports/SlimeTinker   # lub root tego repo
+./gradlew shadowJar
 ```
 
-## Wiki
+Artefakt: `build/libs/SlimeTinker-1.0.0-UNOFFICIAL.jar`
 
-[Read more on the Slimefun Wiki...](https://github.com/Slimefun5/Wiki/wiki/SlimeTinker)
+Wymaga lokalnie jara SF używanego w `build.gradle.kts` (`compileOnly(files(...Slimefun-5.3.3.8.jar))`) albo dostosowania ścieżki.
 
-## Discord
+---
 
-You can find Slimefun's community on Discord! Click the badge below to join the server for suggestions/questions or other discussions about this plugin.
+## Deploy (Mercaria)
 
-<p align="center">
-  <a href="https://discord.gg/CbBYZBEWdR">
-    <img src="https://discordapp.com/api/guilds/738626600539160576/widget.png?style=banner2" alt="Discord"/>
-  </a>
-</p>
+1. Skopiuj jar do `plugins/` (np. `/opt/mercaria-survival/plugins`).
+2. Restart serwera.
+3. Smoke test:
+   - `/sf cheat TOOL_PICKAXE` → `/st inspect` (ma być `IS_TOOL`, head/binder/rod).
+   - `/sf cheat` na `PART_*` → craft na Tool / Armour Table.
+   - Guide: nazwy z `en/items.yml`, nie same ID.
 
-## License
+---
 
-This project is open-source and licensed under the GNU General Public License v3.0.
+## Świadomie poza zakresem (na teraz)
+
+- Pełne `languages/*/items.yml` dla wszystkich języków poza `en` (stare tłumaczenia traitów/guide mogą zostać; brakujące ID w checks).
+- Metadane `slimefun-api` pod „addon staleness” w checks SF.
+- Upstream PR do `Slimefun5/SlimeTinker` — ten repo to fork Cuboids (`Cuboids-pl/SlimeThinkers`).
+
+---
+
+## Autorzy / lineage
+
+- Oryginalny addon: **Sefiraat**
+- Port SF5 / Java8-universal: linia **Slimefun5/SlimeTinker**
+- Fixy Paper 26 + SF 5.3.3.8 (PDC, cheat, resolver): **Cuboids / Mercaria**

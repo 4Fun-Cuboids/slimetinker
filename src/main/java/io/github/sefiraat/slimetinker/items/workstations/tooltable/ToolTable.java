@@ -5,8 +5,8 @@ import io.github.sefiraat.slimetinker.items.Guide;
 import io.github.sefiraat.slimetinker.items.templates.ToolDefinition;
 import io.github.sefiraat.slimetinker.utils.GUIItems;
 import io.github.sefiraat.slimetinker.utils.Ids;
-import io.github.sefiraat.slimetinker.utils.ItemUtils;
 import io.github.sefiraat.slimetinker.utils.Keys;
+import io.github.sefiraat.slimetinker.utils.PartValidation;
 import io.github.sefiraat.slimetinker.utils.ThemeUtils;
 import io.github.thebusybiscuit.slimefun5.api.items.ItemGroup;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
@@ -21,7 +21,6 @@ import org.bukkit.entity.Breedable;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 
 import javax.annotation.Nonnull;
 
@@ -55,15 +54,16 @@ public class ToolTable extends TickingMenuBlock {
             ItemStack head = blockMenu.getItemInSlot(INPUT_HEAD);
             ItemStack binding = blockMenu.getItemInSlot(INPUT_BINDING);
             ItemStack rod = blockMenu.getItemInSlot(INPUT_ROD);
-            if (head == null || binding == null || rod == null) {
+            if (head == null || binding == null || rod == null) { // Missing one or more items
                 clearPreview(blockMenu);
                 return;
             }
-            if (!validateClass(head, Ids.HEAD) || !validateBinder(binding) || !validateClass(rod, Ids.ROD)) {
+            if (!validateClass(head, Ids.HEAD) || !validateBinder(binding) || !validateClass(rod, Ids.ROD)) { // One or more items are not the correct part
                 clearPreview(blockMenu);
                 return;
             }
 
+            // All items are valid, lets preview the item!
             blockMenu.replaceExistingItem(PREVIEW_SLOT, getTool(head, binding, rod));
         }
     }
@@ -74,18 +74,14 @@ public class ToolTable extends TickingMenuBlock {
 
     protected ItemStack getTool(@Nonnull ItemStack head, @Nonnull ItemStack binding, @Nonnull ItemStack rod) {
 
-        ItemMeta hm = head.getItemMeta();
-        ItemMeta bm = binding.getItemMeta();
-        ItemMeta rm = rod.getItemMeta();
-
         ItemStack tool;
 
         ToolDefinition toolDefinition = new ToolDefinition(
-            Pdc.getString(hm, Keys.PART_CLASS.toString()),
-            Pdc.getString(hm, Keys.PART_TYPE.toString()),
-            Pdc.getString(hm, Keys.PART_MATERIAL.toString()),
-            Pdc.getString(bm, Keys.PART_MATERIAL.toString()),
-            Pdc.getString(rm, Keys.PART_MATERIAL.toString())
+            Ids.HEAD,
+            PartValidation.type(head, PartValidation.TOOL_HEAD_TYPES),
+            PartValidation.material(head, Ids.HEAD),
+            PartValidation.material(binding, Ids.BINDING),
+            PartValidation.material(rod, Ids.ROD)
         );
 
         if (
@@ -141,24 +137,28 @@ public class ToolTable extends TickingMenuBlock {
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     protected boolean validateClass(ItemStack itemStack, String classType) {
-        if (itemStack == null || !itemStack.hasItemMeta()) {
-            return false;
+        if (Ids.HEAD.equals(classType)) {
+            return PartValidation.material(itemStack, Ids.HEAD) != null
+                && PartValidation.type(itemStack, PartValidation.TOOL_HEAD_TYPES) != null;
         }
-        if (!Pdc.hasString(itemStack.getItemMeta(), Keys.PART_CLASS.toString())) {
-            return false;
-        }
-        String type = Pdc.getString(itemStack.getItemMeta(), Keys.PART_CLASS.toString());
-        assert type != null;
-        return type.equals(classType);
+        return PartValidation.material(itemStack, classType) != null;
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     protected boolean validateBinder(ItemStack itemStack) {
-        if (itemStack == null || !itemStack.hasItemMeta()) {
-            return false;
+        return PartValidation.material(itemStack, Ids.BINDING) != null;
+    }
+
+    /** Debug line for craft failures: SF id + PART_CLASS/PART_MATERIAL/PART_TYPE from PDC. */
+    private static String describePart(ItemStack item) {
+        if (item == null) {
+            return "[empty]";
         }
-        String name = ItemUtils.getItemName(itemStack);
-        return name != null && name.startsWith("PART_BINDING_");
+        String id = io.github.mooy1.infinitylib.common.StackUtils.getIdOrType(item);
+        String partClass = Pdc.getString(item, Keys.PART_CLASS.toString());
+        String mat = Pdc.getString(item, Keys.PART_MATERIAL.toString());
+        String type = Pdc.getString(item, Keys.PART_TYPE.toString());
+        return "[id=" + id + " class=" + partClass + " mat=" + mat + " type=" + type + "]";
     }
 
     protected void craft(BlockMenu blockMenu, Player player) {
@@ -167,16 +167,27 @@ public class ToolTable extends TickingMenuBlock {
         ItemStack binding = blockMenu.getItemInSlot(INPUT_BINDING);
         ItemStack rod = blockMenu.getItemInSlot(INPUT_ROD);
 
-        if (head == null || binding == null || rod == null) {
+        if (head == null || binding == null || rod == null) { // Missing one or more items
             player.sendMessage(ThemeUtils.ERROR + "Not all items present");
             return;
         }
-        if (!validateClass(head, Ids.HEAD) || !validateBinder(binding) || !validateClass(rod, Ids.ROD)) {
+        boolean headOk = validateClass(head, Ids.HEAD);
+        boolean bindOk = validateBinder(binding);
+        boolean rodOk = validateClass(rod, Ids.ROD);
+        if (!headOk || !bindOk || !rodOk) {
             player.sendMessage(ThemeUtils.WARNING + "One or more items are either not Tinker's parts or in the wrong slot?");
+            player.sendMessage(ThemeUtils.WARNING + "Rod(left): " + (rodOk ? "OK" : "FAIL") + " " + describePart(rod));
+            player.sendMessage(ThemeUtils.WARNING + "Bind(mid): " + (bindOk ? "OK" : "FAIL") + " " + describePart(binding));
+            player.sendMessage(ThemeUtils.WARNING + "Head(right): " + (headOk ? "OK" : "FAIL") + " " + describePart(head));
             return;
         }
 
-        blockMenu.pushItem(getTool(head, binding, rod).clone(), OUTPUT_SLOT);
+        ItemStack tool = getTool(head, binding, rod).clone();
+        if (!blockMenu.fits(tool, OUTPUT_SLOT)) {
+            player.sendMessage(ThemeUtils.WARNING + "Clear the output slot first");
+            return;
+        }
+        blockMenu.pushItem(tool, OUTPUT_SLOT);
         blockMenu.getItemInSlot(INPUT_HEAD).setAmount(blockMenu.getItemInSlot(INPUT_HEAD).getAmount() - 1);
         blockMenu.getItemInSlot(INPUT_BINDING).setAmount(blockMenu.getItemInSlot(INPUT_BINDING).getAmount() - 1);
         blockMenu.getItemInSlot(INPUT_ROD).setAmount(blockMenu.getItemInSlot(INPUT_ROD).getAmount() - 1);

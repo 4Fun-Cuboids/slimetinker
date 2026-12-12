@@ -4,7 +4,8 @@ description: An addon that is trying to recreate Tinker's Construct within Slime
 main: io.github.sefiraat.slimetinker.SlimeTinker
 website: https://github.com/Sefiraat/SlimeTinker
 version: ${version}
-api-version: 1.16
+# Paper 26.x still accepts legacy api-version strings; keep broad for SF5 loader.
+api-version: '1.21'
 depend:
   - Slimefun
 softdepend:

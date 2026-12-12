@@ -187,60 +187,40 @@ public class TinkerMaterialManager {
             if (cm.getFormGem() != null) {
                 ItemStack i = ItemUtils.getItemByID(cm.getFormGem());
                 if (i == null) {
-                    Material material = Material.getMaterial(cm.getFormGem());
-                    if (material != null) {
-                        i = new ItemStack(material);
-                    }
+                    i = new ItemStack(Material.valueOf(cm.getFormGem()));
                 }
-                if (i != null) {
-                    MAP_CAST_GEM.put(cm, i);
-                    meltingRecipes.put(cm.getFormGem(), new MoltenResult(cm, AMOUNT_GEM));
-                }
+                MAP_CAST_GEM.put(cm, i);
+                meltingRecipes.put(cm.getFormGem(), new MoltenResult(cm, AMOUNT_GEM));
             }
 
             // Blocks
             if (cm.getFormBlock() != null) {
                 ItemStack i = ItemUtils.getItemByID(cm.getFormBlock());
                 if (i == null) {
-                    Material material = Material.getMaterial(cm.getFormBlock());
-                    if (material != null) {
-                        i = new ItemStack(material);
-                    }
+                    i = new ItemStack(Material.valueOf(cm.getFormBlock()));
                 }
-                if (i != null) {
-                    MAP_CAST_BLOCK.put(cm, i);
-                    meltingRecipes.put(cm.getFormBlock(), new MoltenResult(cm, AMOUNT_BLOCK));
-                }
+                MAP_CAST_BLOCK.put(cm, i);
+                meltingRecipes.put(cm.getFormBlock(), new MoltenResult(cm, AMOUNT_BLOCK));
             }
 
             // Ingots
             if (cm.getFormIngot() != null) {
                 ItemStack i = ItemUtils.getItemByID(cm.getFormIngot());
                 if (i == null) {
-                    Material material = Material.getMaterial(cm.getFormIngot());
-                    if (material != null) {
-                        i = new ItemStack(material);
-                    }
+                    i = new ItemStack(Material.valueOf(cm.getFormIngot()));
                 }
-                if (i != null) {
-                    MAP_CAST_INGOT.put(cm, i);
-                    meltingRecipes.put(cm.getFormIngot(), new MoltenResult(cm, AMOUNT_INGOT));
-                }
+                MAP_CAST_INGOT.put(cm, i);
+                meltingRecipes.put(cm.getFormIngot(), new MoltenResult(cm, AMOUNT_INGOT));
             }
 
             // Nuggets
             if (cm.getFormNugget() != null) {
                 ItemStack i = ItemUtils.getItemByID(cm.getFormNugget());
                 if (i == null) {
-                    Material material = Material.getMaterial(cm.getFormNugget());
-                    if (material != null) {
-                        i = new ItemStack(material);
-                    }
+                    i = new ItemStack(Material.valueOf(cm.getFormNugget()));
                 }
-                if (i != null) {
-                    MAP_CAST_NUGGET.put(cm, i);
-                    meltingRecipes.put(cm.getFormNugget(), new MoltenResult(cm, AMOUNT_NUGGET));
-                }
+                MAP_CAST_NUGGET.put(cm, i);
+                meltingRecipes.put(cm.getFormNugget(), new MoltenResult(cm, AMOUNT_NUGGET));
             }
 
             // Ores

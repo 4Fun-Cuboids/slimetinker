@@ -8,15 +8,94 @@ import org.bukkit.Material;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @SuppressWarnings("SpellCheckingInspection")
 public final class ThemeUtils {
 
+    /**
+     * First-seen English name/lore per Slimefun id from {@code themedItemStack} calls.
+     * Used to dump {@code languages/en/items.yml} (admin flag / dump command).
+     */
+    private static final Map<String, CapturedText> CAPTURED_EN = new LinkedHashMap<>();
+
     private ThemeUtils() {
         throw new UnsupportedOperationException("Utility Class");
+    }
+
+    public static final class CapturedText {
+        public final String name;
+        public final List<String> lore;
+
+        CapturedText(String name, List<String> lore) {
+            this.name = name;
+            this.lore = Collections.unmodifiableList(new ArrayList<>(lore));
+        }
+    }
+
+    @Nonnull
+    public static Map<String, CapturedText> getCapturedEnglish() {
+        return Collections.unmodifiableMap(CAPTURED_EN);
+    }
+
+    private static void capture(@Nonnull String id, @Nonnull ThemeItemType type, @Nonnull String name, @Nonnull List<String> loreLines) {
+        if (CAPTURED_EN.containsKey(id)) {
+            return;
+        }
+        String colouredName = toAmpersand(itemTypeColor(type) + name);
+        List<String> lore = new ArrayList<>();
+        for (String s : loreLines) {
+            lore.add(toAmpersand(PASSIVE + s));
+        }
+        lore.add("");
+        lore.add(toAmpersand(itemTypeDescriptor(type)));
+        CAPTURED_EN.put(id, new CapturedText(colouredName, lore));
+    }
+
+    /** Converts § colour codes (incl. hex §x§R…) to {@code &} form for items.yml. */
+    @Nonnull
+    public static String toAmpersand(@Nonnull String input) {
+        StringBuilder out = new StringBuilder(input.length());
+        for (int i = 0; i < input.length(); i++) {
+            char c = input.charAt(i);
+            if (c == ChatColor.COLOR_CHAR && i + 1 < input.length()) {
+                out.append('&').append(input.charAt(i + 1));
+                i++;
+            } else {
+                out.append(c);
+            }
+        }
+        return out.toString();
+    }
+
+    @Nullable
+    public static String dumpCapturedEnglishYaml() {
+        if (CAPTURED_EN.isEmpty()) {
+            return null;
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append("# English item names for SlimeTinker (captured from ThemeUtils.themedItemStack)\n");
+        for (Map.Entry<String, CapturedText> e : CAPTURED_EN.entrySet()) {
+            sb.append(e.getKey()).append(":\n");
+            sb.append("  name: \"").append(escapeYaml(e.getValue().name)).append("\"\n");
+            if (!e.getValue().lore.isEmpty()) {
+                sb.append("  lore:\n");
+                for (String line : e.getValue().lore) {
+                    sb.append("    - \"").append(escapeYaml(line)).append("\"\n");
+                }
+            }
+        }
+        return sb.toString();
+    }
+
+    private static String escapeYaml(String s) {
+        return s.replace("\\", "\\\\").replace("\"", "\\\"");
     }
 
     public static final ChatColor WARNING = ChatColor.YELLOW;
@@ -69,14 +148,13 @@ public final class ThemeUtils {
     public static final String LORE_MULTIBLOCK = ITEM_TYPEDESC + "Mutliblock";
 
     /**
-     * @implNote Slimefun core no longer bakes a placeholder lore line onto fresh item templates (name/lore
-     *           are resolved per-viewer at render time), so a brand-new {@link ItemMeta} has no lore
-     *           component at all and {@link ItemMeta#getLore()} returns null instead of an empty list.
+     * Paper 26.x / modern ItemMeta may return null from {@link ItemMeta#getLore()}
+     * when no lore is present (older Bukkit often returned an empty list).
      */
     @Nonnull
-    private static List<String> mutableLore(@Nonnull ItemMeta meta) {
-        List<String> lore = meta.getLore();
-        return lore != null ? lore : new ArrayList<>();
+    private static List<String> mutableLore(ItemMeta im) {
+        List<String> lore = im.getLore();
+        return lore != null ? new ArrayList<>(lore) : new ArrayList<>();
     }
 
     @Nonnull
@@ -87,6 +165,7 @@ public final class ThemeUtils {
                                                     String name,
                                                     String... loreLines
     ) {
+        capture(id, type, name, List.of(loreLines));
         BaseItem itemStack = new BaseItem(
             id,
             skull,
@@ -113,6 +192,7 @@ public final class ThemeUtils {
                                                     String name,
                                                     String... loreLines
     ) {
+        capture(id, type, name, List.of(loreLines));
         BaseItem itemStack = new BaseItem(
             id,
             material,
@@ -139,6 +219,7 @@ public final class ThemeUtils {
                                                     String name,
                                                     List<String> loreLines
     ) {
+        capture(id, type, name, loreLines);
         BaseItem itemStack = new BaseItem(
             id,
             skull,
@@ -165,6 +246,7 @@ public final class ThemeUtils {
                                                     String name,
                                                     List<String> loreLines
     ) {
+        capture(id, type, name, loreLines);
         BaseItem itemStack = new BaseItem(
             id,
             material,
