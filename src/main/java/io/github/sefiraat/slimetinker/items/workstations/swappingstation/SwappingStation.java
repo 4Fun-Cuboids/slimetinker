@@ -173,6 +173,11 @@ public class SwappingStation extends MenuBlock {
         String sfIDKey = new NamespacedKey(Slimefun.instance(), "slimefun_item").toString();
         String sID = Pdc.getString(im, sfIDKey);
 
+        if (sID == null) {
+            // Not a Slimefun tool: guessing an id here would turn it into a non-existent item.
+            return;
+        }
+
         if (isExplosivePart(partMaterial, partClass) && !ItemUtils.isToolExplosive(newTool)) {
             // Part IS explosive but the tool is NOT - we need to make it explosive!
             sID = sID + "_EXP";
