@@ -1,18 +1,16 @@
 package io.github.sefiraat.slimetinker.items.workstations.armourtable;
 
-import io.github.mooy1.infinitylib.common.StackUtils;
 import io.github.mooy1.infinitylib.machines.MenuBlock;
 import io.github.sefiraat.slimetinker.items.Guide;
 import io.github.sefiraat.slimetinker.items.templates.ArmourDefinition;
 import io.github.sefiraat.slimetinker.utils.GUIItems;
 import io.github.sefiraat.slimetinker.utils.Ids;
-import io.github.sefiraat.slimetinker.utils.Keys;
+import io.github.sefiraat.slimetinker.utils.PartValidation;
 import io.github.sefiraat.slimetinker.utils.ThemeUtils;
 import io.github.thebusybiscuit.slimefun5.api.items.ItemGroup;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun5.api.recipes.RecipeType;
-import io.github.sefiraat.slimetinker.compat.Pdc;
 import io.github.thebusybiscuit.slimefun5.utils.ChestMenuUtils;
 import me.mrCookieSlime.CSCoreLibPlugin.Configuration.Config;
 import me.mrCookieSlime.Slimefun.Objects.handlers.BlockTicker;
@@ -23,7 +21,6 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 
 import javax.annotation.Nonnull;
 
@@ -91,18 +88,14 @@ public class ArmourTable extends MenuBlock {
 
     protected ItemStack getTool(ItemStack p, ItemStack g, ItemStack l) {
 
-        ItemMeta pm = p.getItemMeta();
-        ItemMeta gm = g.getItemMeta();
-        ItemMeta lm = l.getItemMeta();
-
         ItemStack armour;
 
         ArmourDefinition armourDefinition = new ArmourDefinition(
-            Pdc.getString(pm, Keys.PART_CLASS.toString()),
-            Pdc.getString(pm, Keys.PART_TYPE.toString()),
-            Pdc.getString(pm, Keys.PART_MATERIAL.toString()),
-            Pdc.getString(gm, Keys.PART_MATERIAL.toString()),
-            Pdc.getString(lm, Keys.PART_MATERIAL.toString())
+            Ids.PLATE,
+            PartValidation.type(p, PartValidation.ARMOUR_PLATE_TYPES),
+            PartValidation.material(p, Ids.PLATE),
+            PartValidation.material(g, Ids.GAMBESON),
+            PartValidation.material(l, Ids.LINKS)
         );
 
         switch (armourDefinition.getPartType()) {
@@ -127,30 +120,16 @@ public class ArmourTable extends MenuBlock {
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     protected boolean validateClass(ItemStack itemStack, String classType) {
-        if (itemStack == null || !itemStack.hasItemMeta()) { // No item
-            return false;
+        if (Ids.PLATE.equals(classType)) {
+            return PartValidation.material(itemStack, Ids.PLATE) != null
+                && PartValidation.type(itemStack, PartValidation.ARMOUR_PLATE_TYPES) != null;
         }
-        String type = Pdc.getString(itemStack, Keys.PART_CLASS.toString());
-        if (type == null) {
-            type = Pdc.getString(itemStack.getItemMeta(), Keys.PART_CLASS.toString());
-        }
-        return classType.equals(type);
+        return PartValidation.material(itemStack, classType) != null;
     }
 
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     protected boolean validateGambeson(ItemStack itemStack) {
-        if (itemStack == null || !itemStack.hasItemMeta()) { // No item
-            return false;
-        }
-        String partClass = Pdc.getString(itemStack, Keys.PART_CLASS.toString());
-        if (partClass == null) {
-            partClass = Pdc.getString(itemStack.getItemMeta(), Keys.PART_CLASS.toString());
-        }
-        if (Ids.GAMBESON.equals(partClass)) {
-            return true;
-        }
-        String id = StackUtils.getIdOrType(itemStack);
-        return id != null && id.startsWith("PART_GAMBESON_");
+        return PartValidation.material(itemStack, Ids.GAMBESON) != null;
     }
 
     protected void craft(BlockMenu blockMenu, Player player) {

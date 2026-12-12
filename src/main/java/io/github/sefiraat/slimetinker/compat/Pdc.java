@@ -109,6 +109,34 @@ public final class Pdc {
         }
     }
 
+    /**
+     * Typed read that never throws on mismatched tag types (Paper {@code has} + try/catch).
+     */
+    private static <T> T read(PersistentDataContainer pdc, NamespacedKey key, PersistentDataType<?, T> type) {
+        if (pdc == null || key == null || type == null) {
+            return null;
+        }
+        try {
+            if (!pdc.has(key, type)) {
+                return null;
+            }
+            return pdc.get(key, type);
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    private static boolean hasTyped(PersistentDataContainer pdc, NamespacedKey key, PersistentDataType<?, ?> type) {
+        if (pdc == null || key == null || type == null) {
+            return false;
+        }
+        try {
+            return pdc.has(key, type);
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
+    }
+
     public static void setString(Object h, String k, String v) {
         NamespacedKey key = bukkitKey(k);
         if (key == null || v == null) {
@@ -124,13 +152,9 @@ public final class Pdc {
         }
         ItemMeta meta = metaOf(h);
         if (meta != null) {
-            return meta.getPersistentDataContainer().get(key, PersistentDataType.STRING);
+            return read(meta.getPersistentDataContainer(), key, PersistentDataType.STRING);
         }
-        PersistentDataContainer pdc = container(h);
-        if (pdc == null) {
-            return null;
-        }
-        return pdc.get(key, PersistentDataType.STRING);
+        return read(container(h), key, PersistentDataType.STRING);
     }
 
     public static String getString(Object h, String k, String def) {
@@ -143,7 +167,15 @@ public final class Pdc {
     }
 
     public static boolean hasString(Object h, String k) {
-        return getString(h, k) != null;
+        NamespacedKey key = bukkitKey(k);
+        if (key == null) {
+            return false;
+        }
+        ItemMeta meta = metaOf(h);
+        if (meta != null) {
+            return hasTyped(meta.getPersistentDataContainer(), key, PersistentDataType.STRING);
+        }
+        return hasTyped(container(h), key, PersistentDataType.STRING);
     }
 
     public static void setInt(Object h, String k, int v) {
@@ -163,15 +195,12 @@ public final class Pdc {
         if (key == null) {
             return def;
         }
-        Integer v = null;
+        Integer v;
         ItemMeta meta = metaOf(h);
         if (meta != null) {
-            v = meta.getPersistentDataContainer().get(key, PersistentDataType.INTEGER);
+            v = read(meta.getPersistentDataContainer(), key, PersistentDataType.INTEGER);
         } else {
-            PersistentDataContainer pdc = container(h);
-            if (pdc != null) {
-                v = pdc.get(key, PersistentDataType.INTEGER);
-            }
+            v = read(container(h), key, PersistentDataType.INTEGER);
         }
         return v != null ? v : def;
     }
@@ -183,10 +212,9 @@ public final class Pdc {
         }
         ItemMeta meta = metaOf(h);
         if (meta != null) {
-            return meta.getPersistentDataContainer().has(key, PersistentDataType.INTEGER);
+            return hasTyped(meta.getPersistentDataContainer(), key, PersistentDataType.INTEGER);
         }
-        PersistentDataContainer pdc = container(h);
-        return pdc != null && pdc.has(key, PersistentDataType.INTEGER);
+        return hasTyped(container(h), key, PersistentDataType.INTEGER);
     }
 
     public static void setLong(Object h, String k, long v) {
@@ -206,15 +234,12 @@ public final class Pdc {
         if (key == null) {
             return def;
         }
-        Long v = null;
+        Long v;
         ItemMeta meta = metaOf(h);
         if (meta != null) {
-            v = meta.getPersistentDataContainer().get(key, PersistentDataType.LONG);
+            v = read(meta.getPersistentDataContainer(), key, PersistentDataType.LONG);
         } else {
-            PersistentDataContainer pdc = container(h);
-            if (pdc != null) {
-                v = pdc.get(key, PersistentDataType.LONG);
-            }
+            v = read(container(h), key, PersistentDataType.LONG);
         }
         return v != null ? v : def;
     }
@@ -236,15 +261,12 @@ public final class Pdc {
         if (key == null) {
             return def;
         }
-        Double v = null;
+        Double v;
         ItemMeta meta = metaOf(h);
         if (meta != null) {
-            v = meta.getPersistentDataContainer().get(key, PersistentDataType.DOUBLE);
+            v = read(meta.getPersistentDataContainer(), key, PersistentDataType.DOUBLE);
         } else {
-            PersistentDataContainer pdc = container(h);
-            if (pdc != null) {
-                v = pdc.get(key, PersistentDataType.DOUBLE);
-            }
+            v = read(container(h), key, PersistentDataType.DOUBLE);
         }
         return v != null ? v : def;
     }
@@ -262,15 +284,12 @@ public final class Pdc {
         if (key == null) {
             return false;
         }
-        Byte v = null;
+        Byte v;
         ItemMeta meta = metaOf(h);
         if (meta != null) {
-            v = meta.getPersistentDataContainer().get(key, PersistentDataType.BYTE);
+            v = read(meta.getPersistentDataContainer(), key, PersistentDataType.BYTE);
         } else {
-            PersistentDataContainer pdc = container(h);
-            if (pdc != null) {
-                v = pdc.get(key, PersistentDataType.BYTE);
-            }
+            v = read(container(h), key, PersistentDataType.BYTE);
         }
         return v != null && v != 0;
     }
