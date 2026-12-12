@@ -15,14 +15,8 @@ github {
     }
 }
 
-java {
-    // Build on the installed JDK 27, emit Java 21 bytecode so Shadow's ASM
-    // can relocate and Paper 26.3 (Java 25+) can still load the jar.
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(27))
-    }
-}
-
+// Java 21 bytecode, whatever JDK runs Gradle, so Shadow's ASM can relocate
+// and Paper 26.3 (Java 25+) can still load the jar.
 tasks.withType<JavaCompile>().configureEach {
     options.release.set(21)
 }

@@ -61,7 +61,7 @@ Aliasy: `/slimetinker`, `/st`, `/tinker`.
 
 Wynik: `build/libs/SlimeTinker-1.0.0-UNOFFICIAL.jar`.
 
-`build.gradle.kts` pobiera `Slimefun-5.3.3.jar` z wydań Slimefun5. Gradle uruchamiaj na JDK 27, bytecode jest w wersji 21.
+`build.gradle.kts` pobiera `Slimefun-5.3.3.jar` z wydań Slimefun5. Gradle uruchamiaj na JDK 25 lub nowszym, bytecode jest w wersji 21.
 
 ## Dokumentacja
 
