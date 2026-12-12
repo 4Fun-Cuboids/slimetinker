@@ -465,6 +465,7 @@ public class TinkerMaterial {
         );
         Pdc.setString(i, Keys.PART_MATERIAL.toString(), name);
         Pdc.setString(i, Keys.PART_CLASS.toString(), Ids.HEAD);
+        Pdc.setString(i, Keys.PART_TYPE.toString(), type);
         return i;
     }
 
@@ -512,6 +513,7 @@ public class TinkerMaterial {
         );
         Pdc.setString(i, Keys.PART_MATERIAL.toString(), name);
         Pdc.setString(i, Keys.PART_CLASS.toString(), Ids.PLATE);
+        Pdc.setString(i, Keys.PART_TYPE.toString(), type);
         return i;
     }
 

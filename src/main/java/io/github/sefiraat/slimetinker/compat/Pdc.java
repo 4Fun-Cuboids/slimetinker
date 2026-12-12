@@ -2,7 +2,10 @@ package io.github.sefiraat.slimetinker.compat;
 
 import java.util.Locale;
 import java.util.Optional;
+import java.util.function.Consumer;
 
+import io.github.sefiraat.slimetinker.SlimeTinker;
+import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
@@ -19,6 +22,9 @@ import org.bukkit.persistence.PersistentDataType;
  * and Tool/Armour tables rejected every part.
  * <p>
  * All keys are normalised to {@code [a-z0-9_-./]} before use.
+ * <p>
+ * Slimefun 5 {@link SlimefunItemStack} is a wrapper (not an {@link ItemStack});
+ * writes go through {@code editMeta}, reads through {@code getItemMeta}.
  */
 public final class Pdc {
 
@@ -45,6 +51,20 @@ public final class Pdc {
         return null;
     }
 
+    /**
+     * Resolve ItemMeta for ItemStack / SlimefunItemStack. Other holder types return null
+     * (use {@link #container} / PersistentDataHolder path instead).
+     */
+    private static ItemMeta metaOf(Object h) {
+        if (h instanceof SlimefunItemStack sfis) {
+            return sfis.getItemMeta();
+        }
+        if (h instanceof ItemStack stack) {
+            return stack.getItemMeta();
+        }
+        return null;
+    }
+
     private static PersistentDataContainer container(Object holder) {
         if (holder instanceof ItemMeta meta) {
             return meta.getPersistentDataContainer();
@@ -52,17 +72,28 @@ public final class Pdc {
         if (holder instanceof PersistentDataHolder pdh) {
             return pdh.getPersistentDataContainer();
         }
-        if (holder instanceof ItemStack stack) {
-            ItemMeta meta = stack.getItemMeta();
-            return meta == null ? null : meta.getPersistentDataContainer();
+        ItemMeta meta = metaOf(holder);
+        if (meta != null) {
+            return meta.getPersistentDataContainer();
         }
         return null;
     }
 
     /**
+     * SlimefunItemStack writes via editMeta (updates internal delegate).
      * ItemStack.getItemMeta() returns a copy — writes must be applied back via setItemMeta.
      */
-    private static void write(Object holder, java.util.function.Consumer<PersistentDataContainer> writer) {
+    private static void write(Object holder, Consumer<PersistentDataContainer> writer) {
+        if (holder instanceof SlimefunItemStack sfis) {
+            boolean ok = sfis.editMeta(meta -> writer.accept(meta.getPersistentDataContainer()));
+            if (!ok) {
+                SlimeTinker plugin = SlimeTinker.getInstance();
+                if (plugin != null) {
+                    plugin.getLogger().warning("Pdc.write: SlimefunItemStack.editMeta failed for " + sfis.getItemId());
+                }
+            }
+            return;
+        }
         if (holder instanceof ItemStack stack) {
             ItemMeta meta = stack.getItemMeta();
             if (meta == null) {
@@ -91,11 +122,8 @@ public final class Pdc {
         if (key == null) {
             return null;
         }
-        if (h instanceof ItemStack stack) {
-            ItemMeta meta = stack.getItemMeta();
-            if (meta == null) {
-                return null;
-            }
+        ItemMeta meta = metaOf(h);
+        if (meta != null) {
             return meta.getPersistentDataContainer().get(key, PersistentDataType.STRING);
         }
         PersistentDataContainer pdc = container(h);
@@ -136,11 +164,9 @@ public final class Pdc {
             return def;
         }
         Integer v = null;
-        if (h instanceof ItemStack stack) {
-            ItemMeta meta = stack.getItemMeta();
-            if (meta != null) {
-                v = meta.getPersistentDataContainer().get(key, PersistentDataType.INTEGER);
-            }
+        ItemMeta meta = metaOf(h);
+        if (meta != null) {
+            v = meta.getPersistentDataContainer().get(key, PersistentDataType.INTEGER);
         } else {
             PersistentDataContainer pdc = container(h);
             if (pdc != null) {
@@ -155,9 +181,9 @@ public final class Pdc {
         if (key == null) {
             return false;
         }
-        if (h instanceof ItemStack stack) {
-            ItemMeta meta = stack.getItemMeta();
-            return meta != null && meta.getPersistentDataContainer().has(key, PersistentDataType.INTEGER);
+        ItemMeta meta = metaOf(h);
+        if (meta != null) {
+            return meta.getPersistentDataContainer().has(key, PersistentDataType.INTEGER);
         }
         PersistentDataContainer pdc = container(h);
         return pdc != null && pdc.has(key, PersistentDataType.INTEGER);
@@ -181,11 +207,9 @@ public final class Pdc {
             return def;
         }
         Long v = null;
-        if (h instanceof ItemStack stack) {
-            ItemMeta meta = stack.getItemMeta();
-            if (meta != null) {
-                v = meta.getPersistentDataContainer().get(key, PersistentDataType.LONG);
-            }
+        ItemMeta meta = metaOf(h);
+        if (meta != null) {
+            v = meta.getPersistentDataContainer().get(key, PersistentDataType.LONG);
         } else {
             PersistentDataContainer pdc = container(h);
             if (pdc != null) {
@@ -213,11 +237,9 @@ public final class Pdc {
             return def;
         }
         Double v = null;
-        if (h instanceof ItemStack stack) {
-            ItemMeta meta = stack.getItemMeta();
-            if (meta != null) {
-                v = meta.getPersistentDataContainer().get(key, PersistentDataType.DOUBLE);
-            }
+        ItemMeta meta = metaOf(h);
+        if (meta != null) {
+            v = meta.getPersistentDataContainer().get(key, PersistentDataType.DOUBLE);
         } else {
             PersistentDataContainer pdc = container(h);
             if (pdc != null) {
@@ -241,11 +263,9 @@ public final class Pdc {
             return false;
         }
         Byte v = null;
-        if (h instanceof ItemStack stack) {
-            ItemMeta meta = stack.getItemMeta();
-            if (meta != null) {
-                v = meta.getPersistentDataContainer().get(key, PersistentDataType.BYTE);
-            }
+        ItemMeta meta = metaOf(h);
+        if (meta != null) {
+            v = meta.getPersistentDataContainer().get(key, PersistentDataType.BYTE);
         } else {
             PersistentDataContainer pdc = container(h);
             if (pdc != null) {
