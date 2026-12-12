@@ -6,7 +6,7 @@
 |---|---|
 | `RAPORT-AUDYT.md` | Pełny raport audytu: inwentarz, PDC, crafting, stoły, integracja, lista błędów P0–P3. |
 | `RAPORT-UPSTREAM-DIFF.md` | Porównanie upstream `Slimefun5/SlimeTinker` (`main`, `development`) z linią Cuboids. |
-| `prompt-cursor-*.md` | Opisy pakietów poprawek A–J. |
+| `prompt-*.md` | Opisy pakietów poprawek A–J. |
 | `config-changes/` | Proponowane zmiany konfiguracji Slimefun (pakiet I). Do zatwierdzenia, nie zostały wdrożone. |
 | `harness/` | Wtyczka testowa `STAudit` (źródło) i skrypty uruchamiające izolowaną kopię serwera w dwóch fazach. |
 | `results/` | Wyniki testów i logi startu z audytu, sprzed poprawek. |

@@ -200,7 +200,7 @@ Jak uruchomić ponownie (skrypty mają ścieżki do katalogu tymczasowego; popra
 1. `bash prep.sh <nowy-katalog> <jar-slimetinker> <port>` tworzy kopię `server-test` z wyłączoną telemetrią.
 2. `run-audit.ps1 -Server <katalog>` uruchamia oba boot-y.
 
-Uwaga: w środowisku Claude Java nie mogła otworzyć selektora NIO, więc serwer był uruchamiany z panelu Terminal użytkownika.
+Uwaga: w środowisku testowym Java nie mogła otworzyć selektora NIO, więc serwer był uruchamiany z panelu Terminal użytkownika.
 
 Znane ograniczenie harnessu: `CRAFT-03/04` (pełne `craft()` Workbencha) padają na `getWorld()==null` testowego gracza. To artefakt testu, a nie plugina. Wynik Workbencha jest udowodniony przez `CRAFT-03r` (odczyt zarejestrowanej receptury).
 
