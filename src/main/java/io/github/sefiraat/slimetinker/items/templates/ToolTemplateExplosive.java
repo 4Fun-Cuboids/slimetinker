@@ -1,35 +1,54 @@
 package io.github.sefiraat.slimetinker.items.templates;
 
+import io.github.sefiraat.slimetinker.compat.Pdc;
 import io.github.sefiraat.slimetinker.items.tinkermaterials.TinkerMaterialManager;
 import io.github.sefiraat.slimetinker.utils.Experience;
 import io.github.sefiraat.slimetinker.utils.Ids;
 import io.github.sefiraat.slimetinker.utils.ItemUtils;
 import io.github.sefiraat.slimetinker.utils.Keys;
+import io.github.sefiraat.slimetinker.utils.MaterialCompat;
 import io.github.sefiraat.slimetinker.utils.ThemeUtils;
 import io.github.thebusybiscuit.slimefun5.api.items.ItemGroup;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun5.api.recipes.RecipeType;
 import io.github.thebusybiscuit.slimefun5.implementation.items.tools.ExplosiveTool;
-import io.github.sefiraat.slimetinker.utils.MaterialCompat;
-import io.github.sefiraat.slimetinker.compat.Pdc;
 import io.github.thebusybiscuit.slimefun5.libraries.xseries.XMaterial;
 import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
+import javax.annotation.Nonnull;
 import java.text.MessageFormat;
 
 public class ToolTemplateExplosive extends ExplosiveTool {
 
-    public ToolTemplateExplosive(ItemGroup itemGroup, SlimefunItemStack item, RecipeType recipeType, ItemStack[] recipe) {
-        super(itemGroup, item, recipeType, recipe);
+    private final String toolType;
 
+    public ToolTemplateExplosive(ItemGroup itemGroup, SlimefunItemStack item, RecipeType recipeType, ItemStack[] recipe) {
+        this(itemGroup, item, recipeType, recipe, Ids.PICKAXE);
+    }
+
+    public ToolTemplateExplosive(
+        ItemGroup itemGroup,
+        SlimefunItemStack item,
+        RecipeType recipeType,
+        ItemStack[] recipe,
+        String toolType
+    ) {
+        super(itemGroup, item, recipeType, recipe);
+        this.toolType = toolType;
+    }
+
+    @Override
+    @Nonnull
+    public ItemStack getItem() {
+        return getStack(new ToolDefinition(Ids.HEAD, toolType, Ids.IRON, Ids.STRING, Ids.IRON));
     }
 
     public static boolean isTool(ItemStack itemStack) {
-        return itemStack.hasItemMeta() &&
-            Pdc.hasString(itemStack.getItemMeta(), Keys.TOOL_INFO_IS_TOOL.toString());
+        return itemStack.hasItemMeta()
+            && Pdc.hasString(itemStack.getItemMeta(), Keys.TOOL_INFO_IS_TOOL.toString());
     }
 
     public String getName(ToolDefinition toolDefinition) {
@@ -64,8 +83,7 @@ public class ToolTemplateExplosive extends ExplosiveTool {
     }
 
     public ItemStack getStack(ToolDefinition toolDefinition) {
-
-        ItemStack itemStack = this.getItem().clone();
+        ItemStack itemStack = super.getItem().clone();
 
         itemStack.setType(getMaterial(toolDefinition));
         ItemMeta im = itemStack.getItemMeta();
@@ -88,5 +106,3 @@ public class ToolTemplateExplosive extends ExplosiveTool {
         return false;
     }
 }
-
-

@@ -12,6 +12,7 @@ import io.github.sefiraat.slimetinker.utils.MaterialCompat;
 import io.github.sefiraat.slimetinker.utils.SkullTextures;
 import io.github.sefiraat.slimetinker.utils.ThemeUtils;
 import io.github.sefiraat.slimetinker.utils.enums.ThemeItemType;
+import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun5.implementation.items.blocks.UnplaceableBlock;
 import io.github.thebusybiscuit.slimefun5.libraries.xseries.XMaterial;
@@ -274,20 +275,20 @@ public final class Guide {
         ThemeUtils.PASSIVE + "through Chain > Iron > Diamond > Netherite."
     );
 
-    public static final ToolTemplate SHOVEL = new ToolTemplate(ItemGroups.DUMMY, TOOL_SHOVEL, DummyToolTable.TYPE, new ItemStack[9]);
-    public static final ToolTemplate PICKAXE = new ToolTemplate(ItemGroups.DUMMY, TOOL_PICKAXE, DummyToolTable.TYPE, new ItemStack[9]);
-    public static final ToolTemplate AXE = new ToolTemplate(ItemGroups.DUMMY, TOOL_AXE, DummyToolTable.TYPE, new ItemStack[9]);
-    public static final ToolTemplate HOE = new ToolTemplate(ItemGroups.DUMMY, TOOL_HOE, DummyToolTable.TYPE, new ItemStack[9]);
-    public static final ToolTemplate SWORD = new ToolTemplate(ItemGroups.DUMMY, TOOL_SWORD, DummyToolTable.TYPE, new ItemStack[9]);
-    public static final ToolTemplateExplosive EXP_SHOVEL = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_SHOVEL_EXP, DummyToolTable.TYPE, new ItemStack[9]);
-    public static final ToolTemplateExplosive EXP_PICKAXE = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_PICKAXE_EXP, DummyToolTable.TYPE, new ItemStack[9]);
-    public static final ToolTemplateExplosive EXP_AXE = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_AXE_EXP, DummyToolTable.TYPE, new ItemStack[9]);
-    public static final ToolTemplateExplosive EXP_HOE = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_HOE_EXP, DummyToolTable.TYPE, new ItemStack[9]);
-    public static final ToolTemplateExplosive EXP_SWORD = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_SWORD_EXP, DummyToolTable.TYPE, new ItemStack[9]);
-    public static final ArmourTemplate HELM = new ArmourTemplate(ItemGroups.DUMMY, ARMOUR_HELM, DummyToolTable.TYPE, new ItemStack[9]);
-    public static final ArmourTemplate CHEST = new ArmourTemplate(ItemGroups.DUMMY, ARMOUR_CHESTPLATE, DummyToolTable.TYPE, new ItemStack[9]);
-    public static final ArmourTemplate LEG = new ArmourTemplate(ItemGroups.DUMMY, ARMOUR_LEGGINGS, DummyToolTable.TYPE, new ItemStack[9]);
-    public static final ArmourTemplate BOOT = new ArmourTemplate(ItemGroups.DUMMY, ARMOUR_BOOTS, DummyToolTable.TYPE, new ItemStack[9]);
+    public static final ToolTemplate SHOVEL = new ToolTemplate(ItemGroups.DUMMY, TOOL_SHOVEL, DummyToolTable.TYPE, new ItemStack[9], Ids.SHOVEL);
+    public static final ToolTemplate PICKAXE = new ToolTemplate(ItemGroups.DUMMY, TOOL_PICKAXE, DummyToolTable.TYPE, new ItemStack[9], Ids.PICKAXE);
+    public static final ToolTemplate AXE = new ToolTemplate(ItemGroups.DUMMY, TOOL_AXE, DummyToolTable.TYPE, new ItemStack[9], Ids.AXE);
+    public static final ToolTemplate HOE = new ToolTemplate(ItemGroups.DUMMY, TOOL_HOE, DummyToolTable.TYPE, new ItemStack[9], Ids.HOE);
+    public static final ToolTemplate SWORD = new ToolTemplate(ItemGroups.DUMMY, TOOL_SWORD, DummyToolTable.TYPE, new ItemStack[9], Ids.SWORD);
+    public static final ToolTemplateExplosive EXP_SHOVEL = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_SHOVEL_EXP, DummyToolTable.TYPE, new ItemStack[9], Ids.SHOVEL);
+    public static final ToolTemplateExplosive EXP_PICKAXE = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_PICKAXE_EXP, DummyToolTable.TYPE, new ItemStack[9], Ids.PICKAXE);
+    public static final ToolTemplateExplosive EXP_AXE = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_AXE_EXP, DummyToolTable.TYPE, new ItemStack[9], Ids.AXE);
+    public static final ToolTemplateExplosive EXP_HOE = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_HOE_EXP, DummyToolTable.TYPE, new ItemStack[9], Ids.HOE);
+    public static final ToolTemplateExplosive EXP_SWORD = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_SWORD_EXP, DummyToolTable.TYPE, new ItemStack[9], Ids.SWORD);
+    public static final ArmourTemplate HELM = new ArmourTemplate(ItemGroups.DUMMY, ARMOUR_HELM, DummyToolTable.TYPE, new ItemStack[9], Ids.HELMET);
+    public static final ArmourTemplate CHEST = new ArmourTemplate(ItemGroups.DUMMY, ARMOUR_CHESTPLATE, DummyToolTable.TYPE, new ItemStack[9], Ids.CHESTPLATE);
+    public static final ArmourTemplate LEG = new ArmourTemplate(ItemGroups.DUMMY, ARMOUR_LEGGINGS, DummyToolTable.TYPE, new ItemStack[9], Ids.LEGGINGS);
+    public static final ArmourTemplate BOOT = new ArmourTemplate(ItemGroups.DUMMY, ARMOUR_BOOTS, DummyToolTable.TYPE, new ItemStack[9], Ids.BOOTS);
 
     private static final Map<String, Map<Integer, Material>> GROWTH_MAP = new HashMap<>();
 
@@ -417,21 +418,22 @@ public final class Guide {
         new UnplaceableBlock(ItemGroups.ARMOUR, ARMOUR_LEGGINGS_DUMMY, DummyArmourTable.TYPE, getDummyArmourRecipe(Parts.PART_LEG_PLATE_DUMMY.item())).register(p);
         new UnplaceableBlock(ItemGroups.ARMOUR, ARMOUR_BOOTS_DUMMY, DummyArmourTable.TYPE, getDummyArmourRecipe(Parts.PART_BOOT_PLATE_DUMMY.item())).register(p);
 
-        SHOVEL.register(p);
-        PICKAXE.register(p);
-        AXE.register(p);
-        HOE.register(p);
-        SWORD.register(p);
-        EXP_SHOVEL.register(p);
-        EXP_PICKAXE.register(p);
-        EXP_AXE.register(p);
-        EXP_HOE.register(p);
-        EXP_SWORD.register(p);
+        // Runtime templates — guide uses *_DUMMY entries above; hide these from Misc fallback.
+        registerHidden(SHOVEL, p);
+        registerHidden(PICKAXE, p);
+        registerHidden(AXE, p);
+        registerHidden(HOE, p);
+        registerHidden(SWORD, p);
+        registerHidden(EXP_SHOVEL, p);
+        registerHidden(EXP_PICKAXE, p);
+        registerHidden(EXP_AXE, p);
+        registerHidden(EXP_HOE, p);
+        registerHidden(EXP_SWORD, p);
 
-        HELM.register(p);
-        CHEST.register(p);
-        LEG.register(p);
-        BOOT.register(p);
+        registerHidden(HELM, p);
+        registerHidden(CHEST, p);
+        registerHidden(LEG, p);
+        registerHidden(BOOT, p);
 
         GROWTH_MAP.put(Ids.SHOVEL, getShovelMap());
         GROWTH_MAP.put(Ids.PICKAXE, getPickaxeMap());
@@ -443,6 +445,17 @@ public final class Guide {
         GROWTH_MAP.put(Ids.CHESTPLATE, getChestplateMap());
         GROWTH_MAP.put(Ids.LEGGINGS, getLeggingsMap());
         GROWTH_MAP.put(Ids.BOOTS, getBootsMap());
+    }
+
+    /**
+     * Hides a runtime-only template from the guide. {@link SlimefunItem#register} re-reads
+     * {@code hide-in-guide} from Items.yml, so an entry written while the item was still visible
+     * would un-hide it; hiding again after registering keeps the stored value from overriding this.
+     */
+    private static void registerHidden(SlimefunItem item, SlimeTinker p) {
+        item.setHidden(true); // default written to Items.yml on a fresh server
+        item.register(p);
+        item.setHidden(true); // overrides a stale "hide-in-guide: false" from earlier builds
     }
 }
 

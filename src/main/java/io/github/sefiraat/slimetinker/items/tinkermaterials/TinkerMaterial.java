@@ -138,45 +138,21 @@ public class TinkerMaterial {
 
         // Heads (and repair kits)
         if (this.traitToolHead != null && traitManager.isEnabled(this.id, Ids.HEAD)) {
-            new PartTemplate(
-                ItemGroups.PART_DICT,
-                headStack(this.id, "SWORD", SkullTextures.PART_SWORD_BLADE),
-                DummySmeltery.TYPE,
+            registerPart(plugin, headStack(this.id, "SWORD", SkullTextures.PART_SWORD_BLADE),
                 basicRecipe(Casts.CAST_SWORDBLADE.item(), getLiquidItemStack(2).item()),
-                this.id
-            ).register(plugin);
-
-            new PartTemplate(
-                ItemGroups.PART_DICT,
-                headStack(this.id, "HOE", SkullTextures.PART_HOE_HEAD),
-                DummySmeltery.TYPE,
+                "Sword Blade", Ids.HEAD, Ids.SWORD);
+            registerPart(plugin, headStack(this.id, "HOE", SkullTextures.PART_HOE_HEAD),
                 basicRecipe(Casts.CAST_HOEHEAD.item(), getLiquidItemStack(1).item()),
-                this.id
-            ).register(plugin);
-
-            new PartTemplate(
-                ItemGroups.PART_DICT,
-                headStack(this.id, "AXE", SkullTextures.PART_AXE_HEAD),
-                DummySmeltery.TYPE,
+                "Hoe Head", Ids.HEAD, Ids.HOE);
+            registerPart(plugin, headStack(this.id, "AXE", SkullTextures.PART_AXE_HEAD),
                 basicRecipe(Casts.CAST_AXEHEAD.item(), getLiquidItemStack(1).item()),
-                this.id
-            ).register(plugin);
-
-            new PartTemplate(
-                ItemGroups.PART_DICT,
-                headStack(this.id, "PICK", SkullTextures.PART_PICKAXE_HEAD),
-                DummySmeltery.TYPE,
+                "Axe Head", Ids.HEAD, Ids.AXE);
+            registerPart(plugin, headStack(this.id, "PICK", SkullTextures.PART_PICKAXE_HEAD),
                 basicRecipe(Casts.CAST_PICKAXEHEAD.item(), getLiquidItemStack(1).item()),
-                this.id
-            ).register(plugin);
-
-            new PartTemplate(
-                ItemGroups.PART_DICT,
-                headStack(this.id, "SHOVEL", SkullTextures.PART_SHOVEL_HEAD),
-                DummySmeltery.TYPE,
+                "Pickaxe Head", Ids.HEAD, Ids.PICKAXE);
+            registerPart(plugin, headStack(this.id, "SHOVEL", SkullTextures.PART_SHOVEL_HEAD),
                 basicRecipe(Casts.CAST_SHOVELHEAD.item(), getLiquidItemStack(1).item()),
-                this.id
-            ).register(plugin);
+                "Shovel Head", Ids.HEAD, Ids.SHOVEL);
         }
 
         // Binders
@@ -186,56 +162,36 @@ public class TinkerMaterial {
                 bindingStack(this.id),
                 Workbench.TYPE,
                 bindingRecipe(this.representativeStack),
-                this.id
+                ThemeUtils.toTitleCase(this.id) + " Binding",
+                Ids.BINDING,
+                null
             );
+            binder.setMaterialType(this.id);
             binder.setHidden(true);
             binder.register(plugin);
         }
 
         // Tool Rods
         if (this.traitToolRod != null && traitManager.isEnabled(this.id, Ids.ROD)) {
-            new PartTemplate(
-                ItemGroups.PART_DICT,
-                rodStack(this.id),
-                DummySmeltery.TYPE,
+            registerPart(plugin, rodStack(this.id),
                 basicRecipe(Casts.CAST_TOOLROD.item(), getLiquidItemStack(1).item()),
-                this.id
-            ).register(plugin);
+                "Tool Rod", Ids.ROD, null);
         }
 
         // Plates
         if (this.traitArmorPlates != null && traitManager.isEnabled(this.id, Ids.PLATE)) {
-            new PartTemplate(
-                ItemGroups.PART_DICT,
-                platesStack(this.id, "HELMET", SkullTextures.PART_HELM_PLATES),
-                DummySmeltery.TYPE,
+            registerPart(plugin, platesStack(this.id, "HELMET", SkullTextures.PART_HELM_PLATES),
                 basicRecipe(Casts.CAST_HELM_PLATE.item(), getLiquidItemStack(TinkerMaterialManager.AMOUNT_ARM_HELM).item()),
-                this.id
-            ).register(plugin);
-
-            new PartTemplate(
-                ItemGroups.PART_DICT,
-                platesStack(this.id, "CHESTPLATE", SkullTextures.PART_CHEST_PLATES),
-                DummySmeltery.TYPE,
+                "Helmet Plates", Ids.PLATE, Ids.HELMET);
+            registerPart(plugin, platesStack(this.id, "CHESTPLATE", SkullTextures.PART_CHEST_PLATES),
                 basicRecipe(Casts.CAST_CHEST_PLATE.item(), getLiquidItemStack(TinkerMaterialManager.AMOUNT_ARM_CHEST).item()),
-                this.id
-            ).register(plugin);
-
-            new PartTemplate(
-                ItemGroups.PART_DICT,
-                platesStack(this.id, "LEGGINGS", SkullTextures.PART_LEG_PLATES),
-                DummySmeltery.TYPE,
+                "Chestplate Plates", Ids.PLATE, Ids.CHESTPLATE);
+            registerPart(plugin, platesStack(this.id, "LEGGINGS", SkullTextures.PART_LEG_PLATES),
                 basicRecipe(Casts.CAST_LEG_PLATE.item(), getLiquidItemStack(TinkerMaterialManager.AMOUNT_ARM_LEG).item()),
-                this.id
-            ).register(plugin);
-
-            new PartTemplate(
-                ItemGroups.PART_DICT,
-                platesStack(this.id, "BOOTS", SkullTextures.PART_BOOTS_PLATES),
-                DummySmeltery.TYPE,
+                "Legging Plates", Ids.PLATE, Ids.LEGGINGS);
+            registerPart(plugin, platesStack(this.id, "BOOTS", SkullTextures.PART_BOOTS_PLATES),
                 basicRecipe(Casts.CAST_BOOT_PLATE.item(), getLiquidItemStack(TinkerMaterialManager.AMOUNT_ARM_BOOT).item()),
-                this.id
-            ).register(plugin);
+                "Boot Plates", Ids.PLATE, Ids.BOOTS);
         }
 
         // Gambeson
@@ -245,33 +201,49 @@ public class TinkerMaterial {
                 gambesonStack(this.id),
                 Workbench.TYPE,
                 gambesonRecipe(this.representativeStack),
-                this.id
+                ThemeUtils.toTitleCase(this.id) + " Gambeson",
+                Ids.GAMBESON,
+                null
             );
+            gambeson.setMaterialType(this.id);
             gambeson.setHidden(true);
             gambeson.register(plugin);
         }
 
         // Mail Links
         if (this.traitArmorLinks != null && traitManager.isEnabled(this.id, Ids.LINKS)) {
-            new PartTemplate(
-                ItemGroups.PART_DICT,
-                linksStack(this.id),
-                DummySmeltery.TYPE,
+            registerPart(plugin, linksStack(this.id),
                 basicRecipe(Casts.CAST_MAIL_LINK.item(), getLiquidItemStack(TinkerMaterialManager.AMOUNT_ARM_LINKS).item()),
-                this.id
-            ).register(plugin);
+                "Mail Links", Ids.LINKS, null);
         }
 
-        // Repair Kit
+        // Repair Kit (uses PartTemplate + PDC class REPAIR so cheat/getItem stamps material)
         if (this.traitToolHead != null || this.traitArmorPlates != null) {
-            new PartTemplate(
-                ItemGroups.PART_DICT,
-                repairStack(this.id),
-                DummySmeltery.TYPE,
+            registerPart(plugin, repairStack(this.id),
                 basicRecipe(Casts.CAST_REPAIRKIT.item(), getLiquidItemStack(1).item()),
-                this.id
-            ).register(plugin);
+                "Repair Kit", Ids.REPAIR, null);
         }
+    }
+
+    private void registerPart(
+        SlimeTinker plugin,
+        SlimefunItemStack stack,
+        ItemStack[] recipe,
+        String displayName,
+        String partClass,
+        String partType
+    ) {
+        PartTemplate part = new PartTemplate(
+            ItemGroups.PART_DICT,
+            stack,
+            DummySmeltery.TYPE,
+            recipe,
+            displayName,
+            partClass,
+            partType
+        );
+        part.setMaterialType(this.id);
+        part.register(plugin);
     }
 
     public TinkerMaterial setLiquidTexture(@Nonnull String liquidTexture) {
@@ -484,13 +456,16 @@ public class TinkerMaterial {
     @Nonnull
     private SlimefunItemStack headStack(String name, String type, String skullTexture) {
         String titName = ThemeUtils.toTitleCase(name);
-        return ThemeUtils.themedItemStack(
+        SlimefunItemStack i = ThemeUtils.themedItemStack(
             "PART_HEAD_" + type + name,
             skullTexture,
             ThemeItemType.PART,
             getColor() + titName + ThemeUtils.ITEM_PART + " " + ThemeUtils.toTitleCase(type) + " Head",
             ThemeUtils.PASSIVE + "A tool head made of " + titName + "."
         );
+        Pdc.setString(i, Keys.PART_MATERIAL.toString(), name);
+        Pdc.setString(i, Keys.PART_CLASS.toString(), Ids.HEAD);
+        return i;
     }
 
     @Nonnull
@@ -504,37 +479,40 @@ public class TinkerMaterial {
             ThemeUtils.PASSIVE + "A binding made of " + titName + "."
         );
 
-        ItemMeta im = i.getItemMeta();
-
-        Pdc.setString(im, Keys.PART_MATERIAL.toString(), name);
-        Pdc.setString(im, Keys.PART_CLASS.toString(), Ids.BINDING);
-
-        i.setItemMeta(im);
+        // Write onto the stack itself so PDC survives SlimefunItemStack / Paper meta copies.
+        Pdc.setString(i, Keys.PART_MATERIAL.toString(), name);
+        Pdc.setString(i, Keys.PART_CLASS.toString(), Ids.BINDING);
         return i;
     }
 
     @Nonnull
     private SlimefunItemStack rodStack(String name) {
         String titName = ThemeUtils.toTitleCase(name);
-        return ThemeUtils.themedItemStack(
+        SlimefunItemStack i = ThemeUtils.themedItemStack(
             "PART_ROD_" + name,
             SkullTextures.PART_TOOL_ROD,
             ThemeItemType.PART,
             getColor() + titName + ThemeUtils.ITEM_PART + " Rod",
             ThemeUtils.PASSIVE + "A tool rod made of " + titName + "."
         );
+        Pdc.setString(i, Keys.PART_MATERIAL.toString(), name);
+        Pdc.setString(i, Keys.PART_CLASS.toString(), Ids.ROD);
+        return i;
     }
 
     @Nonnull
     private SlimefunItemStack platesStack(String name, String type, String skullTexture) {
         String titName = ThemeUtils.toTitleCase(name);
-        return ThemeUtils.themedItemStack(
+        SlimefunItemStack i = ThemeUtils.themedItemStack(
             "PART_PLATES_" + type + name,
             skullTexture,
             ThemeItemType.PART,
             getColor() + titName + ThemeUtils.ITEM_PART + " " + ThemeUtils.toTitleCase(type) + " Plates",
             ThemeUtils.PASSIVE + "A set of armour plates made of " + titName + "."
         );
+        Pdc.setString(i, Keys.PART_MATERIAL.toString(), name);
+        Pdc.setString(i, Keys.PART_CLASS.toString(), Ids.PLATE);
+        return i;
     }
 
     @Nonnull
@@ -548,30 +526,30 @@ public class TinkerMaterial {
             ThemeUtils.PASSIVE + "A gambeson made of " + titName + "."
         );
 
-        ItemMeta im = i.getItemMeta();
-
-        Pdc.setString(im, Keys.PART_MATERIAL.toString(), name);
-        Pdc.setString(im, Keys.PART_CLASS.toString(), Ids.GAMBESON);
-        i.setItemMeta(im);
+        Pdc.setString(i, Keys.PART_MATERIAL.toString(), name);
+        Pdc.setString(i, Keys.PART_CLASS.toString(), Ids.GAMBESON);
         return i;
     }
 
     @Nonnull
     private SlimefunItemStack linksStack(String name) {
         String titName = ThemeUtils.toTitleCase(name);
-        return ThemeUtils.themedItemStack(
+        SlimefunItemStack i = ThemeUtils.themedItemStack(
             "PART_LINKS_" + name,
             SkullTextures.PART_LINKS,
             ThemeItemType.PART,
             getColor() + titName + ThemeUtils.ITEM_PART + " Mail Links",
             ThemeUtils.PASSIVE + "A set of mail links made of " + titName + "."
         );
+        Pdc.setString(i, Keys.PART_MATERIAL.toString(), name);
+        Pdc.setString(i, Keys.PART_CLASS.toString(), Ids.LINKS);
+        return i;
     }
 
     @Nonnull
     private SlimefunItemStack repairStack(String name) {
         String titName = ThemeUtils.toTitleCase(name);
-        return ThemeUtils.themedItemStack(
+        SlimefunItemStack i = ThemeUtils.themedItemStack(
             "PART_REPAIR_KIT_" + name,
             MaterialCompat.safe(XMaterial.CHEST_MINECART),
             ThemeItemType.PART,
@@ -579,6 +557,9 @@ public class TinkerMaterial {
             ThemeUtils.PASSIVE + "A kit that is able to repair items",
             "made out of " + titName + "."
         );
+        Pdc.setString(i, Keys.PART_MATERIAL.toString(), name);
+        Pdc.setString(i, Keys.PART_CLASS.toString(), Ids.REPAIR);
+        return i;
     }
 
     private ItemStack[] basicRecipe(ItemStack i, ItemStack i2) {

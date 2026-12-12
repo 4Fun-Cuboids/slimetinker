@@ -1,7 +1,8 @@
 package io.github.sefiraat.slimetinker.utils;
 
-import io.github.sefiraat.slimetinker.SlimeTinker;
 import io.github.thebusybiscuit.slimefun5.libraries.keys.NamespacedKey;
+
+import java.util.Locale;
 
 import javax.annotation.Nonnull;
 
@@ -90,17 +91,24 @@ public final class Keys {
 
     @Nonnull
     public static NamespacedKey create(@Nonnull String key) {
-        return new NamespacedKey(SlimeTinker.getInstance(), key);
+        // Hardcode namespace — never SlimeTinker.getInstance(). Static Keys fields can
+        // initialise before onEnable sets the instance; SF5 then falls back to "minecraft:..."
+        // and Tool/Armour validation cannot find part data written under slimetinker:*.
+        // Paper 26+ also requires [a-z0-9_-./] in both segments.
+        return new NamespacedKey("slimetinker", key.toLowerCase(Locale.ROOT));
     }
 
     @Nonnull
-    public static io.github.thebusybiscuit.slimefun5.libraries.keys.NamespacedKey sfKey(@Nonnull NamespacedKey key) {
-        return new io.github.thebusybiscuit.slimefun5.libraries.keys.NamespacedKey(key.getNamespace(), key.getKey());
+    public static NamespacedKey sfKey(@Nonnull NamespacedKey key) {
+        return new NamespacedKey(
+            key.getNamespace().toLowerCase(Locale.ROOT),
+            key.getKey().toLowerCase(Locale.ROOT)
+        );
     }
 
     @Nonnull
-    public static io.github.thebusybiscuit.slimefun5.libraries.keys.NamespacedKey sfCreate(@Nonnull String key) {
-        return new io.github.thebusybiscuit.slimefun5.libraries.keys.NamespacedKey("slimetinker", key);
+    public static NamespacedKey sfCreate(@Nonnull String key) {
+        return new NamespacedKey("slimetinker", key.toLowerCase(Locale.ROOT));
     }
 
 }

@@ -7,8 +7,11 @@ import io.github.sefiraat.slimetinker.commands.Commands;
 import io.github.sefiraat.slimetinker.items.tinkermaterials.TinkerMaterial;
 import io.github.sefiraat.slimetinker.items.tinkermaterials.TinkerMaterialManager;
 import io.github.sefiraat.slimetinker.utils.Ids;
+import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItem;
+import io.github.thebusybiscuit.slimefun5.implementation.Slimefun;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class DispatchManager {
@@ -19,6 +22,18 @@ public class DispatchManager {
 
         this.commandManager = new PaperCommandManager(SlimeTinker.getInstance());
         this.commandManager.registerCommand(new Commands());
+
+        commandManager.getCommandCompletions().registerCompletion("TINKER_ITEM_IDS", context -> {
+            List<String> ids = new ArrayList<>();
+            SlimeTinker addon = SlimeTinker.getInstance();
+            for (SlimefunItem item : Slimefun.getRegistry().getAllSlimefunItems()) {
+                if (item.getAddon() == addon) {
+                    ids.add(item.getId());
+                }
+            }
+            Collections.sort(ids);
+            return ids;
+        });
 
         commandManager.getCommandCompletions().registerCompletion("ITEM_CLASS_TOOL", context -> ImmutableList.of(
             "PICK",

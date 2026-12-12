@@ -55,12 +55,17 @@ public final class ItemUtils {
     @Nullable
     public static String getItemName(ItemStack itemStack) {
         SlimefunItem slimefunItem = SlimefunItem.getByItem(itemStack);
-        if (slimefunItem == null) {
-            if (!itemStack.hasItemMeta()) {
-                return itemStack.getType().toString();
-            }
-        } else {
+        if (slimefunItem != null) {
             return slimefunItem.getId();
+        }
+        // SF5 + CraftEngine often makes getByItem null even for real SF items; fall back to
+        // ItemDataService / material so binder validation still sees PART_BINDING_* ids.
+        String id = io.github.mooy1.infinitylib.common.StackUtils.getId(itemStack);
+        if (id != null) {
+            return id;
+        }
+        if (!itemStack.hasItemMeta()) {
+            return itemStack.getType().toString();
         }
         return null;
     }

@@ -3,14 +3,24 @@
 build/
 out/
 bin/
+
+# IDE
 .idea/
 *.iml
 *.iws
+*.ipr
+.vscode/
+*.code-workspace
 
-# MacOS
+# OS
 .DS_Store
+Thumbs.db
 
-# Temporary files
+# Temporary / local
 *.tmp
 *.log
 *.stackdump
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+run/
+server/

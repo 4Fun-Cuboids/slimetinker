@@ -1,29 +1,49 @@
 package io.github.sefiraat.slimetinker.items.templates;
 
+import io.github.sefiraat.slimetinker.compat.Pdc;
 import io.github.sefiraat.slimetinker.items.tinkermaterials.TinkerMaterialManager;
 import io.github.sefiraat.slimetinker.utils.Experience;
 import io.github.sefiraat.slimetinker.utils.Ids;
 import io.github.sefiraat.slimetinker.utils.ItemUtils;
 import io.github.sefiraat.slimetinker.utils.Keys;
+import io.github.sefiraat.slimetinker.utils.MaterialCompat;
 import io.github.sefiraat.slimetinker.utils.ThemeUtils;
 import io.github.thebusybiscuit.slimefun5.api.items.ItemGroup;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun5.api.recipes.RecipeType;
 import io.github.thebusybiscuit.slimefun5.implementation.items.blocks.UnplaceableBlock;
-import io.github.sefiraat.slimetinker.compat.Pdc;
-import io.github.sefiraat.slimetinker.utils.MaterialCompat;
 import io.github.thebusybiscuit.slimefun5.libraries.xseries.XMaterial;
 import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
+import javax.annotation.Nonnull;
 import java.text.MessageFormat;
 
 public class ArmourTemplate extends UnplaceableBlock {
 
+    private final String armourType;
+
     public ArmourTemplate(ItemGroup itemGroup, SlimefunItemStack item, RecipeType recipeType, ItemStack[] recipe) {
+        this(itemGroup, item, recipeType, recipe, Ids.HELMET);
+    }
+
+    public ArmourTemplate(
+        ItemGroup itemGroup,
+        SlimefunItemStack item,
+        RecipeType recipeType,
+        ItemStack[] recipe,
+        String armourType
+    ) {
         super(itemGroup, item, recipeType, recipe);
+        this.armourType = armourType;
+    }
+
+    @Override
+    @Nonnull
+    public ItemStack getItem() {
+        return getStack(new ArmourDefinition(Ids.PLATE, armourType, Ids.IRON, Ids.STRING, Ids.IRON));
     }
 
     public String getName(ArmourDefinition armourDefinition) {
@@ -56,8 +76,7 @@ public class ArmourTemplate extends UnplaceableBlock {
     }
 
     public ItemStack getStack(ArmourDefinition armourDefinition) {
-
-        ItemStack itemStack = this.getItem().clone();
+        ItemStack itemStack = super.getItem().clone();
 
         itemStack.setType(getMaterial(armourDefinition));
         ItemMeta im = itemStack.getItemMeta();
@@ -74,7 +93,4 @@ public class ArmourTemplate extends UnplaceableBlock {
         ItemUtils.rebuildTinkerLore(itemStack);
         return itemStack;
     }
-
 }
-
-

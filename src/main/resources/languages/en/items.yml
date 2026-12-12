@@ -1,0 +1,4507 @@
+# English item names for SlimeTinker
+# Generated from ThemeUtils.themedItemStack sources, TinkerMaterial patterns,
+# hidden templates, and ID sets from pl/items.yml + SF checks report.
+# Items not listed fall back to id title-case via Slimefun.
+
+ABRA_TRAIT_PROP_HEAD_ALUMINUM_BRASS_INGOT:
+  name: "&7Abra Trait Prop Head Aluminum Brass Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+ACUPUNCTURE_TRAIT_PROP_LINKS_ZINC_DUST:
+  name: "&7Acupuncture Trait Prop Links Zinc Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+ALL_THAT_GLITTERS_TRAIT_PROP_ROD_GOLD_DUST:
+  name: "&7All That Glitters Trait Prop Rod Gold Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+ALUMINUM_BRASS_ALLOY:
+  name: "&7Aluminum Brass Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+ALUMINUM_BRASS_LIQUID:
+  name: "&7Aluminum Brass Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+ALUMINUM_BRONZE_ALLOY:
+  name: "&7Aluminum Bronze Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+ALUMINUM_BRONZE_LIQUID:
+  name: "&7Aluminum Bronze Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+ALUMINUM_LIQUID:
+  name: "&7Aluminum Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+ANNIVERSARIUM_ALLOY:
+  name: "&7Anniversarium Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+ANNIVERSARIUM_LIQUID:
+  name: "&7Anniversarium Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+ARMOUR_BOOTS:
+  name: "&aTinker's Boots"
+  lore:
+    - "&7A customisable boots."
+    - ""
+    - "&eTinker's Armour"
+ARMOUR_BOOTS_DUMMY:
+  name: "&aTinker's Boots"
+  lore:
+    - "&7A pair of boots formed of three parts."
+    - "&7Tinker's armour can level up and be"
+    - "&7given extra properties and modifiers."
+    - "&7When broken it's unequipped."
+    - "&7If there's no room in your inventory"
+    - "&7then the item drops on the floor"
+    - ""
+    - "&eTinker's Armour"
+ARMOUR_CHESTPLATE:
+  name: "&aTinker's Chestplate"
+  lore:
+    - "&7A customisable chestplate."
+    - ""
+    - "&eTinker's Armour"
+ARMOUR_CHESTPLATE_DUMMY:
+  name: "&aTinker's Chestplate"
+  lore:
+    - "&7A chestplate formed of three parts."
+    - "&7Tinker's armour can level up and be"
+    - "&7given extra properties and modifiers."
+    - "&7When broken it's unequipped."
+    - "&7If there's no room in your inventory"
+    - "&7then the item drops on the floor"
+    - ""
+    - "&eTinker's Armour"
+ARMOUR_HELM:
+  name: "&aTinker's Helmet"
+  lore:
+    - "&7A customisable helmet."
+    - ""
+    - "&eTinker's Armour"
+ARMOUR_HELMET_DUMMY:
+  name: "&aTinker's Helmet"
+  lore:
+    - "&7A helmet formed of three parts."
+    - "&7Tinker's armour can level up and be"
+    - "&7given extra properties and modifiers."
+    - "&7When broken it's unequipped."
+    - "&7If there's no room in your inventory"
+    - "&7then the item drops on the floor"
+    - ""
+    - "&eTinker's Armour"
+ARMOUR_INFO:
+  name: "&9Tinker's Armour Info"
+  lore:
+    - "&7Tinker's armour starts at Leather. As you"
+    - "&7level the pieces up, they will promote"
+    - "&7through Chain > Iron > Diamond > Netherite."
+    - ""
+    - "&eInfo"
+ARMOUR_LEGGINGS:
+  name: "&aTinker's Leggings"
+  lore:
+    - "&7A customisable leggings."
+    - ""
+    - "&eTinker's Armour"
+ARMOUR_LEGGINGS_DUMMY:
+  name: "&aTinker's Leggings"
+  lore:
+    - "&7A pair of leggings formed of three parts."
+    - "&7Tinker's armour can level up and be"
+    - "&7given extra properties and modifiers."
+    - "&7When broken it's unequipped."
+    - "&7If there's no room in your inventory"
+    - "&7then the item drops on the floor"
+    - ""
+    - "&eTinker's Armour"
+ATTRACTION_TRAIT_PROP_BINDING_TWISTING_VINES:
+  name: "&7Attraction Trait Prop Binding Twisting Vines"
+  lore:
+    - ""
+    - "&eBase Resource"
+ATTRACTION_TRAIT_PROP_GAMBESON_TWISTING_VINES:
+  name: "&7Attraction Trait Prop Gambeson Twisting Vines"
+  lore:
+    - ""
+    - "&eBase Resource"
+BAND_TRAIT_PROP_PLATES_BRASS_INGOT:
+  name: "&7Band Trait Prop Plates Brass Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+BARTER_TRAIT_PROP_LINKS_GOLD_DUST:
+  name: "&7Barter Trait Prop Links Gold Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+BEAUTIFUL_TRAIT_PROP_PLATES_ALUMINUM_BRONZE_INGOT:
+  name: "&7Beautiful Trait Prop Plates Aluminum Bronze Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+BEGINNER_TRAIT_PROP_PLATES_COPPER_DUST:
+  name: "&7Beginner Trait Prop Plates Copper Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+BILLON_ALLOY:
+  name: "&7Billon Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+BILLON_LIQUID:
+  name: "&7Billon Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+BLOCK_CAST_ADAMANTITE:
+  name: "&eAdamanitite Block"
+  lore:
+    - "&7A block made from Adamanitite."
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_ADVANCED_ALLOY:
+  name: "&eAdvanced Alloy Block"
+  lore:
+    - "&7A block of advacned alloy"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_ALUMINUM:
+  name: "&eAluminum Block"
+  lore:
+    - "&7A block made from solid aluminum"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_ALU_BRASS:
+  name: "&eAluminum Brass Block"
+  lore:
+    - "&7A block made from aluminum brass"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_ALU_BRONZE:
+  name: "&eAluminum Bronze Block"
+  lore:
+    - "&7A block made from aluminum bronze"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_ANNIVERSARIUM:
+  name: "&eAnniversarium Block"
+  lore:
+    - "&710 Years of (Slime)fun!"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_BILLON:
+  name: "&eBillon Block"
+  lore:
+    - "&7A block made from billon"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_BOOMERITE:
+  name: "&eBoomerite Block"
+  lore:
+    - "&7A block made from boomerite"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_BRASS:
+  name: "&eBrass Block"
+  lore:
+    - "&7A block made from brass"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_BRONZE:
+  name: "&eBronze Block"
+  lore:
+    - "&7A block made from bronze"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_COBALT:
+  name: "&eCobalt Block"
+  lore:
+    - "&7A block made from cobalt"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_COPPER:
+  name: "&eCopper Block"
+  lore:
+    - "&7A block made from solid copper"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_COR_BRONZE:
+  name: "&eCorinthian Bronze Block"
+  lore:
+    - "&7A block made from corinthian bronze"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_CRINGLEIUM:
+  name: "&eCringleium Block"
+  lore:
+    - "&7A block made from Cringleium"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_DAMASCUS_STEEL:
+  name: "&eDamascus Steel Block"
+  lore:
+    - "&7A block made from damascus steel"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_DURALIUM:
+  name: "&eDuralium Block"
+  lore:
+    - "&7A block made from duralium"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_FERROSILICON:
+  name: "&eFerrosilicon Block"
+  lore:
+    - "&7A block made from ferrosilicon"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_HARD_METAL:
+  name: "&eHardened Metal Block"
+  lore:
+    - "&7A block made from hardened metal"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_INFINITY:
+  name: "&eInfinity Block"
+  lore:
+    - "&7A block made from *sigh* infinity."
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_IRIDIUM:
+  name: "&eIridium Block"
+  lore:
+    - "&7A block of iridium"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_LEAD:
+  name: "&eLead Block"
+  lore:
+    - "&7A block made from solid lead"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_LOVE:
+  name: "&eLove Block"
+  lore:
+    - "&7A block that exudes nothing but"
+    - "&7pure and unadulterated love."
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_MAGNESIUM:
+  name: "&eMagnesium Block"
+  lore:
+    - "&7A block made from solid magnesium"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_MAGNONIUM:
+  name: "&eMagnonium Block"
+  lore:
+    - "&7A block made from Magnonium."
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_MAGSTEEL:
+  name: "&eMagSteel Block"
+  lore:
+    - "&7A block made from MagSteel."
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_MAG_THOR:
+  name: "&eMag-Thor Block"
+  lore:
+    - "&7A block of mag-thor"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_MIXED_METAL:
+  name: "&eMixed Metal Block"
+  lore:
+    - "&7A block of mixed metal"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_MYTHRIL:
+  name: "&eMythril Block"
+  lore:
+    - "&7A block made from Mythril."
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_NICE:
+  name: "&eNice Block"
+  lore:
+    - "&7Nice"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_NICKEL:
+  name: "&eNickel Block"
+  lore:
+    - "&7A block made from nickel"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_OSMIUM:
+  name: "&eOsmium Block"
+  lore:
+    - "&7A block of osmium"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_OSMIUM_SUPER_ALLOY:
+  name: "&eOsmium Superalloy Block"
+  lore:
+    - "&7A block of osmium superalloy"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_REDSTONE_ALLOY:
+  name: "&eRedstone Alloy Block"
+  lore:
+    - "&7A block made from redstone alloy"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_REFINED_IRON:
+  name: "&eRefined Iron Block"
+  lore:
+    - "&7A block of refined iron"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_REINFORCED:
+  name: "&eReinforced Alloy Block"
+  lore:
+    - "&7A block made from reinforced alloy"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_REINFORCED_DRACONIUM:
+  name: "&eReinforced Draconium Block"
+  lore:
+    - "&7A block that just teems with an"
+    - "&7unrivalled fury."
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_REINFORCED_SLIMESTEEL:
+  name: "&eReinforced Slimesteel Block"
+  lore:
+    - "&7A block of reinforced slimesteel"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_SCRAP:
+  name: "&eScrap Block"
+  lore:
+    - "&7A block of scrap"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_SEFIRITE:
+  name: "&eSefirite Block"
+  lore:
+    - "&7A block made from sefirite"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_SILVER:
+  name: "&eSilver Block"
+  lore:
+    - "&7A block made from solid silver"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_SLIMESTEEL:
+  name: "&eSlimesteel Block"
+  lore:
+    - "&7A block of slimesteel"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_SMITHIUM:
+  name: "&eSmithium Block"
+  lore:
+    - "&7A straight-forward metal with various uses"
+    - "&7in core industry tasks."
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_SOLDER:
+  name: "&eSolder Block"
+  lore:
+    - "&7A block made from solder"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_STAINLESSSTEEL:
+  name: "&eStainless Steel Block"
+  lore:
+    - "&7A block of stainless"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_STEEL:
+  name: "&eSteel Block"
+  lore:
+    - "&7A block made from solid steel"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_TIN:
+  name: "&eTin Block"
+  lore:
+    - "&7A block made from solid tin"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_TITANIUM:
+  name: "&eTitanium Block"
+  lore:
+    - "&7A block made from Titanium."
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_UNPATENTABILUM:
+  name: "&eUnpatentabilum Block"
+  lore:
+    - "&7A block of unpatentabilum"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_VOID:
+  name: "&eVoid Block"
+  lore:
+    - "&7A block made from ... void?"
+    - ""
+    - "&eCrafting Material"
+BLOCK_CAST_ZINC:
+  name: "&eZinc Block"
+  lore:
+    - "&7A block made from solid zinc"
+    - ""
+    - "&eCrafting Material"
+BOOMERITE_ALLOY:
+  name: "&7Boomerite Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+BOOMERITE_LIQUID:
+  name: "&7Boomerite Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+BOOST_TRAIT_PROP_LINKS_TIN_DUST:
+  name: "&7Boost Trait Prop Links Tin Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+BOUNCY_TRAIT_PROP_BINDING_SLIME_BALL:
+  name: "&7Bouncy Trait Prop Binding Slime Ball"
+  lore:
+    - ""
+    - "&eBase Resource"
+BOUNCY_TRAIT_PROP_GAMBESON_SLIME_BALL:
+  name: "&7Bouncy Trait Prop Gambeson Slime Ball"
+  lore:
+    - ""
+    - "&eBase Resource"
+BRASS_ALLOY:
+  name: "&7Brass Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+BRASS_LIQUID:
+  name: "&7Brass Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+BRIGHTBURN_TRAIT_PROP_LINKS_FERROSILICON:
+  name: "&7Brightburn Trait Prop Links Ferrosilicon"
+  lore:
+    - ""
+    - "&eBase Resource"
+BRITTLE_TRAIT_PROP_LINKS_BRONZE_INGOT:
+  name: "&7Brittle Trait Prop Links Bronze Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+BRITTLE_TRAIT_PROP_ROD_ALUMINUM_BRONZE_INGOT:
+  name: "&7Brittle Trait Prop Rod Aluminum Bronze Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+BRONZE_ALLOY:
+  name: "&7Bronze Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+BRONZE_LIQUID:
+  name: "&7Bronze Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+BULKY_TRAIT_PROP_HEAD_REINFORCED_ALLOY_INGOT:
+  name: "&7Bulky Trait Prop Head Reinforced Alloy Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+CAN_TRAIT_PROP_ROD_TIN_DUST:
+  name: "&7Can Trait Prop Rod Tin Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+CAST_AXE_HEAD:
+  name: "&eCast: Axe Head"
+  lore:
+    - "&71 Axe Head"
+    - ""
+    - "&eCast"
+CAST_BLOCK:
+  name: "&eCast: Metal Block"
+  lore:
+    - "&71 Block"
+    - ""
+    - "&eCast"
+CAST_BOOT_PLATE:
+  name: "&eCast: Boot Plates"
+  lore:
+    - "&71 Set of Boot Plates"
+    - ""
+    - "&eCast"
+CAST_CHEST_PLATE:
+  name: "&eCast: Chestplate Plates"
+  lore:
+    - "&71 Set of Chestplate plates"
+    - ""
+    - "&eCast"
+CAST_GEM:
+  name: "&eCast: Gem"
+  lore:
+    - "&7A cast for non-metallic liquids."
+    - "&71 Gem"
+    - ""
+    - "&eCast"
+CAST_HELM_PLATE:
+  name: "&eCast: Helmet Plates"
+  lore:
+    - "&71 Set of Helmet Plates"
+    - ""
+    - "&eCast"
+CAST_HOEHEAD:
+  name: "&eCast: Hoe Head"
+  lore:
+    - "&71 Hoe Head"
+    - ""
+    - "&eCast"
+CAST_INGOT:
+  name: "&eCast: Metal Ingot"
+  lore:
+    - "&71 Ingot"
+    - ""
+    - "&eCast"
+CAST_LEG_PLATE:
+  name: "&eCast: Legging Plates"
+  lore:
+    - "&71 Set of Legging Plates"
+    - ""
+    - "&eCast"
+CAST_MAIL_LINK:
+  name: "&eCast: Mail Links"
+  lore:
+    - "&71 set of Mail Links"
+    - ""
+    - "&eCast"
+CAST_NUGGET:
+  name: "&eCast: Metal Nugget"
+  lore:
+    - "&71 Nugget"
+    - ""
+    - "&eCast"
+CAST_PICKAXEHEAD:
+  name: "&eCast: Pickaxe Head"
+  lore:
+    - "&71 Pickaxe Head"
+    - ""
+    - "&eCast"
+CAST_REPAIRKIT:
+  name: "&eCast: Repair Kit"
+  lore:
+    - "&71 Repair Kit"
+    - ""
+    - "&eCast"
+CAST_SHOVELHEAD:
+  name: "&eCast: Shovel Head"
+  lore:
+    - "&71 Shovel Head"
+    - ""
+    - "&eCast"
+CAST_SWORDBLADE:
+  name: "&eCast: Sword Blade"
+  lore:
+    - "&71 Sword Blade"
+    - ""
+    - "&eCast"
+CAST_TOOLROD:
+  name: "&eCast: Tool Rod"
+  lore:
+    - "&71 Tool Rod"
+    - ""
+    - "&eCast"
+CELEBRATE_TRAIT_PROP_HEAD_INGOT_CAST_SEFIRITE:
+  name: "&7Celebrate Trait Prop Head Ingot Cast Sefirite"
+  lore:
+    - ""
+    - "&eBase Resource"
+COAL_LIQUID:
+  name: "&7Coal Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+COBALT_ALLOY:
+  name: "&7Cobalt Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+COBALT_LIQUID:
+  name: "&7Cobalt Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+COMPOUNDING_TRAIT_PROP_PLATES_DAMASCUS_STEEL_INGOT:
+  name: "&7Compounding Trait Prop Plates Damascus Steel Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+CONDUCTIVE_TRAIT_PROP_ROD_COPPER_DUST:
+  name: "&7Conductive Trait Prop Rod Copper Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+CONDUCTIVITY_TRAIT_PROP_PLATES_SILVER_DUST:
+  name: "&7Conductivity Trait Prop Plates Silver Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+COPPER_LIQUID:
+  name: "&7Copper Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+CORINTHIAN_BRONZE_ALLOY:
+  name: "&7Corinthian Bronze Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+CORINTHIAN_BRONZE_LIQUID:
+  name: "&7Corinthian Bronze Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+CRAFTSMANSHIP_TRAIT_PROP_LINKS_INGOT_CAST_SMITHIUM:
+  name: "&7Craftsmanship Trait Prop Links Ingot Cast Smithium"
+  lore:
+    - ""
+    - "&eBase Resource"
+CRINGLEIUM_ALLOY:
+  name: "&7Cringleium Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+CRINGLEIUM_LIQUID:
+  name: "&7Cringleium Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+DAMASCUS_STEEL_ALLOY:
+  name: "&7Damascus Steel Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+DAMASCUS_STEEL_LIQUID:
+  name: "&7Damascus Steel Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+DECAY_TRAIT_PROP_BINDING_CRIMSON_ROOTS:
+  name: "&7Decay Trait Prop Binding Crimson Roots"
+  lore:
+    - ""
+    - "&eBase Resource"
+DECAY_TRAIT_PROP_GAMBESON_CRIMSON_ROOTS:
+  name: "&7Decay Trait Prop Gambeson Crimson Roots"
+  lore:
+    - ""
+    - "&eBase Resource"
+DETAILED_DEVOTION_LIQUID:
+  name: "&7Detailed Devotion Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+DIAMOND_LIQUID:
+  name: "&7Diamond Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+DIE_AXE_HEAD:
+  name: "&eDie: Stone Axe Head"
+  lore:
+    - ""
+    - "&eCast"
+DIE_BOOT_PLATE:
+  name: "&eDie: Stone Boot Plates"
+  lore:
+    - ""
+    - "&eCast"
+DIE_CHEST_PLATE:
+  name: "&eDie: Stone Chest Plates"
+  lore:
+    - ""
+    - "&eCast"
+DIE_HELM_PLATE:
+  name: "&eDie: Stone Helmet Plates"
+  lore:
+    - ""
+    - "&eCast"
+DIE_HOE_HEAD:
+  name: "&eDie: Stone Hoe Head"
+  lore:
+    - ""
+    - "&eCast"
+DIE_LEG_PLATE:
+  name: "&eDie: Stone Leg Plates"
+  lore:
+    - ""
+    - "&eCast"
+DIE_MAIL_LINK:
+  name: "&eDie: Mail Links"
+  lore:
+    - ""
+    - "&eCast"
+DIE_PICKAXE_HEAD:
+  name: "&eDie: Stone Pickaxe Head"
+  lore:
+    - ""
+    - "&eCast"
+DIE_REPAIR_KIT:
+  name: "&eDie: Repair Kit"
+  lore:
+    - ""
+    - "&eCast"
+DIE_SHOVEL_HEAD:
+  name: "&eDie: Stone Shovel Head"
+  lore:
+    - ""
+    - "&eCast"
+DIE_SWORD_BLADE:
+  name: "&eDie: Stone Sword Head"
+  lore:
+    - ""
+    - "&eCast"
+DIE_TOOL_ROD:
+  name: "&eDie: Tool Rod"
+  lore:
+    - ""
+    - "&eCast"
+DOOM_TRAIT_PROP_BINDING_WEEPING_VINES:
+  name: "&7Doom Trait Prop Binding Weeping Vines"
+  lore:
+    - ""
+    - "&eBase Resource"
+DOOM_TRAIT_PROP_GAMBESON_WEEPING_VINES:
+  name: "&7Doom Trait Prop Gambeson Weeping Vines"
+  lore:
+    - ""
+    - "&eBase Resource"
+DRACONIC_LIQUID:
+  name: "&7Draconic Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+DUMMY_MODIFICATION_STATION:
+  name: "&3Tinker's Modification Station"
+  lore:
+    - "&7Tools are augmented on the Modification"
+    - "&7station using the appropriate material."
+    - "&7Once enough material has been added, the"
+    - "&7modification will level."
+    - ""
+    - "&eMachine"
+DUMMY_TINKERS_ARMOUR_TABLE:
+  name: "&3Tinker's Armour Table"
+  lore:
+    - "&7This item is made on a Tinker's Armour Table."
+    - ""
+    - "&eMachine"
+DUMMY_TINKERS_SMELTERY:
+  name: "&3Tinker's Smeltery"
+  lore:
+    - "&7This item is cast out from the"
+    - "&7tinkers smeltery using the"
+    - "&7relevant cast and metal/liquid."
+    - ""
+    - "&eMachine"
+DUMMY_TINKERS_SMELTERY_ALLOY:
+  name: "&3Tinker's Smeltery"
+  lore:
+    - "&7This alloy is made in the Tinker's"
+    - "&7Smeltery by inputting correct metal"
+    - "&7types and clicking Alloy."
+    - ""
+    - "&eMachine"
+DUMMY_TINKERS_SMELTERY_MOLTEN:
+  name: "&3Tinker's Smeltery"
+  lore:
+    - "&7Molten metals are made by putting"
+    - "&7items made from the metal into the"
+    - "&7Smeltery. Items melt when provided"
+    - "&7enough lava as a heat source."
+    - ""
+    - "&eMachine"
+DUMMY_TINKERS_SMELTERY_MULTI:
+  name: "&3Tinker's Smeltery"
+  lore:
+    - "&7This is a multiblock, build in the world"
+    - "&7as shown here."
+    - ""
+    - "&eMachine"
+DUMMY_TINKERS_SMELTERY_PROP:
+  name: "&3Tinker's Smeltery"
+  lore:
+    - "&7When a matching part is made using this"
+    - "&7metal, it will give the finished tool"
+    - "&7this property."
+    - ""
+    - "&eMachine"
+DUMMY_TINKERS_TABLE:
+  name: "&3Tinker's Tool Table"
+  lore:
+    - "&7This item is made on a Tinker's Tool Table."
+    - ""
+    - "&eMachine"
+DURABLE_TRAIT_PROP_HEAD_DURALUMIN_INGOT:
+  name: "&7Durable Trait Prop Head Duralumin Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+DURABLE_TRAIT_PROP_PLATES_DURALUMIN_INGOT:
+  name: "&7Durable Trait Prop Plates Duralumin Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+DURALIUM_ALLOY:
+  name: "&7Duralium Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+DURALIUM_LIQUID:
+  name: "&7Duralium Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+DWARVEN_SKILLS_TRAIT_PROP_LINKS_HARDENED_METAL_INGOT:
+  name: "&7Dwarven Skills Trait Prop Links Hardened Metal Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+EASILY_SHAPED_TRAIT_PROP_LINKS_ALUMINUM_DUST:
+  name: "&7Easily Shaped Trait Prop Links Aluminum Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+EASY_FIX_TRAIT_PROP_ROD_DURALUMIN_INGOT:
+  name: "&7Easy Fix Trait Prop Rod Duralumin Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+ENCHANTING_TRAIT_PROP_HEAD_SILVER_DUST:
+  name: "&7Enchanting Trait Prop Head Silver Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+ENCHANTING_TRAIT_PROP_LINKS_SILVER_DUST:
+  name: "&7Enchanting Trait Prop Links Silver Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+ESCAPE_TRAIT_PROP_LINKS_ALUMINUM_BRASS_INGOT:
+  name: "&7Escape Trait Prop Links Aluminum Brass Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+FARMER_TRAIT_PROP_PLATES_BRONZE_INGOT:
+  name: "&7Farmer Trait Prop Plates Bronze Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+FAST_TRAIT_PROP_HEAD_BILLON_INGOT:
+  name: "&7Fast Trait Prop Head Billon Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+FEELING_FESTIVE_TRAIT_PROP_LINKS_INGOT_CAST_CRINGLEIUM:
+  name: "&7Feeling Festive Trait Prop Links Ingot Cast Cringleium"
+  lore:
+    - ""
+    - "&eBase Resource"
+FERROSILICON_ALLOY:
+  name: "&7Ferrosilicon Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+FERROSILICON_LIQUID:
+  name: "&7Ferrosilicon Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+FLAMING_HOT_TRAIT_PROP_HEAD_CORINTHIAN_BRONZE_INGOT:
+  name: "&7Flaming Hot Trait Prop Head Corinthian Bronze Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+FLAMMABLE_TRAIT_PROP_HEAD_MAGNESIUM_DUST:
+  name: "&7Flammable Trait Prop Head Magnesium Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+FLOWING_FONDNESS_LIQUID:
+  name: "&7Flowing Fondness Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+FOIL_TRAIT_PROP_PLATES_ALUMINUM_DUST:
+  name: "&7Foil Trait Prop Plates Aluminum Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+FUSED_TRAIT_PROP_LINKS_SOLDER_INGOT:
+  name: "&7Fused Trait Prop Links Solder Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+FUSED_TRAIT_PROP_ROD_SOLDER_INGOT:
+  name: "&7Fused Trait Prop Rod Solder Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+GOLDEN_VEIL_TRAIT_PROP_HEAD_GOLD_DUST:
+  name: "&7Golden Veil Trait Prop Head Gold Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+GOLD_LIQUID:
+  name: "&7Gold Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+GO_BOOMER_TRAIT_PROP_PLATES_INGOT_CAST_BOOMERITE:
+  name: "&7Go Boomer Trait Prop Plates Ingot Cast Boomerite"
+  lore:
+    - ""
+    - "&eBase Resource"
+GRACEFUL_TRAIT_PROP_HEAD_ZINC_DUST:
+  name: "&7Graceful Trait Prop Head Zinc Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+GROUT:
+  name: "&eGrout"
+  lore:
+    - "&7Used to make seared bricks."
+    - ""
+    - "&eCrafting Material"
+GROWTH_TRAIT_PROP_BINDING_VINE:
+  name: "&7Growth Trait Prop Binding Vine"
+  lore:
+    - ""
+    - "&eBase Resource"
+GROWTH_TRAIT_PROP_GAMBESON_VINE:
+  name: "&7Growth Trait Prop Gambeson Vine"
+  lore:
+    - ""
+    - "&eBase Resource"
+HARDENED_METAL_ALLOY:
+  name: "&7Hardened Metal Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+HARDENED_METAL_LIQUID:
+  name: "&7Hardened Metal Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+HARDY_TRAIT_PROP_HEAD_INGOT_CAST_SMITHIUM:
+  name: "&7Hardy Trait Prop Head Ingot Cast Smithium"
+  lore:
+    - ""
+    - "&eBase Resource"
+HARDY_TRAIT_PROP_PLATES_STEEL_INGOT:
+  name: "&7Hardy Trait Prop Plates Steel Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+HEAT_CONDUCTOR_TRAIT_PROP_LINKS_BILLON_INGOT:
+  name: "&7Heat Conductor Trait Prop Links Billon Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+HEAT_RESISTANCE_TRAIT_PROP_PLATES_INGOT_CAST_SMITHIUM:
+  name: "&7Heat Resistance Trait Prop Plates Ingot Cast Smithium"
+  lore:
+    - ""
+    - "&eBase Resource"
+HEAVY_TRAIT_PROP_ROD_HARDENED_METAL_INGOT:
+  name: "&7Heavy Trait Prop Rod Hardened Metal Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+HIDDEN_TRAIT_PROP_HEAD_SOLDER_INGOT:
+  name: "&7Hidden Trait Prop Head Solder Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+HYDROGEN_TRAIT_PROP_HEAD_FERROSILICON:
+  name: "&7Hydrogen Trait Prop Head Ferrosilicon"
+  lore:
+    - ""
+    - "&eBase Resource"
+INDUSTRIOUS_TRAIT_PROP_ROD_INGOT_CAST_SMITHIUM:
+  name: "&7Industrious Trait Prop Rod Ingot Cast Smithium"
+  lore:
+    - ""
+    - "&eBase Resource"
+INGHEIGHTS_TRAIT_PROP_ROD_BRONZE_INGOT:
+  name: "&7Ingheights Trait Prop Rod Bronze Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+INGOT_CAST_ANNIVERSARIUM:
+  name: "&eAnniversarium Ingot"
+  lore:
+    - "&710 Years of (Slime)fun!"
+    - ""
+    - "&eCrafting Material"
+INGOT_CAST_BOOMERITE:
+  name: "&eBoomerite Ingot"
+  lore:
+    - "&7A very rare ingot. Origins unknown."
+    - ""
+    - "&eCrafting Material"
+INGOT_CAST_CRINGLEIUM:
+  name: "&eCringleium Ingot"
+  lore:
+    - "&7A festive ingot that's only available for a short time."
+    - ""
+    - "&eCrafting Material"
+INGOT_CAST_DAXI_ABSORPTION:
+  name: "&eIngot of Absorption Daxi"
+  lore:
+    - "&7An ingot of Daxi emanating resolution."
+    - ""
+    - "&eCrafting Material"
+INGOT_CAST_DAXI_FORTITUDE:
+  name: "&eIngot of Fortitude Daxi"
+  lore:
+    - "&7An ingot of Daxi emanating defiance."
+    - ""
+    - "&eCrafting Material"
+INGOT_CAST_DAXI_REGENERATION:
+  name: "&eIngot of Regeneration Daxi"
+  lore:
+    - "&7An ingot of Daxi emanating kindness."
+    - ""
+    - "&eCrafting Material"
+INGOT_CAST_DAXI_SATURATION:
+  name: "&eIngot of Saturation Daxi"
+  lore:
+    - "&7An ingot of Daxi emanating warmth."
+    - ""
+    - "&eCrafting Material"
+INGOT_CAST_DAXI_STRENGTH:
+  name: "&eIngot of Strength Daxi"
+  lore:
+    - "&7An ingot of Daxi emanating strength."
+    - ""
+    - "&eCrafting Material"
+INGOT_CAST_DEVOTION:
+  name: "&eDevotion Ingot"
+  lore:
+    - "&7An ingot made from the concept"
+    - "&7of devotion."
+    - ""
+    - "&eCrafting Material"
+INGOT_CAST_FONDNESS:
+  name: "&eFondness Ingot"
+  lore:
+    - "&7An ingot made from the concept"
+    - "&7of fondness."
+    - ""
+    - "&eCrafting Material"
+INGOT_CAST_LOVE:
+  name: "&eLove Ingot"
+  lore:
+    - "&7An ingot that exudes nothing but"
+    - "&7pure and unadulterated love."
+    - ""
+    - "&eCrafting Material"
+INGOT_CAST_NICE:
+  name: "&eNice Ingot"
+  lore:
+    - "&7Nice"
+    - ""
+    - "&eCrafting Material"
+INGOT_CAST_PASSION:
+  name: "&ePassion Ingot"
+  lore:
+    - "&7An ingot made from the concept"
+    - "&7of passion."
+    - ""
+    - "&eCrafting Material"
+INGOT_CAST_REINFORCED_DRACONIUM:
+  name: "&eReinforced Draconium Ingot"
+  lore:
+    - "&7An ingot that just teems with an"
+    - "&7unrivalled fury."
+    - ""
+    - "&eCrafting Material"
+INGOT_CAST_SEFIRITE:
+  name: "&eSefirite Ingot"
+  lore:
+    - "&7An ingot that's only available for a short time."
+    - ""
+    - "&eCrafting Material"
+INGOT_CAST_SMITHIUM:
+  name: "&eSmithium Ingot"
+  lore:
+    - "&7A straight-forward metal with various uses"
+    - "&7in core industry tasks."
+    - ""
+    - "&eCrafting Material"
+IRON_LIQUID:
+  name: "&7Iron Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+LEAD_LIQUID:
+  name: "&7Lead Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+LEECH_TRAIT_PROP_ROD_LEAD_DUST:
+  name: "&7Leech Trait Prop Rod Lead Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+LIGHTNING_ROD_TRAIT_PROP_ROD_REDSTONE_ALLOY:
+  name: "&7Lightning Rod Trait Prop Rod Redstone Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+LIGHTWEIGHT_TRAIT_PROP_ROD_STEEL_INGOT:
+  name: "&7Lightweight Trait Prop Rod Steel Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+LIGHT_TRAIT_PROP_PLATES_MAGNESIUM_DUST:
+  name: "&7Light Trait Prop Plates Magnesium Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+LIQUID_CHRISTMAS_LIQUID:
+  name: "&3Liquid Christmas Liquid"
+  lore:
+    - "&7Molten Christmas Liquid."
+    - ""
+    - "&eTinkerMaterial"
+LIQUID_LOVE_ALLOY:
+  name: "&3Liquid Love Alloy"
+  lore:
+    - "&7Molten Love Alloy."
+    - ""
+    - "&eTinkerMaterial"
+LIQUID_LOVE_LIQUID:
+  name: "&3Liquid Love Liquid"
+  lore:
+    - "&7Molten Love Liquid."
+    - ""
+    - "&eTinkerMaterial"
+MAGNESIUM_LIQUID:
+  name: "&7Magnesium Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+MAGNETESIUM_TRAIT_PROP_ROD_MAGNESIUM_DUST:
+  name: "&7Magnetesium Trait Prop Rod Magnesium Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+MAGUS_TRAIT_PROP_PLATES_ALUMINUM_BRASS_INGOT:
+  name: "&7Magus Trait Prop Plates Aluminum Brass Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+MALLEABLE_TRAIT_PROP_HEAD_TIN_DUST:
+  name: "&7Malleable Trait Prop Head Tin Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+MOD_DIAMOND_DUMMY:
+  name: "&dModification: Diamond"
+  lore:
+    - "&7When applied to a tool, the holder"
+    - "&7has a chance to reflect damage taken"
+    - "&7back on to the attacker. 10% per level"
+    - ""
+    - "&eModification"
+MOD_EMERALD_DUMMY:
+  name: "&dModification: Emerald"
+  lore:
+    - "&7When applied to a tool, the holder"
+    - "&7will gain bonus tool EXP per action"
+    - "&7undertaken. +1 exp for tools and 10%"
+    - "&7for weapons."
+    - ""
+    - "&eModification"
+MOD_LAPIS_DUMMY:
+  name: "&dModification: Lapis"
+  lore:
+    - "&7When applied to a tool, the holder"
+    - "&7will drop bonus items from blocks or"
+    - "&7kills. Calculated after fortune/looting."
+    - "&710% per level."
+    - ""
+    - "&eModification"
+MOD_PLATE:
+  name: "&dReinforced Plate"
+  lore:
+    - "&7A modification for tools that gives."
+    - "&7a chance to ignore tool damage."
+    - ""
+    - "&eModification"
+MOD_PLATE_DUMMY:
+  name: "&dModification: Reinforced Plate"
+  lore:
+    - "&7A tool with this modification has a"
+    - "&7chance to not take durability damage. 10%"
+    - "&7per level - at Level 10 tools are unbreakable"
+    - ""
+    - "&eModification"
+MOD_QUARTZ_DUMMY:
+  name: "&dModification: Quartz"
+  lore:
+    - "&7When applied to a tool, the holder"
+    - "&7will deal bonus damage. Calculated after"
+    - "&7sharpness or other damage enchants."
+    - "&720% per level"
+    - ""
+    - "&eModification"
+MOD_REDSTONE_DUMMY:
+  name: "&dModification: Redstone"
+  lore:
+    - "&7When applied to a tool, the holder"
+    - "&7will be given Haste matching the level"
+    - "&7of the modification."
+    - ""
+    - "&eModification"
+NICEINIUM_ALLOY:
+  name: "&7Niceinium Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+NICEINIUM_LIQUID:
+  name: "&7Niceinium Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+NICE_TRAIT_PROP_HEAD_INGOT_CAST_NICE:
+  name: "&7Nice Trait Prop Head Ingot Cast Nice"
+  lore:
+    - ""
+    - "&eBase Resource"
+NICKEL_ALLOY:
+  name: "&7Nickel Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+NICKEL_LIQUID:
+  name: "&7Nickel Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+NIGHTSTALKER_TRAIT_PROP_ROD_DAMASCUS_STEEL_INGOT:
+  name: "&7Nightstalker Trait Prop Rod Damascus Steel Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+NUGGET_CAST_ADAMANTITE:
+  name: "&eAdamantite Nugget"
+  lore:
+    - "&7A nugget made from solid Adamantite"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_ADVANCED_ALLOY:
+  name: "&eAdvanced Alloy Nugget"
+  lore:
+    - "&7A nugget of advanced alloy"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_ALUMINUM:
+  name: "&eAluminum Nugget"
+  lore:
+    - "&7A nugget made from solid aluminum"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_ALU_BRASS:
+  name: "&eAluminum Brass Nugget"
+  lore:
+    - "&7A nugget made from aluminum brass"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_ALU_BRONZE:
+  name: "&eAluminum Bronze Nugget"
+  lore:
+    - "&7A nugget made from aluminum bronze"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_ANNIVERSARIUM:
+  name: "&eAnniversarium Nugget"
+  lore:
+    - "&710 Years of (Slime)fun!"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_BILLON:
+  name: "&eBillon Nugget"
+  lore:
+    - "&7A nugget made from billon"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_BOOMERITE:
+  name: "&eBoomerite Nugget"
+  lore:
+    - "&7A nugget made from boomerite"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_BRASS:
+  name: "&eBrass Nugget"
+  lore:
+    - "&7A nugget made from brass"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_BRONZE:
+  name: "&eBronze Nugget"
+  lore:
+    - "&7A nugget made from bronze"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_COAL:
+  name: "&eCoal Nugget"
+  lore:
+    - "&7A nugget made from liquifacted coal"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_COBALT:
+  name: "&eCobalt Nugget"
+  lore:
+    - "&7A nugget made from cobalt"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_COPPER:
+  name: "&eCopper Nugget"
+  lore:
+    - "&7A nugget made from solid copper"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_COR_BRONZE:
+  name: "&eCorinthian Bronze Nugget"
+  lore:
+    - "&7A nugget made from corinthian bronze"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_CRINGLEIUM:
+  name: "&eCringleium Nugget"
+  lore:
+    - "&7A nugget made from Cringleium."
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_DAMASCUS_STEEL:
+  name: "&eDamascus Steel Nugget"
+  lore:
+    - "&7A nugget made from damascus steel"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_DAXI_ABSORPTION:
+  name: "&eNugget of Absorption Daxi"
+  lore:
+    - "&7A nugget of Daxi emanating resolution."
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_DAXI_FORTITUDE:
+  name: "&eNugget of Fortitude Daxi"
+  lore:
+    - "&7A nugget of Daxi emanating defiance."
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_DAXI_REGENERATION:
+  name: "&eNugget of Regeneration Daxi"
+  lore:
+    - "&7A nugget of Daxi emanating kindness."
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_DAXI_SATURATION:
+  name: "&eNugget of Saturation Daxi"
+  lore:
+    - "&7A nugget of Daxi emanating warmth."
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_DAXI_STRENGTH:
+  name: "&eNugget of Strength Daxi"
+  lore:
+    - "&7A nugget of Daxi emanating strength."
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_DEVOTION:
+  name: "&eDevotion Nugget"
+  lore:
+    - "&7A nugget made from the concept"
+    - "&7of devotion."
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_DURALIUM:
+  name: "&eDuralium Nugget"
+  lore:
+    - "&7A nugget made from duralium"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_FERROSILICON:
+  name: "&eFerrosilicon Nugget"
+  lore:
+    - "&7A nugget made from ferrosilicon"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_FONDNESS:
+  name: "&eFondness Nugget"
+  lore:
+    - "&7A nugget made from the concept"
+    - "&7of fondness."
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_HARD_METAL:
+  name: "&eHardened Metal Nugget"
+  lore:
+    - "&7A nugget made from hardened metal"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_INFINITY:
+  name: "&eInfinity Nugget"
+  lore:
+    - "&7A nugget made from solid infinity... yup!"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_IRIDIUM:
+  name: "&eIridium Nugget"
+  lore:
+    - "&7A nugget of Iridium"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_LEAD:
+  name: "&eLead Nugget"
+  lore:
+    - "&7A nugget made from solid lead"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_LOVE:
+  name: "&eLove Nugget"
+  lore:
+    - "&7A nugget that exudes nothing but"
+    - "&7pure and unadulterated love."
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_MAGNESIUM:
+  name: "&eMagnesium Nugget"
+  lore:
+    - "&7A nugget made from solid magnesium"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_MAGNONIUM:
+  name: "&eMagnonium Nugget"
+  lore:
+    - "&7A nugget made from solid Magnonium"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_MAGSTEEL:
+  name: "&eMagSteel Nugget"
+  lore:
+    - "&7A nugget made from solid MagSteel"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_MAG_THOR:
+  name: "&eMag-Thor Nugget"
+  lore:
+    - "&7A nugget of mag-thor"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_MIXED_METAL:
+  name: "&eMixed Metal Nugget"
+  lore:
+    - "&7A nugget of mixed metal"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_MYTHRIL:
+  name: "&eMythril Nugget"
+  lore:
+    - "&7A nugget made from solid Mythril"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_NICE:
+  name: "&eNice Nugget"
+  lore:
+    - "&7Nice"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_NICKEL:
+  name: "&eNickel Nugget"
+  lore:
+    - "&7A nugget made from nickel"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_OSMIUM:
+  name: "&eOsmium Nugget"
+  lore:
+    - "&7A nugget of osmium"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_OSMIUM_SUPER_ALLOY:
+  name: "&eOsmium Superalloy Nugget"
+  lore:
+    - "&7A nugget of osmium superalloy"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_PASSION:
+  name: "&ePassion Nugget"
+  lore:
+    - "&7A nugget made from the concept"
+    - "&7of passion."
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_REDSTONE_ALLOY:
+  name: "&eRedstone Alloy Nugget"
+  lore:
+    - "&7A nugget made from redstone alloy"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_REFINED_IRON:
+  name: "&eRefined Iron Nugget"
+  lore:
+    - "&7A nugget of refined iron"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_REINFORCED:
+  name: "&eReinforced Alloy Nugget"
+  lore:
+    - "&7A nugget made from reinforced alloy"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_REINFORCED_DRACONIUM:
+  name: "&eReinforced Draconium Nugget"
+  lore:
+    - "&7An ingot that just teems with an"
+    - "&7unrivalled fury."
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_REINFORCED_SLIMESTEEL:
+  name: "&eReinforced Slimesteel Nugget"
+  lore:
+    - "&7A nugget of reinforced slimesteel"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_SCRAP:
+  name: "&eScrap Nugget"
+  lore:
+    - "&7A nugget of scrap"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_SEFIRITE:
+  name: "&eSefirite Nugget"
+  lore:
+    - "&7A nugget made from sefirite"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_SILVER:
+  name: "&eSilver Nugget"
+  lore:
+    - "&7A nugget made from solid silver"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_SLIMESTEEL:
+  name: "&eSlimesteel Nugget"
+  lore:
+    - "&7A nugget of slimesteel"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_SMITHIUM:
+  name: "&eSmithium Nugget"
+  lore:
+    - "&7A straight-forward metal with various uses"
+    - "&7in core industry tasks."
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_SOLDER:
+  name: "&eSolder Nugget"
+  lore:
+    - "&7A nugget made from solder"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_STAINLESSSTEEL:
+  name: "&eStainless Steel Nugget"
+  lore:
+    - "&7A nugget of stainless steel"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_STEEL:
+  name: "&eSteel Nugget"
+  lore:
+    - "&7A nugget made from solid steel"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_TIN:
+  name: "&eTin Nugget"
+  lore:
+    - "&7A nugget made from solid tin"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_TITANIUM:
+  name: "&eTitanium Nugget"
+  lore:
+    - "&7A nugget made from solid Titanium"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_UNPATENTABILUM:
+  name: "&eUnpatentabilum Nugget"
+  lore:
+    - "&7A nugget of unpatentabilum"
+    - ""
+    - "&eCrafting Material"
+NUGGET_CAST_ZINC:
+  name: "&eZinc Nugget"
+  lore:
+    - "&7A nugget made from solid zinc"
+    - ""
+    - "&eCrafting Material"
+OXYGENATED_TRAIT_PROP_ROD_BRASS_INGOT:
+  name: "&7Oxygenated Trait Prop Rod Brass Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+PART_AXE_HEAD:
+  name: "&bAxe Head"
+  lore:
+    - "&7A tool part. Useless on it's own but can"
+    - "&7be made into something greater at the"
+    - "&7Tinker's table."
+    - ""
+    - "&ePart"
+PART_AXE_HEAD_DUMMY:
+  name: "&ePart: Axe Head"
+  lore:
+    - "&7A cast axe head."
+    - ""
+    - "&eCast"
+PART_BINDING_CRIMSON_ROOT:
+  name: "&bCrimson Root Binding"
+  lore:
+    - "&7A binding made of Crimson Root."
+    - ""
+    - "&ePart"
+PART_BINDING_DUMMY:
+  name: "&ePart: Binding"
+  lore:
+    - "&7A binging to hold parts together."
+    - ""
+    - "&eCast"
+PART_BINDING_GENERAL_DISPLAY:
+  name: "&eBinding Material"
+  lore:
+    - "&7A material suitable to make binding from."
+    - "&7This is not JUST string, experiment with"
+    - "&7similar materials."
+    - ""
+    - "&eCrafting Material"
+PART_BINDING_LEATHER:
+  name: "&bLeather Binding"
+  lore:
+    - "&7A binding made of Leather."
+    - ""
+    - "&ePart"
+PART_BINDING_SILICON:
+  name: "&bSilicon Binding"
+  lore:
+    - "&7A binding made of Silicon."
+    - ""
+    - "&ePart"
+PART_BINDING_SLIME:
+  name: "&bSlime Binding"
+  lore:
+    - "&7A binding made of Slime."
+    - ""
+    - "&ePart"
+PART_BINDING_STRING:
+  name: "&bString Binding"
+  lore:
+    - "&7A binding made of String."
+    - ""
+    - "&ePart"
+PART_BINDING_TWISTED_VINE:
+  name: "&bTwisted Vine Binding"
+  lore:
+    - "&7A binding made of Twisted Vine."
+    - ""
+    - "&ePart"
+PART_BINDING_VINE:
+  name: "&bVine Binding"
+  lore:
+    - "&7A binding made of Vine."
+    - ""
+    - "&ePart"
+PART_BINDING_WARPED_ROOT:
+  name: "&bWarped Root Binding"
+  lore:
+    - "&7A binding made of Warped Root."
+    - ""
+    - "&ePart"
+PART_BINDING_WEEPING_VINE:
+  name: "&bWeeping Vine Binding"
+  lore:
+    - "&7A binding made of Weeping Vine."
+    - ""
+    - "&ePart"
+PART_BOOTS_PLATES:
+  name: "&bBoot Plates"
+  lore:
+    - "&7A set of armour plates."
+    - ""
+    - "&ePart"
+PART_BOOT_PLATE_DUMMY:
+  name: "&ePart: Boot Plates"
+  lore:
+    - "&7A cast legging plate set."
+    - ""
+    - "&eCast"
+PART_CHEST_PLATES:
+  name: "&bChestplate Plates"
+  lore:
+    - "&7A set of armour plates."
+    - ""
+    - "&ePart"
+PART_CHEST_PLATE_DUMMY:
+  name: "&ePart: Chest Plates"
+  lore:
+    - "&7A cast chest plate set."
+    - ""
+    - "&eCast"
+PART_GAMBESON_CRIMSON_ROOT:
+  name: "&bCrimson Root Gambeson"
+  lore:
+    - "&7A gambeson made of Crimson Root."
+    - ""
+    - "&ePart"
+PART_GAMBESON_DUMMY:
+  name: "&ePart: Gambeson"
+  lore:
+    - "&7A fabric under-armour garment"
+    - ""
+    - "&eCast"
+PART_GAMBESON_GENERAL_DISPLAY:
+  name: "&eGambeson Material"
+  lore:
+    - "&7A material suitable to make a Gambeson."
+    - "&7This is not JUST string, experiment with"
+    - "&7similar materials."
+    - ""
+    - "&eCrafting Material"
+PART_GAMBESON_LEATHER:
+  name: "&bLeather Gambeson"
+  lore:
+    - "&7A gambeson made of Leather."
+    - ""
+    - "&ePart"
+PART_GAMBESON_SILICON:
+  name: "&bSilicon Gambeson"
+  lore:
+    - "&7A gambeson made of Silicon."
+    - ""
+    - "&ePart"
+PART_GAMBESON_SLIME:
+  name: "&bSlime Gambeson"
+  lore:
+    - "&7A gambeson made of Slime."
+    - ""
+    - "&ePart"
+PART_GAMBESON_STRING:
+  name: "&bString Gambeson"
+  lore:
+    - "&7A gambeson made of String."
+    - ""
+    - "&ePart"
+PART_GAMBESON_TWISTED_VINE:
+  name: "&bTwisted Vine Gambeson"
+  lore:
+    - "&7A gambeson made of Twisted Vine."
+    - ""
+    - "&ePart"
+PART_GAMBESON_VINE:
+  name: "&bVine Gambeson"
+  lore:
+    - "&7A gambeson made of Vine."
+    - ""
+    - "&ePart"
+PART_GAMBESON_WARPED_ROOT:
+  name: "&bWarped Root Gambeson"
+  lore:
+    - "&7A gambeson made of Warped Root."
+    - ""
+    - "&ePart"
+PART_GAMBESON_WEEPING_VINE:
+  name: "&bWeeping Vine Gambeson"
+  lore:
+    - "&7A gambeson made of Weeping Vine."
+    - ""
+    - "&ePart"
+PART_HEAD_AXEALUMINUM:
+  name: "&bAluminum Axe Head"
+  lore:
+    - "&7A tool head made of Aluminum."
+    - ""
+    - "&ePart"
+PART_HEAD_AXEALUMINUM_BRASS:
+  name: "&bAluminum Brass Axe Head"
+  lore:
+    - "&7A tool head made of Aluminum Brass."
+    - ""
+    - "&ePart"
+PART_HEAD_AXEALUMINUM_BRONZE:
+  name: "&bAluminum Bronze Axe Head"
+  lore:
+    - "&7A tool head made of Aluminum Bronze."
+    - ""
+    - "&ePart"
+PART_HEAD_AXEBILLON:
+  name: "&bBillon Axe Head"
+  lore:
+    - "&7A tool head made of Billon."
+    - ""
+    - "&ePart"
+PART_HEAD_AXEBOOMERITE:
+  name: "&bBoomerite Axe Head"
+  lore:
+    - "&7A tool head made of Boomerite."
+    - ""
+    - "&ePart"
+PART_HEAD_AXEBRASS:
+  name: "&bBrass Axe Head"
+  lore:
+    - "&7A tool head made of Brass."
+    - ""
+    - "&ePart"
+PART_HEAD_AXEBRONZE:
+  name: "&bBronze Axe Head"
+  lore:
+    - "&7A tool head made of Bronze."
+    - ""
+    - "&ePart"
+PART_HEAD_AXECOBALT:
+  name: "&bCobalt Axe Head"
+  lore:
+    - "&7A tool head made of Cobalt."
+    - ""
+    - "&ePart"
+PART_HEAD_AXECOPPER:
+  name: "&bCopper Axe Head"
+  lore:
+    - "&7A tool head made of Copper."
+    - ""
+    - "&ePart"
+PART_HEAD_AXECORINTHIAN_BRONZE:
+  name: "&bCorinthian Bronze Axe Head"
+  lore:
+    - "&7A tool head made of Corinthian Bronze."
+    - ""
+    - "&ePart"
+PART_HEAD_AXEDAMASCUS_STEEL:
+  name: "&bDamascus Steel Axe Head"
+  lore:
+    - "&7A tool head made of Damascus Steel."
+    - ""
+    - "&ePart"
+PART_HEAD_AXEDURALIUM:
+  name: "&bDuralium Axe Head"
+  lore:
+    - "&7A tool head made of Duralium."
+    - ""
+    - "&ePart"
+PART_HEAD_AXEFERROSILICON:
+  name: "&bFerrosilicon Axe Head"
+  lore:
+    - "&7A tool head made of Ferrosilicon."
+    - ""
+    - "&ePart"
+PART_HEAD_AXEGOLD:
+  name: "&bGold Axe Head"
+  lore:
+    - "&7A tool head made of Gold."
+    - ""
+    - "&ePart"
+PART_HEAD_AXEHARDENED_METAL:
+  name: "&bHardened Metal Axe Head"
+  lore:
+    - "&7A tool head made of Hardened Metal."
+    - ""
+    - "&ePart"
+PART_HEAD_AXEIRON:
+  name: "&bIron Axe Head"
+  lore:
+    - "&7A tool head made of Iron."
+    - ""
+    - "&ePart"
+PART_HEAD_AXELEAD:
+  name: "&bLead Axe Head"
+  lore:
+    - "&7A tool head made of Lead."
+    - ""
+    - "&ePart"
+PART_HEAD_AXEMAGNESIUM:
+  name: "&bMagnesium Axe Head"
+  lore:
+    - "&7A tool head made of Magnesium."
+    - ""
+    - "&ePart"
+PART_HEAD_AXENICEINIUM:
+  name: "&bNiceinium Axe Head"
+  lore:
+    - "&7A tool head made of Niceinium."
+    - ""
+    - "&ePart"
+PART_HEAD_AXENICKEL:
+  name: "&bNickel Axe Head"
+  lore:
+    - "&7A tool head made of Nickel."
+    - ""
+    - "&ePart"
+PART_HEAD_AXEREINFORCED_ALLOY:
+  name: "&bReinforced Alloy Axe Head"
+  lore:
+    - "&7A tool head made of Reinforced Alloy."
+    - ""
+    - "&ePart"
+PART_HEAD_AXESILVER:
+  name: "&bSilver Axe Head"
+  lore:
+    - "&7A tool head made of Silver."
+    - ""
+    - "&ePart"
+PART_HEAD_AXESMITHIUM:
+  name: "&bSmithium Axe Head"
+  lore:
+    - "&7A tool head made of Smithium."
+    - ""
+    - "&ePart"
+PART_HEAD_AXESOLDER:
+  name: "&bSolder Axe Head"
+  lore:
+    - "&7A tool head made of Solder."
+    - ""
+    - "&ePart"
+PART_HEAD_AXESTEEL:
+  name: "&bSteel Axe Head"
+  lore:
+    - "&7A tool head made of Steel."
+    - ""
+    - "&ePart"
+PART_HEAD_AXETIN:
+  name: "&bTin Axe Head"
+  lore:
+    - "&7A tool head made of Tin."
+    - ""
+    - "&ePart"
+PART_HEAD_AXEZINC:
+  name: "&bZinc Axe Head"
+  lore:
+    - "&7A tool head made of Zinc."
+    - ""
+    - "&ePart"
+PART_HEAD_HOEALUMINUM:
+  name: "&bAluminum Hoe Head"
+  lore:
+    - "&7A tool head made of Aluminum."
+    - ""
+    - "&ePart"
+PART_HEAD_HOEALUMINUM_BRASS:
+  name: "&bAluminum Brass Hoe Head"
+  lore:
+    - "&7A tool head made of Aluminum Brass."
+    - ""
+    - "&ePart"
+PART_HEAD_HOEALUMINUM_BRONZE:
+  name: "&bAluminum Bronze Hoe Head"
+  lore:
+    - "&7A tool head made of Aluminum Bronze."
+    - ""
+    - "&ePart"
+PART_HEAD_HOEBILLON:
+  name: "&bBillon Hoe Head"
+  lore:
+    - "&7A tool head made of Billon."
+    - ""
+    - "&ePart"
+PART_HEAD_HOEBOOMERITE:
+  name: "&bBoomerite Hoe Head"
+  lore:
+    - "&7A tool head made of Boomerite."
+    - ""
+    - "&ePart"
+PART_HEAD_HOEBRASS:
+  name: "&bBrass Hoe Head"
+  lore:
+    - "&7A tool head made of Brass."
+    - ""
+    - "&ePart"
+PART_HEAD_HOEBRONZE:
+  name: "&bBronze Hoe Head"
+  lore:
+    - "&7A tool head made of Bronze."
+    - ""
+    - "&ePart"
+PART_HEAD_HOECOBALT:
+  name: "&bCobalt Hoe Head"
+  lore:
+    - "&7A tool head made of Cobalt."
+    - ""
+    - "&ePart"
+PART_HEAD_HOECOPPER:
+  name: "&bCopper Hoe Head"
+  lore:
+    - "&7A tool head made of Copper."
+    - ""
+    - "&ePart"
+PART_HEAD_HOECORINTHIAN_BRONZE:
+  name: "&bCorinthian Bronze Hoe Head"
+  lore:
+    - "&7A tool head made of Corinthian Bronze."
+    - ""
+    - "&ePart"
+PART_HEAD_HOEDAMASCUS_STEEL:
+  name: "&bDamascus Steel Hoe Head"
+  lore:
+    - "&7A tool head made of Damascus Steel."
+    - ""
+    - "&ePart"
+PART_HEAD_HOEDURALIUM:
+  name: "&bDuralium Hoe Head"
+  lore:
+    - "&7A tool head made of Duralium."
+    - ""
+    - "&ePart"
+PART_HEAD_HOEFERROSILICON:
+  name: "&bFerrosilicon Hoe Head"
+  lore:
+    - "&7A tool head made of Ferrosilicon."
+    - ""
+    - "&ePart"
+PART_HEAD_HOEGOLD:
+  name: "&bGold Hoe Head"
+  lore:
+    - "&7A tool head made of Gold."
+    - ""
+    - "&ePart"
+PART_HEAD_HOEHARDENED_METAL:
+  name: "&bHardened Metal Hoe Head"
+  lore:
+    - "&7A tool head made of Hardened Metal."
+    - ""
+    - "&ePart"
+PART_HEAD_HOEIRON:
+  name: "&bIron Hoe Head"
+  lore:
+    - "&7A tool head made of Iron."
+    - ""
+    - "&ePart"
+PART_HEAD_HOELEAD:
+  name: "&bLead Hoe Head"
+  lore:
+    - "&7A tool head made of Lead."
+    - ""
+    - "&ePart"
+PART_HEAD_HOEMAGNESIUM:
+  name: "&bMagnesium Hoe Head"
+  lore:
+    - "&7A tool head made of Magnesium."
+    - ""
+    - "&ePart"
+PART_HEAD_HOENICEINIUM:
+  name: "&bNiceinium Hoe Head"
+  lore:
+    - "&7A tool head made of Niceinium."
+    - ""
+    - "&ePart"
+PART_HEAD_HOENICKEL:
+  name: "&bNickel Hoe Head"
+  lore:
+    - "&7A tool head made of Nickel."
+    - ""
+    - "&ePart"
+PART_HEAD_HOEREINFORCED_ALLOY:
+  name: "&bReinforced Alloy Hoe Head"
+  lore:
+    - "&7A tool head made of Reinforced Alloy."
+    - ""
+    - "&ePart"
+PART_HEAD_HOESILVER:
+  name: "&bSilver Hoe Head"
+  lore:
+    - "&7A tool head made of Silver."
+    - ""
+    - "&ePart"
+PART_HEAD_HOESMITHIUM:
+  name: "&bSmithium Hoe Head"
+  lore:
+    - "&7A tool head made of Smithium."
+    - ""
+    - "&ePart"
+PART_HEAD_HOESOLDER:
+  name: "&bSolder Hoe Head"
+  lore:
+    - "&7A tool head made of Solder."
+    - ""
+    - "&ePart"
+PART_HEAD_HOESTEEL:
+  name: "&bSteel Hoe Head"
+  lore:
+    - "&7A tool head made of Steel."
+    - ""
+    - "&ePart"
+PART_HEAD_HOETIN:
+  name: "&bTin Hoe Head"
+  lore:
+    - "&7A tool head made of Tin."
+    - ""
+    - "&ePart"
+PART_HEAD_HOEZINC:
+  name: "&bZinc Hoe Head"
+  lore:
+    - "&7A tool head made of Zinc."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKALUMINUM:
+  name: "&bAluminum Pickaxe Head"
+  lore:
+    - "&7A tool head made of Aluminum."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKALUMINUM_BRASS:
+  name: "&bAluminum Brass Pickaxe Head"
+  lore:
+    - "&7A tool head made of Aluminum Brass."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKALUMINUM_BRONZE:
+  name: "&bAluminum Bronze Pickaxe Head"
+  lore:
+    - "&7A tool head made of Aluminum Bronze."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKBILLON:
+  name: "&bBillon Pickaxe Head"
+  lore:
+    - "&7A tool head made of Billon."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKBOOMERITE:
+  name: "&bBoomerite Pickaxe Head"
+  lore:
+    - "&7A tool head made of Boomerite."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKBRASS:
+  name: "&bBrass Pickaxe Head"
+  lore:
+    - "&7A tool head made of Brass."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKBRONZE:
+  name: "&bBronze Pickaxe Head"
+  lore:
+    - "&7A tool head made of Bronze."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKCOBALT:
+  name: "&bCobalt Pickaxe Head"
+  lore:
+    - "&7A tool head made of Cobalt."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKCOPPER:
+  name: "&bCopper Pickaxe Head"
+  lore:
+    - "&7A tool head made of Copper."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKCORINTHIAN_BRONZE:
+  name: "&bCorinthian Bronze Pickaxe Head"
+  lore:
+    - "&7A tool head made of Corinthian Bronze."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKDAMASCUS_STEEL:
+  name: "&bDamascus Steel Pickaxe Head"
+  lore:
+    - "&7A tool head made of Damascus Steel."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKDURALIUM:
+  name: "&bDuralium Pickaxe Head"
+  lore:
+    - "&7A tool head made of Duralium."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKFERROSILICON:
+  name: "&bFerrosilicon Pickaxe Head"
+  lore:
+    - "&7A tool head made of Ferrosilicon."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKGOLD:
+  name: "&bGold Pickaxe Head"
+  lore:
+    - "&7A tool head made of Gold."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKHARDENED_METAL:
+  name: "&bHardened Metal Pickaxe Head"
+  lore:
+    - "&7A tool head made of Hardened Metal."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKIRON:
+  name: "&bIron Pickaxe Head"
+  lore:
+    - "&7A tool head made of Iron."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKLEAD:
+  name: "&bLead Pickaxe Head"
+  lore:
+    - "&7A tool head made of Lead."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKMAGNESIUM:
+  name: "&bMagnesium Pickaxe Head"
+  lore:
+    - "&7A tool head made of Magnesium."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKNICEINIUM:
+  name: "&bNiceinium Pickaxe Head"
+  lore:
+    - "&7A tool head made of Niceinium."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKNICKEL:
+  name: "&bNickel Pickaxe Head"
+  lore:
+    - "&7A tool head made of Nickel."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKREINFORCED_ALLOY:
+  name: "&bReinforced Alloy Pickaxe Head"
+  lore:
+    - "&7A tool head made of Reinforced Alloy."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKSILVER:
+  name: "&bSilver Pickaxe Head"
+  lore:
+    - "&7A tool head made of Silver."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKSMITHIUM:
+  name: "&bSmithium Pickaxe Head"
+  lore:
+    - "&7A tool head made of Smithium."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKSOLDER:
+  name: "&bSolder Pickaxe Head"
+  lore:
+    - "&7A tool head made of Solder."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKSTEEL:
+  name: "&bSteel Pickaxe Head"
+  lore:
+    - "&7A tool head made of Steel."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKTIN:
+  name: "&bTin Pickaxe Head"
+  lore:
+    - "&7A tool head made of Tin."
+    - ""
+    - "&ePart"
+PART_HEAD_PICKZINC:
+  name: "&bZinc Pickaxe Head"
+  lore:
+    - "&7A tool head made of Zinc."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELALUMINUM:
+  name: "&bAluminum Shovel Head"
+  lore:
+    - "&7A tool head made of Aluminum."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELALUMINUM_BRASS:
+  name: "&bAluminum Brass Shovel Head"
+  lore:
+    - "&7A tool head made of Aluminum Brass."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELALUMINUM_BRONZE:
+  name: "&bAluminum Bronze Shovel Head"
+  lore:
+    - "&7A tool head made of Aluminum Bronze."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELBILLON:
+  name: "&bBillon Shovel Head"
+  lore:
+    - "&7A tool head made of Billon."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELBOOMERITE:
+  name: "&bBoomerite Shovel Head"
+  lore:
+    - "&7A tool head made of Boomerite."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELBRASS:
+  name: "&bBrass Shovel Head"
+  lore:
+    - "&7A tool head made of Brass."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELBRONZE:
+  name: "&bBronze Shovel Head"
+  lore:
+    - "&7A tool head made of Bronze."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELCOBALT:
+  name: "&bCobalt Shovel Head"
+  lore:
+    - "&7A tool head made of Cobalt."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELCOPPER:
+  name: "&bCopper Shovel Head"
+  lore:
+    - "&7A tool head made of Copper."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELCORINTHIAN_BRONZE:
+  name: "&bCorinthian Bronze Shovel Head"
+  lore:
+    - "&7A tool head made of Corinthian Bronze."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELDAMASCUS_STEEL:
+  name: "&bDamascus Steel Shovel Head"
+  lore:
+    - "&7A tool head made of Damascus Steel."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELDURALIUM:
+  name: "&bDuralium Shovel Head"
+  lore:
+    - "&7A tool head made of Duralium."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELFERROSILICON:
+  name: "&bFerrosilicon Shovel Head"
+  lore:
+    - "&7A tool head made of Ferrosilicon."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELGOLD:
+  name: "&bGold Shovel Head"
+  lore:
+    - "&7A tool head made of Gold."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELHARDENED_METAL:
+  name: "&bHardened Metal Shovel Head"
+  lore:
+    - "&7A tool head made of Hardened Metal."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELIRON:
+  name: "&bIron Shovel Head"
+  lore:
+    - "&7A tool head made of Iron."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELLEAD:
+  name: "&bLead Shovel Head"
+  lore:
+    - "&7A tool head made of Lead."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELMAGNESIUM:
+  name: "&bMagnesium Shovel Head"
+  lore:
+    - "&7A tool head made of Magnesium."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELNICEINIUM:
+  name: "&bNiceinium Shovel Head"
+  lore:
+    - "&7A tool head made of Niceinium."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELNICKEL:
+  name: "&bNickel Shovel Head"
+  lore:
+    - "&7A tool head made of Nickel."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELREINFORCED_ALLOY:
+  name: "&bReinforced Alloy Shovel Head"
+  lore:
+    - "&7A tool head made of Reinforced Alloy."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELSILVER:
+  name: "&bSilver Shovel Head"
+  lore:
+    - "&7A tool head made of Silver."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELSMITHIUM:
+  name: "&bSmithium Shovel Head"
+  lore:
+    - "&7A tool head made of Smithium."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELSOLDER:
+  name: "&bSolder Shovel Head"
+  lore:
+    - "&7A tool head made of Solder."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELSTEEL:
+  name: "&bSteel Shovel Head"
+  lore:
+    - "&7A tool head made of Steel."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELTIN:
+  name: "&bTin Shovel Head"
+  lore:
+    - "&7A tool head made of Tin."
+    - ""
+    - "&ePart"
+PART_HEAD_SHOVELZINC:
+  name: "&bZinc Shovel Head"
+  lore:
+    - "&7A tool head made of Zinc."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDALUMINUM:
+  name: "&bAluminum Sword Head"
+  lore:
+    - "&7A tool head made of Aluminum."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDALUMINUM_BRASS:
+  name: "&bAluminum Brass Sword Head"
+  lore:
+    - "&7A tool head made of Aluminum Brass."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDALUMINUM_BRONZE:
+  name: "&bAluminum Bronze Sword Head"
+  lore:
+    - "&7A tool head made of Aluminum Bronze."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDBILLON:
+  name: "&bBillon Sword Head"
+  lore:
+    - "&7A tool head made of Billon."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDBOOMERITE:
+  name: "&bBoomerite Sword Head"
+  lore:
+    - "&7A tool head made of Boomerite."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDBRASS:
+  name: "&bBrass Sword Head"
+  lore:
+    - "&7A tool head made of Brass."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDBRONZE:
+  name: "&bBronze Sword Head"
+  lore:
+    - "&7A tool head made of Bronze."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDCOBALT:
+  name: "&bCobalt Sword Head"
+  lore:
+    - "&7A tool head made of Cobalt."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDCOPPER:
+  name: "&bCopper Sword Head"
+  lore:
+    - "&7A tool head made of Copper."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDCORINTHIAN_BRONZE:
+  name: "&bCorinthian Bronze Sword Head"
+  lore:
+    - "&7A tool head made of Corinthian Bronze."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDDAMASCUS_STEEL:
+  name: "&bDamascus Steel Sword Head"
+  lore:
+    - "&7A tool head made of Damascus Steel."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDDURALIUM:
+  name: "&bDuralium Sword Head"
+  lore:
+    - "&7A tool head made of Duralium."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDFERROSILICON:
+  name: "&bFerrosilicon Sword Head"
+  lore:
+    - "&7A tool head made of Ferrosilicon."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDGOLD:
+  name: "&bGold Sword Head"
+  lore:
+    - "&7A tool head made of Gold."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDHARDENED_METAL:
+  name: "&bHardened Metal Sword Head"
+  lore:
+    - "&7A tool head made of Hardened Metal."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDIRON:
+  name: "&bIron Sword Head"
+  lore:
+    - "&7A tool head made of Iron."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDLEAD:
+  name: "&bLead Sword Head"
+  lore:
+    - "&7A tool head made of Lead."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDMAGNESIUM:
+  name: "&bMagnesium Sword Head"
+  lore:
+    - "&7A tool head made of Magnesium."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDNICEINIUM:
+  name: "&bNiceinium Sword Head"
+  lore:
+    - "&7A tool head made of Niceinium."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDNICKEL:
+  name: "&bNickel Sword Head"
+  lore:
+    - "&7A tool head made of Nickel."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDREINFORCED_ALLOY:
+  name: "&bReinforced Alloy Sword Head"
+  lore:
+    - "&7A tool head made of Reinforced Alloy."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDSILVER:
+  name: "&bSilver Sword Head"
+  lore:
+    - "&7A tool head made of Silver."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDSMITHIUM:
+  name: "&bSmithium Sword Head"
+  lore:
+    - "&7A tool head made of Smithium."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDSOLDER:
+  name: "&bSolder Sword Head"
+  lore:
+    - "&7A tool head made of Solder."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDSTEEL:
+  name: "&bSteel Sword Head"
+  lore:
+    - "&7A tool head made of Steel."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDTIN:
+  name: "&bTin Sword Head"
+  lore:
+    - "&7A tool head made of Tin."
+    - ""
+    - "&ePart"
+PART_HEAD_SWORDZINC:
+  name: "&bZinc Sword Head"
+  lore:
+    - "&7A tool head made of Zinc."
+    - ""
+    - "&ePart"
+PART_HELM_PLATES:
+  name: "&bHelmet Plates"
+  lore:
+    - "&7A set of armour plates."
+    - ""
+    - "&ePart"
+PART_HELM_PLATE_DUMMY:
+  name: "&ePart: Helmet Plates"
+  lore:
+    - "&7A cast helmet plate set."
+    - ""
+    - "&eCast"
+PART_HOE_HEAD:
+  name: "&bHoe Head"
+  lore:
+    - "&7A tool part. Useless on it's own but can"
+    - "&7be made into something greater at the"
+    - "&7Tinker's table."
+    - ""
+    - "&ePart"
+PART_HOE_HEAD_DUMMY:
+  name: "&ePart: Hoe Head"
+  lore:
+    - "&7A cast hoe head."
+    - ""
+    - "&eCast"
+PART_LEG_PLATES:
+  name: "&bLegging Plates"
+  lore:
+    - "&7A set of armour plates."
+    - ""
+    - "&ePart"
+PART_LEG_PLATE_DUMMY:
+  name: "&ePart: Leg Plates"
+  lore:
+    - "&7A cast legging plate set."
+    - ""
+    - "&eCast"
+PART_LINKS_ALUMINUM:
+  name: "&bAluminum Mail Links"
+  lore:
+    - "&7A set of mail links made of Aluminum."
+    - ""
+    - "&ePart"
+PART_LINKS_ALUMINUM_BRASS:
+  name: "&bAluminum Brass Mail Links"
+  lore:
+    - "&7A set of mail links made of Aluminum Brass."
+    - ""
+    - "&ePart"
+PART_LINKS_ALUMINUM_BRONZE:
+  name: "&bAluminum Bronze Mail Links"
+  lore:
+    - "&7A set of mail links made of Aluminum Bronze."
+    - ""
+    - "&ePart"
+PART_LINKS_BILLON:
+  name: "&bBillon Mail Links"
+  lore:
+    - "&7A set of mail links made of Billon."
+    - ""
+    - "&ePart"
+PART_LINKS_BRASS:
+  name: "&bBrass Mail Links"
+  lore:
+    - "&7A set of mail links made of Brass."
+    - ""
+    - "&ePart"
+PART_LINKS_BRONZE:
+  name: "&bBronze Mail Links"
+  lore:
+    - "&7A set of mail links made of Bronze."
+    - ""
+    - "&ePart"
+PART_LINKS_COBALT:
+  name: "&bCobalt Mail Links"
+  lore:
+    - "&7A set of mail links made of Cobalt."
+    - ""
+    - "&ePart"
+PART_LINKS_COPPER:
+  name: "&bCopper Mail Links"
+  lore:
+    - "&7A set of mail links made of Copper."
+    - ""
+    - "&ePart"
+PART_LINKS_CORINTHIAN_BRONZE:
+  name: "&bCorinthian Bronze Mail Links"
+  lore:
+    - "&7A set of mail links made of Corinthian Bronze."
+    - ""
+    - "&ePart"
+PART_LINKS_CRINGLEIUM:
+  name: "&bCringleium Mail Links"
+  lore:
+    - "&7A set of mail links made of Cringleium."
+    - ""
+    - "&ePart"
+PART_LINKS_DAMASCUS_STEEL:
+  name: "&bDamascus Steel Mail Links"
+  lore:
+    - "&7A set of mail links made of Damascus Steel."
+    - ""
+    - "&ePart"
+PART_LINKS_DURALIUM:
+  name: "&bDuralium Mail Links"
+  lore:
+    - "&7A set of mail links made of Duralium."
+    - ""
+    - "&ePart"
+PART_LINKS_FERROSILICON:
+  name: "&bFerrosilicon Mail Links"
+  lore:
+    - "&7A set of mail links made of Ferrosilicon."
+    - ""
+    - "&ePart"
+PART_LINKS_GOLD:
+  name: "&bGold Mail Links"
+  lore:
+    - "&7A set of mail links made of Gold."
+    - ""
+    - "&ePart"
+PART_LINKS_HARDENED_METAL:
+  name: "&bHardened Metal Mail Links"
+  lore:
+    - "&7A set of mail links made of Hardened Metal."
+    - ""
+    - "&ePart"
+PART_LINKS_IRON:
+  name: "&bIron Mail Links"
+  lore:
+    - "&7A set of mail links made of Iron."
+    - ""
+    - "&ePart"
+PART_LINKS_LEAD:
+  name: "&bLead Mail Links"
+  lore:
+    - "&7A set of mail links made of Lead."
+    - ""
+    - "&ePart"
+PART_LINKS_LIQUID_LOVE:
+  name: "&bLiquid Love Mail Links"
+  lore:
+    - "&7A set of mail links made of Liquid Love."
+    - ""
+    - "&ePart"
+PART_LINKS_MAGNESIUM:
+  name: "&bMagnesium Mail Links"
+  lore:
+    - "&7A set of mail links made of Magnesium."
+    - ""
+    - "&ePart"
+PART_LINKS_NICKEL:
+  name: "&bNickel Mail Links"
+  lore:
+    - "&7A set of mail links made of Nickel."
+    - ""
+    - "&ePart"
+PART_LINKS_REDSTONE_ALLOY:
+  name: "&bRedstone Alloy Mail Links"
+  lore:
+    - "&7A set of mail links made of Redstone Alloy."
+    - ""
+    - "&ePart"
+PART_LINKS_REINFORCED_ALLOY:
+  name: "&bReinforced Alloy Mail Links"
+  lore:
+    - "&7A set of mail links made of Reinforced Alloy."
+    - ""
+    - "&ePart"
+PART_LINKS_SILVER:
+  name: "&bSilver Mail Links"
+  lore:
+    - "&7A set of mail links made of Silver."
+    - ""
+    - "&ePart"
+PART_LINKS_SMITHIUM:
+  name: "&bSmithium Mail Links"
+  lore:
+    - "&7A set of mail links made of Smithium."
+    - ""
+    - "&ePart"
+PART_LINKS_SOLDER:
+  name: "&bSolder Mail Links"
+  lore:
+    - "&7A set of mail links made of Solder."
+    - ""
+    - "&ePart"
+PART_LINKS_STEEL:
+  name: "&bSteel Mail Links"
+  lore:
+    - "&7A set of mail links made of Steel."
+    - ""
+    - "&ePart"
+PART_LINKS_TIN:
+  name: "&bTin Mail Links"
+  lore:
+    - "&7A set of mail links made of Tin."
+    - ""
+    - "&ePart"
+PART_LINKS_ZINC:
+  name: "&bZinc Mail Links"
+  lore:
+    - "&7A set of mail links made of Zinc."
+    - ""
+    - "&ePart"
+PART_MAIL_LINKS_DUMMY:
+  name: "&ePart: Mail Links"
+  lore:
+    - "&7A flexible mesh of cast metal links"
+    - ""
+    - "&eCast"
+PART_PICKAXE_HEAD:
+  name: "&bPickaxe Head"
+  lore:
+    - "&7A tool part. Useless on it's own but can"
+    - "&7be made into something greater at the"
+    - "&7Tinker's table."
+    - ""
+    - "&ePart"
+PART_PICKAXE_HEAD_DUMMY:
+  name: "&ePart: Pickaxe Head"
+  lore:
+    - "&7A cast pickaxe head."
+    - ""
+    - "&eCast"
+PART_PLATES_BOOTSALUMINUM:
+  name: "&bAluminum Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Aluminum."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSALUMINUM_BRASS:
+  name: "&bAluminum Brass Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Aluminum Brass."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSALUMINUM_BRONZE:
+  name: "&bAluminum Bronze Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Aluminum Bronze."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSANNIVERSARIUM:
+  name: "&bAnniversarium Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Anniversarium."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSBILLON:
+  name: "&bBillon Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Billon."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSBOOMERITE:
+  name: "&bBoomerite Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Boomerite."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSBRASS:
+  name: "&bBrass Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Brass."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSBRONZE:
+  name: "&bBronze Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Bronze."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSCOBALT:
+  name: "&bCobalt Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Cobalt."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSCOPPER:
+  name: "&bCopper Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Copper."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSCORINTHIAN_BRONZE:
+  name: "&bCorinthian Bronze Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Corinthian Bronze."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSDAMASCUS_STEEL:
+  name: "&bDamascus Steel Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Damascus Steel."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSDURALIUM:
+  name: "&bDuralium Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Duralium."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSFERROSILICON:
+  name: "&bFerrosilicon Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Ferrosilicon."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSGOLD:
+  name: "&bGold Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Gold."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSHARDENED_METAL:
+  name: "&bHardened Metal Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Hardened Metal."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSIRON:
+  name: "&bIron Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Iron."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSLEAD:
+  name: "&bLead Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Lead."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSMAGNESIUM:
+  name: "&bMagnesium Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Magnesium."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSNICKEL:
+  name: "&bNickel Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Nickel."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSREDSTONE_ALLOY:
+  name: "&bRedstone Alloy Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Redstone Alloy."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSREINFORCED_ALLOY:
+  name: "&bReinforced Alloy Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Reinforced Alloy."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSSEFIRITE:
+  name: "&bSefirite Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Sefirite."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSSILVER:
+  name: "&bSilver Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Silver."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSSMITHIUM:
+  name: "&bSmithium Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Smithium."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSSOLDER:
+  name: "&bSolder Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Solder."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSSTEEL:
+  name: "&bSteel Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Steel."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSTIN:
+  name: "&bTin Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Tin."
+    - ""
+    - "&ePart"
+PART_PLATES_BOOTSZINC:
+  name: "&bZinc Boots Plates"
+  lore:
+    - "&7A set of armour plates made of Zinc."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEALUMINUM:
+  name: "&bAluminum Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Aluminum."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEALUMINUM_BRASS:
+  name: "&bAluminum Brass Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Aluminum Brass."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEALUMINUM_BRONZE:
+  name: "&bAluminum Bronze Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Aluminum Bronze."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEANNIVERSARIUM:
+  name: "&bAnniversarium Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Anniversarium."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEBILLON:
+  name: "&bBillon Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Billon."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEBOOMERITE:
+  name: "&bBoomerite Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Boomerite."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEBRASS:
+  name: "&bBrass Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Brass."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEBRONZE:
+  name: "&bBronze Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Bronze."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATECOBALT:
+  name: "&bCobalt Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Cobalt."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATECOPPER:
+  name: "&bCopper Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Copper."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATECORINTHIAN_BRONZE:
+  name: "&bCorinthian Bronze Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Corinthian Bronze."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEDAMASCUS_STEEL:
+  name: "&bDamascus Steel Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Damascus Steel."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEDURALIUM:
+  name: "&bDuralium Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Duralium."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEFERROSILICON:
+  name: "&bFerrosilicon Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Ferrosilicon."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEGOLD:
+  name: "&bGold Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Gold."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEHARDENED_METAL:
+  name: "&bHardened Metal Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Hardened Metal."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEIRON:
+  name: "&bIron Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Iron."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATELEAD:
+  name: "&bLead Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Lead."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEMAGNESIUM:
+  name: "&bMagnesium Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Magnesium."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATENICKEL:
+  name: "&bNickel Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Nickel."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEREDSTONE_ALLOY:
+  name: "&bRedstone Alloy Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Redstone Alloy."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEREINFORCED_ALLOY:
+  name: "&bReinforced Alloy Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Reinforced Alloy."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATESEFIRITE:
+  name: "&bSefirite Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Sefirite."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATESILVER:
+  name: "&bSilver Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Silver."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATESMITHIUM:
+  name: "&bSmithium Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Smithium."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATESOLDER:
+  name: "&bSolder Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Solder."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATESTEEL:
+  name: "&bSteel Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Steel."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATETIN:
+  name: "&bTin Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Tin."
+    - ""
+    - "&ePart"
+PART_PLATES_CHESTPLATEZINC:
+  name: "&bZinc Chestplate Plates"
+  lore:
+    - "&7A set of armour plates made of Zinc."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETALUMINUM:
+  name: "&bAluminum Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Aluminum."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETALUMINUM_BRASS:
+  name: "&bAluminum Brass Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Aluminum Brass."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETALUMINUM_BRONZE:
+  name: "&bAluminum Bronze Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Aluminum Bronze."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETANNIVERSARIUM:
+  name: "&bAnniversarium Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Anniversarium."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETBILLON:
+  name: "&bBillon Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Billon."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETBOOMERITE:
+  name: "&bBoomerite Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Boomerite."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETBRASS:
+  name: "&bBrass Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Brass."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETBRONZE:
+  name: "&bBronze Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Bronze."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETCOBALT:
+  name: "&bCobalt Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Cobalt."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETCOPPER:
+  name: "&bCopper Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Copper."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETCORINTHIAN_BRONZE:
+  name: "&bCorinthian Bronze Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Corinthian Bronze."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETDAMASCUS_STEEL:
+  name: "&bDamascus Steel Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Damascus Steel."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETDURALIUM:
+  name: "&bDuralium Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Duralium."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETFERROSILICON:
+  name: "&bFerrosilicon Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Ferrosilicon."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETGOLD:
+  name: "&bGold Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Gold."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETHARDENED_METAL:
+  name: "&bHardened Metal Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Hardened Metal."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETIRON:
+  name: "&bIron Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Iron."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETLEAD:
+  name: "&bLead Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Lead."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETMAGNESIUM:
+  name: "&bMagnesium Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Magnesium."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETNICKEL:
+  name: "&bNickel Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Nickel."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETREDSTONE_ALLOY:
+  name: "&bRedstone Alloy Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Redstone Alloy."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETREINFORCED_ALLOY:
+  name: "&bReinforced Alloy Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Reinforced Alloy."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETSEFIRITE:
+  name: "&bSefirite Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Sefirite."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETSILVER:
+  name: "&bSilver Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Silver."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETSMITHIUM:
+  name: "&bSmithium Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Smithium."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETSOLDER:
+  name: "&bSolder Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Solder."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETSTEEL:
+  name: "&bSteel Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Steel."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETTIN:
+  name: "&bTin Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Tin."
+    - ""
+    - "&ePart"
+PART_PLATES_HELMETZINC:
+  name: "&bZinc Helmet Plates"
+  lore:
+    - "&7A set of armour plates made of Zinc."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSALUMINUM:
+  name: "&bAluminum Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Aluminum."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSALUMINUM_BRASS:
+  name: "&bAluminum Brass Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Aluminum Brass."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSALUMINUM_BRONZE:
+  name: "&bAluminum Bronze Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Aluminum Bronze."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSANNIVERSARIUM:
+  name: "&bAnniversarium Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Anniversarium."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSBILLON:
+  name: "&bBillon Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Billon."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSBOOMERITE:
+  name: "&bBoomerite Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Boomerite."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSBRASS:
+  name: "&bBrass Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Brass."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSBRONZE:
+  name: "&bBronze Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Bronze."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSCOBALT:
+  name: "&bCobalt Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Cobalt."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSCOPPER:
+  name: "&bCopper Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Copper."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSCORINTHIAN_BRONZE:
+  name: "&bCorinthian Bronze Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Corinthian Bronze."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSDAMASCUS_STEEL:
+  name: "&bDamascus Steel Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Damascus Steel."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSDURALIUM:
+  name: "&bDuralium Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Duralium."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSFERROSILICON:
+  name: "&bFerrosilicon Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Ferrosilicon."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSGOLD:
+  name: "&bGold Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Gold."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSHARDENED_METAL:
+  name: "&bHardened Metal Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Hardened Metal."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSIRON:
+  name: "&bIron Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Iron."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSLEAD:
+  name: "&bLead Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Lead."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSMAGNESIUM:
+  name: "&bMagnesium Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Magnesium."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSNICKEL:
+  name: "&bNickel Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Nickel."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSREDSTONE_ALLOY:
+  name: "&bRedstone Alloy Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Redstone Alloy."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSREINFORCED_ALLOY:
+  name: "&bReinforced Alloy Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Reinforced Alloy."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSSEFIRITE:
+  name: "&bSefirite Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Sefirite."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSSILVER:
+  name: "&bSilver Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Silver."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSSMITHIUM:
+  name: "&bSmithium Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Smithium."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSSOLDER:
+  name: "&bSolder Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Solder."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSSTEEL:
+  name: "&bSteel Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Steel."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSTIN:
+  name: "&bTin Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Tin."
+    - ""
+    - "&ePart"
+PART_PLATES_LEGGINGSZINC:
+  name: "&bZinc Leggings Plates"
+  lore:
+    - "&7A set of armour plates made of Zinc."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT:
+  name: "&bRepair Kit"
+  lore:
+    - "&7Used to repair Tinker's tools."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_ALUMINUM:
+  name: "&bAluminum Repair Kit"
+  lore:
+    - "&7A repair kit made of Aluminum."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_ALUMINUM_BRASS:
+  name: "&bAluminum Brass Repair Kit"
+  lore:
+    - "&7A repair kit made of Aluminum Brass."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_ALUMINUM_BRONZE:
+  name: "&bAluminum Bronze Repair Kit"
+  lore:
+    - "&7A repair kit made of Aluminum Bronze."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_ANNIVERSARIUM:
+  name: "&bAnniversarium Repair Kit"
+  lore:
+    - "&7A repair kit made of Anniversarium."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_BILLON:
+  name: "&bBillon Repair Kit"
+  lore:
+    - "&7A repair kit made of Billon."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_BOOMERITE:
+  name: "&bBoomerite Repair Kit"
+  lore:
+    - "&7A repair kit made of Boomerite."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_BRASS:
+  name: "&bBrass Repair Kit"
+  lore:
+    - "&7A repair kit made of Brass."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_BRONZE:
+  name: "&bBronze Repair Kit"
+  lore:
+    - "&7A repair kit made of Bronze."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_COBALT:
+  name: "&bCobalt Repair Kit"
+  lore:
+    - "&7A repair kit made of Cobalt."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_COPPER:
+  name: "&bCopper Repair Kit"
+  lore:
+    - "&7A repair kit made of Copper."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_CORINTHIAN_BRONZE:
+  name: "&bCorinthian Bronze Repair Kit"
+  lore:
+    - "&7A repair kit made of Corinthian Bronze."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_DAMASCUS_STEEL:
+  name: "&bDamascus Steel Repair Kit"
+  lore:
+    - "&7A repair kit made of Damascus Steel."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_DUMMY:
+  name: "&ePart: Repair Kit"
+  lore:
+    - "&7Repairs broken items in the Repair Bench."
+    - ""
+    - "&eCast"
+PART_REPAIR_KIT_DURALIUM:
+  name: "&bDuralium Repair Kit"
+  lore:
+    - "&7A repair kit made of Duralium."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_FERROSILICON:
+  name: "&bFerrosilicon Repair Kit"
+  lore:
+    - "&7A repair kit made of Ferrosilicon."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_GOLD:
+  name: "&bGold Repair Kit"
+  lore:
+    - "&7A repair kit made of Gold."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_HARDENED_METAL:
+  name: "&bHardened Metal Repair Kit"
+  lore:
+    - "&7A repair kit made of Hardened Metal."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_IRON:
+  name: "&bIron Repair Kit"
+  lore:
+    - "&7A repair kit made of Iron."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_LEAD:
+  name: "&bLead Repair Kit"
+  lore:
+    - "&7A repair kit made of Lead."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_MAGNESIUM:
+  name: "&bMagnesium Repair Kit"
+  lore:
+    - "&7A repair kit made of Magnesium."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_NICEINIUM:
+  name: "&bNiceinium Repair Kit"
+  lore:
+    - "&7A repair kit made of Niceinium."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_NICKEL:
+  name: "&bNickel Repair Kit"
+  lore:
+    - "&7A repair kit made of Nickel."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_REDSTONE_ALLOY:
+  name: "&bRedstone Alloy Repair Kit"
+  lore:
+    - "&7A repair kit made of Redstone Alloy."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_REINFORCED_ALLOY:
+  name: "&bReinforced Alloy Repair Kit"
+  lore:
+    - "&7A repair kit made of Reinforced Alloy."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_SEFIRITE:
+  name: "&bSefirite Repair Kit"
+  lore:
+    - "&7A repair kit made of Sefirite."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_SILVER:
+  name: "&bSilver Repair Kit"
+  lore:
+    - "&7A repair kit made of Silver."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_SMITHIUM:
+  name: "&bSmithium Repair Kit"
+  lore:
+    - "&7A repair kit made of Smithium."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_SOLDER:
+  name: "&bSolder Repair Kit"
+  lore:
+    - "&7A repair kit made of Solder."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_STEEL:
+  name: "&bSteel Repair Kit"
+  lore:
+    - "&7A repair kit made of Steel."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_TIN:
+  name: "&bTin Repair Kit"
+  lore:
+    - "&7A repair kit made of Tin."
+    - ""
+    - "&ePart"
+PART_REPAIR_KIT_ZINC:
+  name: "&bZinc Repair Kit"
+  lore:
+    - "&7A repair kit made of Zinc."
+    - ""
+    - "&ePart"
+PART_ROD_ALUMINUM:
+  name: "&bAluminum Rod"
+  lore:
+    - "&7A tool rod made of Aluminum."
+    - ""
+    - "&ePart"
+PART_ROD_ALUMINUM_BRASS:
+  name: "&bAluminum Brass Rod"
+  lore:
+    - "&7A tool rod made of Aluminum Brass."
+    - ""
+    - "&ePart"
+PART_ROD_ALUMINUM_BRONZE:
+  name: "&bAluminum Bronze Rod"
+  lore:
+    - "&7A tool rod made of Aluminum Bronze."
+    - ""
+    - "&ePart"
+PART_ROD_BILLON:
+  name: "&bBillon Rod"
+  lore:
+    - "&7A tool rod made of Billon."
+    - ""
+    - "&ePart"
+PART_ROD_BRASS:
+  name: "&bBrass Rod"
+  lore:
+    - "&7A tool rod made of Brass."
+    - ""
+    - "&ePart"
+PART_ROD_BRONZE:
+  name: "&bBronze Rod"
+  lore:
+    - "&7A tool rod made of Bronze."
+    - ""
+    - "&ePart"
+PART_ROD_COBALT:
+  name: "&bCobalt Rod"
+  lore:
+    - "&7A tool rod made of Cobalt."
+    - ""
+    - "&ePart"
+PART_ROD_COPPER:
+  name: "&bCopper Rod"
+  lore:
+    - "&7A tool rod made of Copper."
+    - ""
+    - "&ePart"
+PART_ROD_CORINTHIAN_BRONZE:
+  name: "&bCorinthian Bronze Rod"
+  lore:
+    - "&7A tool rod made of Corinthian Bronze."
+    - ""
+    - "&ePart"
+PART_ROD_DAMASCUS_STEEL:
+  name: "&bDamascus Steel Rod"
+  lore:
+    - "&7A tool rod made of Damascus Steel."
+    - ""
+    - "&ePart"
+PART_ROD_DURALIUM:
+  name: "&bDuralium Rod"
+  lore:
+    - "&7A tool rod made of Duralium."
+    - ""
+    - "&ePart"
+PART_ROD_GOLD:
+  name: "&bGold Rod"
+  lore:
+    - "&7A tool rod made of Gold."
+    - ""
+    - "&ePart"
+PART_ROD_HARDENED_METAL:
+  name: "&bHardened Metal Rod"
+  lore:
+    - "&7A tool rod made of Hardened Metal."
+    - ""
+    - "&ePart"
+PART_ROD_IRON:
+  name: "&bIron Rod"
+  lore:
+    - "&7A tool rod made of Iron."
+    - ""
+    - "&ePart"
+PART_ROD_LEAD:
+  name: "&bLead Rod"
+  lore:
+    - "&7A tool rod made of Lead."
+    - ""
+    - "&ePart"
+PART_ROD_MAGNESIUM:
+  name: "&bMagnesium Rod"
+  lore:
+    - "&7A tool rod made of Magnesium."
+    - ""
+    - "&ePart"
+PART_ROD_NICKEL:
+  name: "&bNickel Rod"
+  lore:
+    - "&7A tool rod made of Nickel."
+    - ""
+    - "&ePart"
+PART_ROD_REDSTONE_ALLOY:
+  name: "&bRedstone Alloy Rod"
+  lore:
+    - "&7A tool rod made of Redstone Alloy."
+    - ""
+    - "&ePart"
+PART_ROD_REINFORCED_ALLOY:
+  name: "&bReinforced Alloy Rod"
+  lore:
+    - "&7A tool rod made of Reinforced Alloy."
+    - ""
+    - "&ePart"
+PART_ROD_SILVER:
+  name: "&bSilver Rod"
+  lore:
+    - "&7A tool rod made of Silver."
+    - ""
+    - "&ePart"
+PART_ROD_SMITHIUM:
+  name: "&bSmithium Rod"
+  lore:
+    - "&7A tool rod made of Smithium."
+    - ""
+    - "&ePart"
+PART_ROD_SOLDER:
+  name: "&bSolder Rod"
+  lore:
+    - "&7A tool rod made of Solder."
+    - ""
+    - "&ePart"
+PART_ROD_STEEL:
+  name: "&bSteel Rod"
+  lore:
+    - "&7A tool rod made of Steel."
+    - ""
+    - "&ePart"
+PART_ROD_TIN:
+  name: "&bTin Rod"
+  lore:
+    - "&7A tool rod made of Tin."
+    - ""
+    - "&ePart"
+PART_ROD_ZINC:
+  name: "&bZinc Rod"
+  lore:
+    - "&7A tool rod made of Zinc."
+    - ""
+    - "&ePart"
+PART_SHOVEL_HEAD:
+  name: "&bShovel Head"
+  lore:
+    - "&7A tool part. Useless on it's own but can"
+    - "&7be made into something greater at the"
+    - "&7Tinker's table."
+    - ""
+    - "&ePart"
+PART_SHOVEL_HEAD_DUMMY:
+  name: "&ePart: Shovel Head"
+  lore:
+    - "&7A cast shovel head."
+    - ""
+    - "&eCast"
+PART_SWORD_BLADE:
+  name: "&bSword Blade"
+  lore:
+    - "&7A tool part. Useless on it's own but can"
+    - "&7be made into something greater at the"
+    - "&7Tinker's table."
+    - ""
+    - "&ePart"
+PART_SWORD_BLADE_DUMMY:
+  name: "&ePart: Sword Blade"
+  lore:
+    - "&7A cast sword blade."
+    - ""
+    - "&eCast"
+PART_TOOL_ROD:
+  name: "&bTool Rod"
+  lore:
+    - "&7A tool part. Useless on it's own but can"
+    - "&7be made into something greater at the"
+    - "&7Tinker's table."
+    - ""
+    - "&ePart"
+PART_TOOL_ROD_DUMMY:
+  name: "&ePart: Tool Rod"
+  lore:
+    - "&7A cast tool rod."
+    - ""
+    - "&eCast"
+POISONOUS_TRAIT_PROP_HEAD_LEAD_DUST:
+  name: "&7Poisonous Trait Prop Head Lead Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+POWERED_ON_TRAIT_PROP_PLATES_REDSTONE_ALLOY:
+  name: "&7Powered On Trait Prop Plates Redstone Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+PROP_BINDING:
+  name: "&bPart: Binder"
+  lore:
+    - "&7Any 'Binder' item."
+    - ""
+    - "&ePart"
+PROP_GAMBESON:
+  name: "&bPart: Gambeson"
+  lore:
+    - "&7Any 'Gambeson' item."
+    - ""
+    - "&ePart"
+PROP_HEAD:
+  name: "&bPart: Head"
+  lore:
+    - "&7Any 'Head' item (Sword Blade, Axe Head etc.)"
+    - ""
+    - "&ePart"
+PROP_LINKS:
+  name: "&bPart: Mail Links"
+  lore:
+    - "&7Any 'Mail Link' item."
+    - ""
+    - "&ePart"
+PROP_PLATES:
+  name: "&bPart: Plates"
+  lore:
+    - "&7Any 'Plate' item (Helm Plates, Boot Plates etc.)"
+    - ""
+    - "&ePart"
+PROP_ROD:
+  name: "&bPart: Tool Rod"
+  lore:
+    - "&7Any 'Tool Rod' item."
+    - ""
+    - "&ePart"
+PROSPEROUS_TRAIT_PROP_PLATES_GOLD_DUST:
+  name: "&7Prosperous Trait Prop Plates Gold Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+PURIFIED_PASSION_LIQUID:
+  name: "&7Purified Passion Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+RECYCLABLE_TRAIT_PROP_HEAD_ALUMINUM_DUST:
+  name: "&7Recyclable Trait Prop Head Aluminum Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+REDSTONE_ALLOY_ALLOY:
+  name: "&7Redstone Alloy Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+REDSTONE_ALLOY_LIQUID:
+  name: "&7Redstone Alloy Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+REDSTONE_LIQUID:
+  name: "&7Redstone Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+REFRESHING_TRAIT_PROP_BINDING_WARPED_ROOTS:
+  name: "&7Refreshing Trait Prop Binding Warped Roots"
+  lore:
+    - ""
+    - "&eBase Resource"
+REFRESHING_TRAIT_PROP_GAMBESON_WARPED_ROOTS:
+  name: "&7Refreshing Trait Prop Gambeson Warped Roots"
+  lore:
+    - ""
+    - "&eBase Resource"
+REINFORCABLE_TRAIT_PROP_PLATES_REINFORCED_ALLOY_INGOT:
+  name: "&7Reinforcable Trait Prop Plates Reinforced Alloy Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+REINFORCED_ALLOY_ALLOY:
+  name: "&7Reinforced Alloy Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+REINFORCED_ALLOY_LIQUID:
+  name: "&7Reinforced Alloy Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+REINFORCED_TRAIT_PROP_ROD_REINFORCED_ALLOY_INGOT:
+  name: "&7Reinforced Trait Prop Rod Reinforced Alloy Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+RESISTANCE_TRAIT_PROP_HEAD_BRONZE_INGOT:
+  name: "&7Resistance Trait Prop Head Bronze Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+RUSTY_TRAIT_PROP_LINKS_IRON_DUST:
+  name: "&7Rusty Trait Prop Links Iron Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+SEARED_BRICK:
+  name: "&eSeared Brick"
+  lore:
+    - "&7Used in crafting smeltery blocks."
+    - ""
+    - "&eCrafting Material"
+SEARED_BRICK_BLOCK:
+  name: "&eSeared Brick Block"
+  lore:
+    - "&7Used in building the smeltery."
+    - ""
+    - "&eCrafting Material"
+SEARED_TANK:
+  name: "&eSeared Tank"
+  lore:
+    - "&7Used in building the smeltery."
+    - ""
+    - "&eCrafting Material"
+SEFIRITE_LIQUID:
+  name: "&7Sefirite Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+SHARP_1_TRAIT_PROP_ROD_IRON_DUST:
+  name: "&7Sharp 1 Trait Prop Rod Iron Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+SHARP_2_TRAIT_PROP_HEAD_ALUMINUM_BRONZE_INGOT:
+  name: "&7Sharp 2 Trait Prop Head Aluminum Bronze Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+SHOCK_ABSORBANT_TRAIT_PROP_LINKS_DURALUMIN_INGOT:
+  name: "&7Shock Absorbant Trait Prop Links Duralumin Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+SICKLY_TRAIT_PROP_LINKS_LEAD_DUST:
+  name: "&7Sickly Trait Prop Links Lead Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+SICKLY_TRAIT_PROP_PLATES_LEAD_DUST:
+  name: "&7Sickly Trait Prop Plates Lead Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+SILICON_LIQUID:
+  name: "&7Silicon Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+SILVER_LIQUID:
+  name: "&7Silver Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+SLIME_LIQUID:
+  name: "&7Slime Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+SLOW_LEARNER_TRAIT_PROP_BINDING_SILICON:
+  name: "&7Slow Learner Trait Prop Binding Silicon"
+  lore:
+    - ""
+    - "&eBase Resource"
+SLOW_LEARNER_TRAIT_PROP_GAMBESON_SILICON:
+  name: "&7Slow Learner Trait Prop Gambeson Silicon"
+  lore:
+    - ""
+    - "&eBase Resource"
+SMELTERY_CONTROLLER:
+  name: "&3Smeltery Controller"
+  lore:
+    - "&7Used in crafting smeltery blocks."
+    - ""
+    - "&eMachine"
+SMITHIUM_ALLOY:
+  name: "&7Smithium Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+SMITHIUM_LIQUID:
+  name: "&7Smithium Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+SNEAKY_TRAIT_PROP_PLATES_ZINC_DUST:
+  name: "&7Sneaky Trait Prop Plates Zinc Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+SNROHT_TRAIT_PROP_LINKS_DAMASCUS_STEEL_INGOT:
+  name: "&7Snroht Trait Prop Links Damascus Steel Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+SOFT_LANDING_TRAIT_PROP_PLATES_SOLDER_INGOT:
+  name: "&7Soft Landing Trait Prop Plates Solder Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+SOFT_TOUCH_TRAIT_PROP_ROD_SILVER_DUST:
+  name: "&7Soft Touch Trait Prop Rod Silver Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+SOFT_TRAIT_PROP_ROD_ALUMINUM_DUST:
+  name: "&7Soft Trait Prop Rod Aluminum Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+SOLAR_POWERED_TRAIT_PROP_PLATES_FERROSILICON:
+  name: "&7Solar Powered Trait Prop Plates Ferrosilicon"
+  lore:
+    - ""
+    - "&eBase Resource"
+SOLDER_ALLOY:
+  name: "&7Solder Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+SOLDER_LIQUID:
+  name: "&7Solder Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+SPOUT:
+  name: "&eSeared Spout"
+  lore:
+    - "&7Used in building the smeltery."
+    - ""
+    - "&eCrafting Material"
+SPRINGS_TRAIT_PROP_ROD_BILLON_INGOT:
+  name: "&7Springs Trait Prop Rod Billon Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+STABILITY_TRAIT_PROP_HEAD_IRON_DUST:
+  name: "&7Stability Trait Prop Head Iron Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+STAINLESS_TRAIT_PROP_HEAD_STEEL_INGOT:
+  name: "&7Stainless Trait Prop Head Steel Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+STEADFAST_TRAIT_PROP_PLATES_IRON_DUST:
+  name: "&7Steadfast Trait Prop Plates Iron Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+STEEL_ALLOY:
+  name: "&7Steel Alloy"
+  lore:
+    - ""
+    - "&eBase Resource"
+STEEL_LIQUID:
+  name: "&7Steel Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+STIFF_TRAIT_PROP_HEAD_BRASS_INGOT:
+  name: "&7Stiff Trait Prop Head Brass Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+STRONG_TRAIT_PROP_LINKS_STEEL_INGOT:
+  name: "&7Strong Trait Prop Links Steel Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+STUDIOUS_TRAIT_PROP_ROD_ALUMINUM_BRASS_INGOT:
+  name: "&7Studious Trait Prop Rod Aluminum Brass Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+SUPERHOT_TRAIT_PROP_PLATES_CORINTHIAN_BRONZE_INGOT:
+  name: "&7Superhot Trait Prop Plates Corinthian Bronze Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+SUPER_LIGHTWEIGHT_TRAIT_PROP_ROD_ZINC_DUST:
+  name: "&7Super Lightweight Trait Prop Rod Zinc Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+TARNISHED_TRAIT_PROP_LINKS_COPPER_DUST:
+  name: "&7Tarnished Trait Prop Links Copper Dust"
+  lore:
+    - ""
+    - "&eBase Resource"
+THICK_TRAIT_PROP_BINDING_LEATHER:
+  name: "&7Thick Trait Prop Binding Leather"
+  lore:
+    - ""
+    - "&eBase Resource"
+THICK_TRAIT_PROP_GAMBESON_LEATHER:
+  name: "&7Thick Trait Prop Gambeson Leather"
+  lore:
+    - ""
+    - "&eBase Resource"
+TINKERS_ARMOUR_TABLE:
+  name: "&3Tinker's Armour Table"
+  lore:
+    - "&7Combines parts into armour pieces."
+    - ""
+    - "&eMachine"
+TINKERS_MOD_STATION:
+  name: "&3Tinker's Modification Station"
+  lore:
+    - "&7Applies modifications to tools and weapons."
+    - ""
+    - "&eMachine"
+TINKERS_REPAIR_BENCH:
+  name: "&3Tinker's Repair Bench"
+  lore:
+    - "&7Repairs tools and weapons."
+    - ""
+    - "&eMachine"
+TINKERS_SMELTERY_CORE:
+  name: "&3Tinker's Smeltery"
+  lore:
+    - "&7Melts down metals into liquids."
+    - "&7Metals can then be alloyed and"
+    - "&7cast out into various forms."
+    - "&7Requires lava as fuel"
+    - ""
+    - "&eMachine"
+TINKERS_SWAPPING_STATION:
+  name: "&3Tinker's Swapping Station"
+  lore:
+    - "&7Swaps parts of tools with new parts."
+    - ""
+    - "&eMachine"
+TINKERS_TABLE:
+  name: "&3Tinker's Tool Table"
+  lore:
+    - "&7Combines parts into tools."
+    - ""
+    - "&eMachine"
+TINKERS_WORKBENCH:
+  name: "&3Tinker's Workbench"
+  lore:
+    - "&7Used for crafting various items"
+    - "&7and parts for Tinker's tools and"
+    - "&7constructions. Also acts as an"
+    - "&7Enhanced Crafting Table."
+    - ""
+    - "&eMachine"
+TIN_LIQUID:
+  name: "&7Tin Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
+TOOL_AXE:
+  name: "&aTinker's Axe"
+  lore:
+    - "&7A customisable axe."
+    - ""
+    - "&eTinker's Tool"
+TOOL_AXE_DUMMY:
+  name: "&aTinker's Axe"
+  lore:
+    - "&7An axe formed of three parts."
+    - "&7Tinker's tools can level up and be"
+    - "&7given extra properties and modifiers."
+    - ""
+    - "&eTinker's Tool"
+TOOL_AXE_EXP:
+  name: "&aTinker's Explosive Axe"
+  lore:
+    - "&7An explosive customisable axe."
+    - ""
+    - "&eTinker's Tool"
+TOOL_HOE:
+  name: "&aTinker's Hoe"
+  lore:
+    - "&7A customisable hoe."
+    - ""
+    - "&eTinker's Tool"
+TOOL_HOE_DUMMY:
+  name: "&aTinker's Hoe"
+  lore:
+    - "&7A hoe formed of three parts."
+    - "&7Tinker's tools can level up and be"
+    - "&7given extra properties and modifiers."
+    - ""
+    - "&eTinker's Tool"
+TOOL_HOE_EXP:
+  name: "&aTinker's Explosive Hoe"
+  lore:
+    - "&7An explosive customisable hoe."
+    - ""
+    - "&eTinker's Tool"
+TOOL_INFO:
+  name: "&9Tinker's Tools Info"
+  lore:
+    - "&7Tinker's tools start at Stone. As you"
+    - "&7level the tools up, they will promote"
+    - "&7through Gold > Iron > Diamond > Netherite."
+    - ""
+    - "&eInfo"
+TOOL_PICKAXE:
+  name: "&aTinker's Pickaxe"
+  lore:
+    - "&7A customisable pickaxe."
+    - ""
+    - "&eTinker's Tool"
+TOOL_PICKAXE_DUMMY:
+  name: "&aTinker's Pickaxe"
+  lore:
+    - "&7A pickaxe formed of three parts."
+    - "&7Tinker's tools can level up and be"
+    - "&7given extra properties and modifiers."
+    - ""
+    - "&eTinker's Tool"
+TOOL_PICKAXE_EXP:
+  name: "&aTinker's Explosive Pickaxe"
+  lore:
+    - "&7An explosive customisable pickaxe."
+    - ""
+    - "&eTinker's Tool"
+TOOL_SHOVEL:
+  name: "&aTinker's Shovel"
+  lore:
+    - "&7A customisable shovel."
+    - ""
+    - "&eTinker's Tool"
+TOOL_SHOVEL_DUMMY:
+  name: "&aTinker's Shovel"
+  lore:
+    - "&7A shovel formed of three parts."
+    - "&7Tinker's tools can level up and be"
+    - "&7given extra properties and modifiers."
+    - ""
+    - "&eTinker's Tool"
+TOOL_SHOVEL_EXP:
+  name: "&aTinker's Explosive Shovel"
+  lore:
+    - "&7An explosive customisable shovel."
+    - ""
+    - "&eTinker's Tool"
+TOOL_SWORD:
+  name: "&aTinker's Sword"
+  lore:
+    - "&7A customisable sword."
+    - ""
+    - "&eTinker's Tool"
+TOOL_SWORD_DUMMY:
+  name: "&aTinker's Sword"
+  lore:
+    - "&7A sword formed of three parts."
+    - "&7Tinker's tools can level up and be"
+    - "&7given extra properties and modifiers."
+    - ""
+    - "&eTinker's Tool"
+TOOL_SWORD_EXP:
+  name: "&aTinker's Explosive Sword"
+  lore:
+    - "&7An explosive customisable sword."
+    - ""
+    - "&eTinker's Tool"
+TOO_HOT_TO_HANDLE_TRAIT_PROP_ROD_CORINTHIAN_BRONZE_INGOT:
+  name: "&7Too Hot To Handle Trait Prop Rod Corinthian Bronze Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+TOUGHENED_TRAIT_PROP_PLATES_HARDENED_METAL_INGOT:
+  name: "&7Toughened Trait Prop Plates Hardened Metal Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+TUFF_STUFF_TRAIT_PROP_HEAD_HARDENED_METAL_INGOT:
+  name: "&7Tuff Stuff Trait Prop Head Hardened Metal Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+VAMPIRISM_TRAIT_PROP_HEAD_DAMASCUS_STEEL_INGOT:
+  name: "&7Vampirism Trait Prop Head Damascus Steel Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+WARM_BLODDED_TRAIT_PROP_LINKS_CORINTHIAN_BRONZE_INGOT:
+  name: "&7Warm Blodded Trait Prop Links Corinthian Bronze Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+WHM_TRAIT_PROP_PLATES_BILLON_INGOT:
+  name: "&7Whm Trait Prop Plates Billon Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+WITHERPROOF_TRAIT_PROP_LINKS_REINFORCED_ALLOY_INGOT:
+  name: "&7Witherproof Trait Prop Links Reinforced Alloy Ingot"
+  lore:
+    - ""
+    - "&eBase Resource"
+WORKS_TRAIT_PROP_BINDING_STRING:
+  name: "&7Works Trait Prop Binding String"
+  lore:
+    - ""
+    - "&eBase Resource"
+WORKS_TRAIT_PROP_GAMBESON_STRING:
+  name: "&7Works Trait Prop Gambeson String"
+  lore:
+    - ""
+    - "&eBase Resource"
+ZINC_LIQUID:
+  name: "&7Zinc Liquid"
+  lore:
+    - ""
+    - "&eBase Resource"
