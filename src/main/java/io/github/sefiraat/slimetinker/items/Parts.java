@@ -142,6 +142,7 @@ public final class Parts {
         registerTemplateOnly(p, SWORD_BLADE);
         registerTemplateOnly(p, TOOL_ROD);
 
+        registerTemplateOnly(p, MAIL_LINKS);
         registerTemplateOnly(p, REPAIR_KIT);
 
         registerTemplateOnly(p, HELM_PLATE);
