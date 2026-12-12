@@ -35,6 +35,10 @@ public final class Pdc {
      *           anything. Proven on 26.2: the same round-trip succeeds with a lowercase key.
      */
     private static NamespacedKey key(String k) {
+        if (k != null && !k.isEmpty() && k.indexOf(':') < 0) {
+            // A bare key belongs to this addon; NamespacedKey.fromString would file it under minecraft:.
+            k = "slimetinker:" + k;
+        }
         NamespacedKey parsed = NamespacedKey.fromString(k);
 
         if (parsed == null) {
