@@ -34,12 +34,16 @@ repositories {
     maven("https://repo.codemc.io/repository/maven-public/")
     maven("https://jitpack.io")
     maven("https://repo.aikar.co/content/groups/aikar/")
+    // Slimefun 5 is published only as GitHub release jars.
+    ivy("https://github.com/Slimefun5/Slimefun5/releases/download") {
+        patternLayout { artifact("v[revision]/[module]-[revision].[ext]") }
+        metadataSources { artifact() }
+    }
 }
 
 dependencies {
     implementation("com.github.Slimefun5:SlimefunMetrics:master-SNAPSHOT")
-    // 5.3.3.8 has ItemTextResolver / ItemTextBlocks; the older gh-v5.2.3.2 compile jar does not.
-    compileOnly(files("../../server-test/plugins/Slimefun-5.3.3.8.jar"))
+    compileOnly("Slimefun5:Slimefun:5.3.3")
     compileOnly("org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT")
     compileOnly("com.google.code.findbugs:jsr305:3.0.2")
 
