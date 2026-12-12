@@ -11,7 +11,7 @@ import io.github.thebusybiscuit.slimefun5.libraries.xseries.XMaterial;
 public final class DummyModificationStation {
 
     public static final SlimefunItemStack STACK = new BaseItem("DUMMY_MODIFICATION_STATION", MaterialCompat.safe(XMaterial.GRINDSTONE));
-    public static final RecipeType TYPE = new RecipeType(Keys.sfKey(Keys.WS_DUMMY_TOOL_TABLE), STACK).markObtainedInWorld();
+    public static final RecipeType TYPE = new RecipeType(Keys.sfKey(Keys.WS_DUMMY_MOD_STATION), STACK).markObtainedInWorld();
 
     private DummyModificationStation() {
         throw new IllegalStateException("Utility class");

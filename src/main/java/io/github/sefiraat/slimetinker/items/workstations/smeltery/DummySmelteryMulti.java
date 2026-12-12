@@ -11,7 +11,7 @@ import io.github.thebusybiscuit.slimefun5.libraries.xseries.XMaterial;
 public final class DummySmelteryMulti {
 
     public static final SlimefunItemStack STACK = new BaseItem("DUMMY_TINKERS_SMELTERY_MULTI", MaterialCompat.safe(XMaterial.CHISELED_POLISHED_BLACKSTONE));
-    public static final RecipeType TYPE = new RecipeType(Keys.sfKey(Keys.WS_DUMMY_SMELTERY_A), STACK).markObtainedInWorld();
+    public static final RecipeType TYPE = new RecipeType(Keys.sfKey(Keys.WS_DUMMY_SMELTERY_MULTI), STACK).markObtainedInWorld();
 
     private DummySmelteryMulti() {
         throw new IllegalStateException("Utility class");
