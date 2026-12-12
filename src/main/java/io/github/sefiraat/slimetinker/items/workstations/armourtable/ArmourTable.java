@@ -160,7 +160,12 @@ public class ArmourTable extends MenuBlock {
             return;
         }
 
-        blockMenu.pushItem(getTool(plates, gambeson, links).clone(), OUTPUT_SLOT);
+        ItemStack armour = getTool(plates, gambeson, links).clone();
+        if (!blockMenu.fits(armour, OUTPUT_SLOT)) {
+            Messages.send(player, ThemeUtils.WARNING, "modification.clear-output", "Clear the output slot first");
+            return;
+        }
+        blockMenu.pushItem(armour, OUTPUT_SLOT);
         blockMenu.consumeItem(INPUT_PLATES);
         blockMenu.consumeItem(INPUT_GAMBESON);
         blockMenu.consumeItem(INPUT_MAIL_LINK);

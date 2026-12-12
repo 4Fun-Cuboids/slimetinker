@@ -64,6 +64,10 @@ public class RepairBench extends MenuBlock {
             boolean fixAll = ItemUtils.repairBenchEasyFix(newItem);
 
             repairItemStack(newItem, fixAll);
+            if (!blockMenu.fits(newItem, OUTPUT_SLOT)) {
+                Messages.send(player, ThemeUtils.WARNING, "modification.clear-output", "Clear the output slot first");
+                return;
+            }
             blockMenu.pushItem(newItem, OUTPUT_SLOT);
             blockMenu.consumeItem(INPUT_TOOL);
 
