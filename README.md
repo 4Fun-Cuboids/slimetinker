@@ -8,7 +8,7 @@ Port **SlimeTinker** pod **Slimefun 5** + **Paper 26.x** (serwer Mercaria).
 | Baza SF5 | [Slimefun5/SlimeTinker](https://github.com/Slimefun5/SlimeTinker) |
 | Ten fork | [4Fun-Cuboids/slimetinker](https://github.com/4Fun-Cuboids/slimetinker) |
 
-Review zmian z **12.12.2026**: [PR #1](https://github.com/4Fun-Cuboids/slimetinker/pull/1)  
+Review zmian z **12.12.2026**: [PR #1](https://github.com/4Fun-Cuboids/slimetinker/pull/2)  
 (`before-1212` → `main`)
 
 ---
