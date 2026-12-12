@@ -1,132 +1,74 @@
-# SlimeThinkers
+# SlimeTinker — Paper 26.3 + Slimefun 5
 
-Fork / port **SlimeTinker** pod **Slimefun 5** + **Paper 26.x** (Mercaria / Cuboids).
+Port addonu **SlimeTinker** (Tinker's Construct w Slimefunie) na **Paper 26.3** i **Slimefun 5.3.3.x** dla serwerów Mercaria / Cuboids.
 
 Oryginał: [Sefiraat/SlimeTinker](https://github.com/Sefiraat/SlimeTinker) · baza SF5: [Slimefun5/SlimeTinker](https://github.com/Slimefun5/SlimeTinker)
 
----
+## Szybki start
 
-## Cel tego forka
+1. Pobierz `SlimeTinker-1.0.0-UNOFFICIAL.jar` z wydania [**v1.0.0-audit-2026-12-12**](https://github.com/4Fun-Cuboids/slimetinker/releases/tag/v1.0.0-audit-2026-12-12). MD5: `ffb3bc3fc731a3fe9ae367b41e5e64ac`.
+2. Zatrzymaj serwer i zrób kopię `plugins/` oraz świata.
+3. Usuń z `plugins/` **wszystkie** inne JAR-y SlimeTinker i wgraj nowy.
+4. Uruchom serwer. W logu powinno być `Enabling SlimeTinker v1.0.0-UNOFFICIAL` bez `ERROR`.
 
-Addon ma działać jak Tinker’s Construct w Slimefunie: części → stół → tool/armour z traitami i levelowaniem.
-
-Na Paperze 26 + SF 5.3.x oryginalna logika (Custom Model / stare PDC / nazwy itemów) **nie składała się** — craft na Tool/Armour Table padał, `/sf cheat` dawał bezużyteczne template’y, a guide/nazwy pod SF5 wymagały resolvera tekstu.
-
----
-
-## Środowisko docelowe
-
-| | |
+| Wymaganie | Wersja |
 |---|---|
-| Server | Paper **26.3** |
-| Slimefun | **5.3.3.8** |
-| Java (runtime) | 25+ (Paper) |
-| Bytecode build | Java **21** (`options.release = 21`) |
-| Soft-depend | InfinityExpansion, SlimefunWarfare, DynaTech, LiteXpansion, TranscEndence, Networks |
+| Serwer | Paper 26.3 |
+| Slimefun | 5.3.3 lub 5.3.3.8 (przetestowane oba) |
+| Java | 25+ |
 
----
+## Branche
 
-## Co było nie tak (względem oryginału / starego portu)
-
-### 1. Persistent Data (PDC) — główna przyczyna padającego craftu
-
-- Paper wymaga kluczy PDC w formacie `[a-z0-9_-./]` i poprawnego namespace.
-- Stary kod / wrapper nie trzymał się namespace `slimetinker` (w praktyce wpadało w `minecraft:` albo klucze były odrzucane po cichu).
-- Części **wyglądały** OK, ale stół nie czytał `PART_CLASS` / materiału → craft „nie ten slot” / odrzut.
-
-### 2. Walidacja bindera / gambesonu
-
-- Tool Table / Armour Table brały binder przez `SlimefunItem.getByItem(...)`.
-- Dla sformowanych części (PDC, nie „surowy” SF item) to wracało `null` → odrzut mimo poprawnego itemu.
-- Naprawa: odczyt **PDC** (+ fallback po ID), nie `getByItem`.
-
-### 3. `/sf cheat` i formowanie PDC
-
-- Dawniej SF clone/`getItem()` zwracał stack **bez** PDC tool/part — cheatowe części nie przechodziły stołów.
-- Naprawa: override `getItem()` na template’ach (domyślnie Iron / String albo Iron-String-Iron) + stamp PDC na stackach materiałów.
-- **Dziś** `/sf cheat` na template’ach SlimeTinker też dostaje sformowany stack z PDC (ten sam `getItem()`). `/st cheat` to wygodniejsze GUI + skróty tool/parts/armour.
-
-### 4. Nazwy itemów w Slimefun 5
-
-- W SF5 wyświetlana nazwa w guide/packetach to **zawsze ID**, chyba że jest `ItemTextResolver` / tłumaczenia.
-- Dopisany resolver + `languages/en/items.yml` (oraz composer nazw tool/part), żeby guide i itemy nie wyglądały jak surowe ID.
-
-### 5. Build / API
-
-- Zależność SF podbita do **5.3.3.8** (API z `ItemTextResolver` / blokami tekstu).
-- Wcześniejsze fixy z linii SF5 (reflekcja `TileState`, izolacja eventów 1.8+, strip legacy `me.mrCookieSlime` z jar) zostają w historii — potrzebne, żeby jar w ogóle żył na nowym Paperze.
-
----
-
-## Co zostało przerobione w tym forku (skrót plików)
-
-| Obszar | Pliki / zmiany |
+| Branch | Do czego |
 |---|---|
-| PDC | `compat/Pdc.java` — natywny Bukkit PDC; `utils/Keys.java` — hardcodowany namespace `slimetinker` |
-| Stoły | `ToolTable.java`, `ArmourTable.java` — walidacja po PDC |
-| Cheat / stacki | `PartTemplate`, `ToolTemplate`, `ToolTemplateExplosive`, `ArmourTemplate`, `RepairkitTemplate` — `getItem()` z PDC; `TinkerMaterial` — PDC na head/rod/binding/plates/links/gambeson/repair |
-| Rejestracja części | `Parts.java`, `Guide.java` — `partClass` / `partType` przy konstruktorach |
-| i18n SF5 | `TinkerItemTextResolver`, `TinkerItemTextResolverHook`, `TinkerNameComposer`; `languages/en/items.yml`; hook w `SlimeTinker.onEnable` |
-| Komendy | `Commands.java` — bezpieczny `/st inspect`, `giveparts`, poprawki `generateitem` |
-| Build | `build.gradle.kts` — compileOnly SF 5.3.3.8 |
+| **`main`** | Wersja na serwer: kod z wydania, z osobnym commitem na każdą poprawkę. |
+| `port/paper26-dev-fixes` | Te same poprawki na nowszym upstream `development`. **Wymaga Slimefun 5.3.3.8**, na 5.3.3 się nie włączy. |
+| `port/paper26-on-development` | Wersja robocza portu (w toku). |
+| `before-1212` | Stan sprzed zmian z 12.12.2026, baza przeglądu w PR #2. |
 
----
+## Co zostało naprawione
+
+Szczegóły w [docs/audit/RAPORT-AUDYT.md](docs/audit/RAPORT-AUDYT.md).
+
+| Problem na Paper 26 / SF 5.3 | Naprawa |
+|---|---|
+| Stół „nie widział” części, bo dane PDC lądowały w złym namespace albo były po cichu odrzucane | `compat/Pdc.java` (klucze w `slimetinker:`, małe litery, odczyt odporny na zły typ) |
+| Wiązanie i gambeson z Workbencha bez danych części: NPE w podglądzie, a Slimefun **usuwał stół** | PDC zapisywane na `SlimefunItemStack` przez `editMeta` (pakiet B) |
+| Zajęte wyjście: stół, Repair Bench i Swapping Station **zjadały części / narzędzie** | Sprawdzenie `fits()` przed zużyciem (A1–A4) |
+| Uszkodzona lub niepełna część: wyjątek zamiast odrzucenia | `utils/PartValidation.java`. Stare wiązania bez PDC są rozpoznawane po ID (C1–C3). |
+| NPE w Swapping Station dla narzędzia bez ID Slimefun | D |
+| Podgląd działał tylko w ostatnio załadowanym Armour Table | E |
+| Kilka stacji w guide z tym samym kluczem | F |
+| `/sf cheat` dawał bezużyteczne szablony | `getItem()` szablonów zwraca uformowane przedmioty. Dodatkowo `/st cheat` z GUI. |
+| Nazwy itemów jako surowe ID | `TinkerItemTextResolver` + `languages/en|pl/items.yml` |
 
 ## Komendy
 
 | Komenda | Opis |
 |---|---|
-| `/slimetinker` (`/st`, `/tinker`) | Root |
-| `/st cheat` | **GUI** jak `/sf cheat` — kategorie + klik = stack z PDC |
-| `/st cheat <id> [amount]` | Szybkie dawanie po ID |
-| `/st cheat tool\|parts\|armour …` | Gotowy tool / części / armour (domyślnie Iron-String-Iron) |
-| `/st inspect` | Dump PDC tool/part |
-| `/st giveparts` / `/st generateitem` | Alias ścieżek jak wyżej (materiały wymagane) |
+| `/st cheat` | GUI do pobierania uformowanych przedmiotów Tinkera |
+| `/st cheat <id> [ilość]` | Przedmiot po ID |
+| `/st cheat tool\|parts\|armour …` | Gotowe narzędzie, części albo zbroja (domyślnie Iron-String-Iron) |
+| `/st inspect` | Zrzut danych PDC trzymanego przedmiotu |
 
-`/sf cheat` na itemach SlimeTinker używa nadpisanego `getItem()` → stack z PDC (np. część IRON / binding STRING). `/st cheat` jest wygodniejszy (GUI + gotowe zestawy), ale nie jest już jedynym sposobem na „działający” stack.
-
----
-
-## Znane problemy / audyt 12.12.2026
-
-Pełny raport audytu Paper 26.3 + SF 5.3.3.8 leży **poza tym repozytorium GitHub**, w katalogu roboczym workspace: `audit/RAPORT-AUDYT.md` (obok `ports/SlimeTinker`). Pakiety A–J (fits, PDC, walidacja części, RecipeType, metrics config itd.) są opisane w `audit/prompt-cursor-*.md`.
-
----
+Aliasy: `/slimetinker`, `/st`, `/tinker`.
 
 ## Build
 
 ```bash
-cd ports/SlimeTinker   # lub root tego repo
 ./gradlew shadowJar
 ```
 
-Artefakt: `build/libs/SlimeTinker-1.0.0-UNOFFICIAL.jar`
+Wynik: `build/libs/SlimeTinker-1.0.0-UNOFFICIAL.jar`.
 
-Wymaga lokalnie jara SF używanego w `build.gradle.kts` (`compileOnly(files(...Slimefun-5.3.3.8.jar))`) albo dostosowania ścieżki.
+`build.gradle.kts` kompiluje się na lokalnym `Slimefun-5.3.3.8.jar` (`compileOnly(files("../../server-test/plugins/..."))`). Popraw tę ścieżkę pod swój układ katalogów. Gradle uruchamiaj na JDK 27, bytecode jest w wersji 21.
 
----
+## Dokumentacja
 
-## Deploy (Mercaria)
+- [docs/audit/](docs/audit/) — raport audytu, porównanie z upstreamem, opisy pakietów poprawek A–J, wtyczka testowa `STAudit` i wyniki testów.
 
-1. Skopiuj jar do `plugins/` (np. `/opt/mercaria-survival/plugins`).
-2. Restart serwera.
-3. Smoke test:
-   - `/sf cheat TOOL_PICKAXE` → `/st inspect` (ma być `IS_TOOL`, head/binder/rod).
-   - `/sf cheat` na `PART_*` → craft na Tool / Armour Table.
-   - Guide: nazwy z `en/items.yml`, nie same ID.
-
----
-
-## Świadomie poza zakresem (na teraz)
-
-- Pełne `languages/*/items.yml` dla wszystkich języków poza `en` (stare tłumaczenia traitów/guide mogą zostać; brakujące ID w checks).
-- Metadane `slimefun-api` pod „addon staleness” w checks SF.
-- Upstream PR do `Slimefun5/SlimeTinker` — ten repo to fork Cuboids (`Cuboids-pl/SlimeThinkers`).
-
----
-
-## Autorzy / lineage
+## Autorzy
 
 - Oryginalny addon: **Sefiraat**
-- Port SF5 / Java8-universal: linia **Slimefun5/SlimeTinker**
-- Fixy Paper 26 + SF 5.3.3.8 (PDC, cheat, resolver): **Cuboids / Mercaria**
+- Port SF5: **Slimefun5/SlimeTinker**
+- Poprawki dla Paper 26 i SF 5.3.3: **Cuboids / Mercaria**
