@@ -7,6 +7,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.potion.PotionEffectType;
 
 import javax.annotation.Nullable;
@@ -585,6 +586,35 @@ public class EventFriend {
 
     public ItemStack getActiveStack() {
         return getActiveStack(activeFriendElement);
+    }
+
+    /**
+     * Takes the active stack off the player.
+     *
+     * @implNote Clears the equipment slot rather than emptying the stack: on 1.8 to 1.10 a live stack set to amount 0
+     *           stays equipped (see core's {@code InventoryCompat#consumeSlot}).
+     */
+    public void removeActiveStack() {
+        PlayerInventory inventory = player.getInventory();
+        switch (activeFriendElement) {
+            case TOOL:
+                inventory.setItemInHand(null);
+                break;
+            case HELMET:
+                inventory.setHelmet(null);
+                break;
+            case CHESTPLATE:
+                inventory.setChestplate(null);
+                break;
+            case LEGGINGS:
+                inventory.setLeggings(null);
+                break;
+            case BOOTS:
+                inventory.setBoots(null);
+                break;
+            default:
+                throw new IllegalStateException("Unexpected value: " + activeFriendElement);
+        }
     }
 
     public Integer getActiveLevel(ActiveFriendElement element) {

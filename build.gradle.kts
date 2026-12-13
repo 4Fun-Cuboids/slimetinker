@@ -1,16 +1,38 @@
 plugins {
     java
     id("com.gradleup.shadow")
+    id("io.github.intisy.github-gradle") version "1.8.3"
 }
 
 group = "dev.sefiraat"
-version = "1.0.0-UNOFFICIAL"
 description = "SlimeTinker is a Slimefun addon that recreates Tinker's Construct within Slimefun."
 
-// Java 21 bytecode, whatever JDK runs Gradle, so Shadow's ASM can relocate
-// and Paper 26.3 (Java 25+) can still load the jar.
+// The shared convention (https://raw.githubusercontent.com/Slimefun5/gradle/main/slimefun-addon.gradle) is a
+// Groovy script that Gradle 9.3 cannot compile when the build runs on JDK 26+ ("Unsupported class file major
+// version"), and it pins a Java 8 toolchain. Its content is inlined here so the addon builds on the JDK the
+// Paper 26.3 server uses, while keeping the same dependencies, packaging and plugin.yml handling.
+val sfCoreVersion: String by project
+val sfSpigotApi = (findProperty("sfSpigotApi") as String?) ?: "1.16.5-R0.1-SNAPSHOT"
+val sfDisplayVersion = (findProperty("artifact_version") as String?)?.removePrefix("v") ?: "1.1.3.2.14-MERCARIA"
+version = sfDisplayVersion
+
+github {
+    accessToken = System.getenv("GITHUB_TOKEN") ?: ""
+    publish {
+        tag = System.getenv("GITHUB_REF_NAME")
+    }
+}
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of((findProperty("buildJdk") as String?) ?: "27"))
+    }
+}
+
 tasks.withType<JavaCompile>().configureEach {
-    options.release.set(21)
+    options.encoding = "UTF-8"
+    // Paper 26.3 runs on Java 25+; 21 is the lowest release recent JDKs still accept and Shadow can relocate.
+    options.release.set(((findProperty("javaRelease") as String?) ?: "21").toInt())
 }
 
 repositories {
@@ -20,59 +42,43 @@ repositories {
     maven("https://repo.codemc.io/repository/maven-public/")
     maven("https://jitpack.io")
     maven("https://repo.aikar.co/content/groups/aikar/")
-    // Slimefun 5 is published only as GitHub release jars.
-    ivy("https://github.com/Slimefun5/Slimefun5/releases/download") {
-        patternLayout { artifact("[revision]/[module]-[revision].[ext]") }
-        metadataSources { artifact() }
-    }
-    ivy("https://github.com/Slimefun5/InfinityLib/releases/download") {
-        patternLayout { artifact("[revision]/[module].[ext]") }
-        metadataSources { artifact() }
-    }
 }
 
 dependencies {
-    implementation("com.github.Slimefun5:SlimefunMetrics:master-SNAPSHOT")
-    compileOnly("Slimefun5:Slimefun:5.3.3.8")
-    compileOnly("org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT")
+    compileOnly("org.spigotmc:spigot-api:$sfSpigotApi")
     compileOnly("com.google.code.findbugs:jsr305:3.0.2")
+    githubCompileOnly("Slimefun5:Slimefun5:$sfCoreVersion")
 
-    implementation("Slimefun5:InfinityLib:v1.3.13")
-        implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT")
-
-    testImplementation(platform("org.junit:junit-bom:5.11.4"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    testImplementation("org.mockito:mockito-core:5.15.2")
-    testImplementation("org.slf4j:slf4j-simple:2.0.16")
-    testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.107.0") {
-        exclude(group = "org.jetbrains", module = "annotations")
-    }
-}
-
-configurations.testImplementation {
-    extendsFrom(configurations.compileOnly.get())
+    githubImplementation("Slimefun5:SlimefunMetrics:v1.0.0")
+    githubImplementation("Slimefun5:InfinityLib:v1.3.14.9")
+    implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT")
 }
 
 tasks {
-    compileJava {
-        options.encoding = "UTF-8"
-    }
     processResources {
         filesMatching("plugin.yml") {
-            expand("version" to project.version)
+            expand("version" to sfDisplayVersion)
+        }
+        inputs.property("slimefunApi", sfCoreVersion)
+        // Recorded for core's addon-staleness check.
+        doLast {
+            val pluginYml = File(destinationDir, "plugin.yml")
+            if (pluginYml.exists() && !Regex("(?m)^slimefun-api:").containsMatchIn(pluginYml.readText())) {
+                pluginYml.writeText(pluginYml.readText().trimEnd() + "\nslimefun-api: $sfCoreVersion\n")
+            }
         }
     }
     jar {
         enabled = false
     }
     shadowJar {
-        relocate("org.bstats", "slimetinker.libs.bstats")
-        archiveFileName.set("SlimeTinker-1.0.0-UNOFFICIAL.jar")
-        relocate("io.github.mooy1.infinitylib", "io.github.sefiraat.slimetinker.infinitylib")
-                relocate("co.aikar.commands", "io.github.sefiraat.slimetinker.acf")
-        relocate("co.aikar.locales", "io.github.sefiraat.slimetinker.locales")
+        archiveFileName.set("${project.name}-$sfDisplayVersion.jar")
         exclude("META-INF/**")
+        relocate("org.bstats", "slimetinker.libs.bstats")
+        relocate("dev.walshy.sfmetrics", "slimetinker.libs.sfmetrics")
+        relocate("io.github.mooy1.infinitylib", "io.github.sefiraat.slimetinker.infinitylib")
+        relocate("co.aikar.commands", "io.github.sefiraat.slimetinker.acf")
+        relocate("co.aikar.locales", "io.github.sefiraat.slimetinker.locales")
         // Core is provided at runtime (depend: Slimefun); never bundle it.
         exclude("io/github/thebusybiscuit/slimefun5/**")
         exclude("me/mrCookieSlime/**")
@@ -80,14 +86,7 @@ tasks {
     build {
         dependsOn(shadowJar)
     }
-    compileTestJava {
-        enabled = false
-    }
-    test {
+    matching { it.name == "compileTestJava" || it.name == "test" }.configureEach {
         enabled = false
     }
 }
-
-// Trigger CI
-
-// Trigger CI again

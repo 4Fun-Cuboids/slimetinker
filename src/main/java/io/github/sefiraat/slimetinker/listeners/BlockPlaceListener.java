@@ -25,5 +25,5 @@ public class BlockPlaceListener implements Listener {
             BlockUtils.getStateMap().put(event.getBlock().getLocation(), true);
         }
     }
-}
 
+}

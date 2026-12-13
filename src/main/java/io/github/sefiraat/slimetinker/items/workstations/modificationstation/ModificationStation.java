@@ -22,6 +22,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import javax.annotation.Nonnull;
 import java.util.Map;
+import io.github.sefiraat.slimetinker.i18n.Messages;
 
 public class ModificationStation extends MenuBlock {
 
@@ -39,31 +40,28 @@ public class ModificationStation extends MenuBlock {
         ItemStack item = blockMenu.getItemInSlot(INPUT_TOOL);
         ItemStack modItem = blockMenu.getItemInSlot(INPUT_MOD);
 
-        // No item dummy!
         if (item == null) {
-            player.sendMessage(ThemeUtils.WARNING + "Input a tool/piece of armour into the first slot.");
+            Messages.send(player, ThemeUtils.WARNING, "modification.input-item", "Input a tool/piece of armour into the first slot.");
             return;
         }
 
         if (item.getAmount() > 1) {
-            player.sendMessage(ThemeUtils.WARNING + "Nope - nerd");
+            Messages.send(player, ThemeUtils.WARNING, "modification.nope-nerd", "Nope - nerd");
             return;
         }
 
-        // Still no tool, nice try
         if (ItemUtils.isTool(item)) {
             modTool(blockMenu, player, item, modItem);
         } else if (ItemUtils.isArmour(item)) {
             modArmour(blockMenu, player, item, modItem);
         } else {
-            player.sendMessage(ThemeUtils.WARNING + "The item in the first slot isn't a Tinker's tool/armour piece.");
+            Messages.send(player, ThemeUtils.WARNING, "modification.not-tinkers-item", "The item in the first slot isn't a Tinker's tool/armour piece.");
         }
     }
 
     private void modTool(BlockMenu blockMenu, Player player, ItemStack item, ItemStack modItem) {
-        // No modifier!
         if (modItem == null || !Modifications.getModificationListTool().contains(StackUtils.getIdOrType(modItem))) {
-            player.sendMessage(ThemeUtils.WARNING + "Input a valid modifier into the second slot.");
+            Messages.send(player, ThemeUtils.WARNING, "modification.input-modifier", "Input a valid modifier into the second slot.");
             return;
         }
 
@@ -78,7 +76,7 @@ public class ModificationStation extends MenuBlock {
         int currentLevel = Modifications.getModLevel(mod, item); // The current level of this mod (or 0)
 
         if (!mod.getRequirementMap().containsKey(currentLevel + 1)) { // Max level
-            player.sendMessage(ThemeUtils.WARNING + "You have already maxed out this modifier");
+            Messages.send(player, ThemeUtils.WARNING, "modification.maxed-out", "You have already maxed out this modifier");
             return;
         }
 
@@ -87,7 +85,7 @@ public class ModificationStation extends MenuBlock {
 
         if (currentAmount <= 0) {
             if (modSlots == 0) { // New mod and no slots
-                player.sendMessage(ThemeUtils.WARNING + "You do not have enough free Modification slots for this");
+                Messages.send(player, ThemeUtils.WARNING, "modification.no-free-slots", "You do not have enough free Modification slots for this");
                 return;
             } else { // Remove mod slot
                 ItemUtils.setTinkerModifierSlots(im, modSlots - 1);
@@ -109,20 +107,18 @@ public class ModificationStation extends MenuBlock {
         ItemStack newTool = item.clone();
 
         if (!blockMenu.fits(newTool, OUTPUT_SLOT)) {
-            player.sendMessage(ThemeUtils.WARNING + "Clear the output slot first");
+            Messages.send(player, ThemeUtils.WARNING, "modification.clear-output", "Clear the output slot first");
             return;
         }
 
         ItemUtils.rebuildTinkerLore(newTool);
         blockMenu.pushItem(newTool, OUTPUT_SLOT);
-        item.setAmount(0);
-        modItem.setAmount(leftoverAmount);
+        consumeInputs(blockMenu, modItem.getAmount() - leftoverAmount);
     }
 
     private void modArmour(BlockMenu blockMenu, Player player, ItemStack item, ItemStack modItem) {
-        // No modifier!
         if (modItem == null || !Modifications.getModificationListArmour().contains(StackUtils.getIdOrType(modItem))) {
-            player.sendMessage(ThemeUtils.WARNING + "Input a valid modifier into the second slot.");
+            Messages.send(player, ThemeUtils.WARNING, "modification.input-modifier", "Input a valid modifier into the second slot.");
             return;
         }
 
@@ -137,7 +133,7 @@ public class ModificationStation extends MenuBlock {
         int currentLevel = Modifications.getModLevel(mod, item); // The current level of this mod (or 0)
 
         if (!mod.getRequirementMap().containsKey(currentLevel + 1)) { // Max level
-            player.sendMessage(ThemeUtils.WARNING + "You have already maxed out this modifier");
+            Messages.send(player, ThemeUtils.WARNING, "modification.maxed-out", "You have already maxed out this modifier");
             return;
         }
 
@@ -146,7 +142,7 @@ public class ModificationStation extends MenuBlock {
 
         if (currentAmount <= 0) {
             if (modSlots == 0) { // New mod and no slots
-                player.sendMessage(ThemeUtils.WARNING + "You do not have enough free Modification slots for this");
+                Messages.send(player, ThemeUtils.WARNING, "modification.no-free-slots", "You do not have enough free Modification slots for this");
                 return;
             } else { // Remove mod slot
                 ItemUtils.setTinkerModifierSlots(im, modSlots - 1);
@@ -168,14 +164,23 @@ public class ModificationStation extends MenuBlock {
         ItemStack newArmour = item.clone();
 
         if (!blockMenu.fits(newArmour, OUTPUT_SLOT)) {
-            player.sendMessage(ThemeUtils.WARNING + "Clear the output slot first");
+            Messages.send(player, ThemeUtils.WARNING, "modification.clear-output", "Clear the output slot first");
             return;
         }
 
         ItemUtils.rebuildTinkerLore(newArmour);
         blockMenu.pushItem(newArmour, OUTPUT_SLOT);
-        item.setAmount(0);
-        modItem.setAmount(leftoverAmount);
+        consumeInputs(blockMenu, modItem.getAmount() - leftoverAmount);
+    }
+
+    /**
+     * @implNote Writes both input slots rather than the stacks: on 1.8 to 1.10 a live menu stack set to amount 0
+     *           stays in the slot, so the modified item and its modifiers were kept as well (see core's
+     *           {@code InventoryCompat#consumeSlot}).
+     */
+    private static void consumeInputs(BlockMenu blockMenu, int modifiersUsed) {
+        blockMenu.replaceExistingItem(INPUT_TOOL, null, false);
+        blockMenu.consumeItem(INPUT_MOD, modifiersUsed);
     }
 
     @Override

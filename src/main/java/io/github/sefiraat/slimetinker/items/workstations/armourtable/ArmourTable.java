@@ -20,6 +20,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
 
 import javax.annotation.Nonnull;
+import io.github.sefiraat.slimetinker.i18n.Messages;
 
 public class ArmourTable extends TickingMenuBlock {
 
@@ -41,39 +42,41 @@ public class ArmourTable extends TickingMenuBlock {
         super(itemGroup, item, recipeType, recipe);
     }
 
+    /**
+     * @implNote The preview used to run from a ticker that ignored its block and drew into a single
+     *           {@code menu} field, overwritten by every table that loaded - so only the last loaded table
+     *           ever showed a preview. The ticking menu block hands each table its own menu.
+     */
     @Override
     protected void tick(@Nonnull Block block, @Nonnull BlockMenu blockMenu) {
         previewCraft(blockMenu);
     }
 
-    /** Inventory preview must run on the main thread (previous BlockTicker was synchronized). */
-    @Override
-    protected boolean synchronous() {
-        return true;
-    }
-
     protected void previewCraft(@Nonnull BlockMenu blockMenu) {
         if (blockMenu.hasViewer()) {
+
             ItemStack plates = blockMenu.getItemInSlot(INPUT_PLATES);
             ItemStack gambeson = blockMenu.getItemInSlot(INPUT_GAMBESON);
             ItemStack links = blockMenu.getItemInSlot(INPUT_MAIL_LINK);
 
-            if (plates == null || gambeson == null || links == null) { // Missing one or more items
+            if (plates == null || gambeson == null || links == null) {
                 clearPreview(blockMenu);
                 return;
             }
 
-            if (!validate(plates, gambeson, links)) { // One or more items are not the correct part
+            if (!validate(plates, gambeson, links)) {
                 clearPreview(blockMenu);
                 return;
             }
 
-            // All items are valid, lets preview the item!
             blockMenu.replaceExistingItem(PREVIEW_SLOT, getTool(plates, gambeson, links));
+            return;
+
         }
+        clearPreview(blockMenu);
     }
 
-    protected void clearPreview(BlockMenu blockMenu) {
+    protected void clearPreview(@Nonnull BlockMenu blockMenu) {
         blockMenu.replaceExistingItem(PREVIEW_SLOT, GUIItems.MENU_PREVIEW);
     }
 
@@ -128,24 +131,24 @@ public class ArmourTable extends TickingMenuBlock {
         ItemStack gambeson = blockMenu.getItemInSlot(INPUT_GAMBESON);
         ItemStack links = blockMenu.getItemInSlot(INPUT_MAIL_LINK);
 
-        if (plates == null || gambeson == null || links == null) { // Missing one or more items
-            player.sendMessage(ThemeUtils.ERROR + "Not all items present");
+        if (plates == null || gambeson == null || links == null) {
+            Messages.send(player, ThemeUtils.ERROR, "table.missing-items", "Not all items present");
             return;
         }
-        if (!validate(plates, gambeson, links)) { // One or more items are not the correct part
-            player.sendMessage(ThemeUtils.WARNING + "One or more items are either not Tinker's parts or in the wrong slot?");
+        if (!validate(plates, gambeson, links)) {
+            Messages.send(player, ThemeUtils.WARNING, "table.wrong-parts", "One or more items are either not Tinker's parts or in the wrong slot?");
             return;
         }
 
         ItemStack armour = getTool(plates, gambeson, links).clone();
         if (!blockMenu.fits(armour, OUTPUT_SLOT)) {
-            player.sendMessage(ThemeUtils.WARNING + "Clear the output slot first");
+            Messages.send(player, ThemeUtils.WARNING, "modification.clear-output", "Clear the output slot first");
             return;
         }
         blockMenu.pushItem(armour, OUTPUT_SLOT);
-        blockMenu.getItemInSlot(INPUT_PLATES).setAmount(blockMenu.getItemInSlot(INPUT_PLATES).getAmount() - 1);
-        blockMenu.getItemInSlot(INPUT_GAMBESON).setAmount(blockMenu.getItemInSlot(INPUT_GAMBESON).getAmount() - 1);
-        blockMenu.getItemInSlot(INPUT_MAIL_LINK).setAmount(blockMenu.getItemInSlot(INPUT_MAIL_LINK).getAmount() - 1);
+        blockMenu.consumeItem(INPUT_PLATES);
+        blockMenu.consumeItem(INPUT_GAMBESON);
+        blockMenu.consumeItem(INPUT_MAIL_LINK);
     }
 
     private boolean validate(ItemStack plates, ItemStack gambeson, ItemStack links) {
@@ -204,3 +207,4 @@ public class ArmourTable extends TickingMenuBlock {
     }
 
 }
+

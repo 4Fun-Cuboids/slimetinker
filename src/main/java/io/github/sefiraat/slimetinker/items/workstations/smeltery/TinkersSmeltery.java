@@ -1,19 +1,24 @@
 package io.github.sefiraat.slimetinker.items.workstations.smeltery;
 
 import io.github.mooy1.infinitylib.machines.TickingMenuBlock;
+import io.github.sefiraat.slimetinker.i18n.TinkerLang;
 import io.github.sefiraat.slimetinker.items.Materials;
 import io.github.sefiraat.slimetinker.utils.GUIItems;
 import io.github.sefiraat.slimetinker.utils.ThemeUtils;
 import io.github.thebusybiscuit.slimefun5.api.items.ItemGroup;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun5.api.recipes.RecipeType;
+import io.github.thebusybiscuit.slimefun5.core.multiblocks.MultiBlock;
+import io.github.thebusybiscuit.slimefun5.implementation.Slimefun;
 import io.github.thebusybiscuit.slimefun5.utils.ChestMenuUtils;
 import me.mrCookieSlime.CSCoreLibPlugin.Configuration.Config;
 import me.mrCookieSlime.Slimefun.api.BlockStorage;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenu;
 import me.mrCookieSlime.Slimefun.api.inventory.BlockMenuPreset;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
@@ -62,7 +67,9 @@ public class TinkersSmeltery extends TickingMenuBlock {
         blockMenuPreset.drawBackground(GUIItems.MENU_BACKGROUND_CAST, BACKGROUND_CAST_SLOTS);
 
         blockMenuPreset.addItem(LAVA_INFO, GUIItems.menuLavaInfo(0, 0, TinkersSmelteryCache.LAVA_MAX));
+        blockMenuPreset.addMenuClickHandler(LAVA_INFO, (player, i, itemStack, clickAction) -> false);
         blockMenuPreset.addItem(METAL_INFO, GUIItems.menuMetalInfo(0, 0, TinkersSmelteryCache.METALS_MAX, null));
+        blockMenuPreset.addMenuClickHandler(METAL_INFO, (player, i, itemStack, clickAction) -> false);
 
         blockMenuPreset.addItem(PURGE_BUTTON, GUIItems.MENU_PURGE);
         blockMenuPreset.addMenuClickHandler(PURGE_BUTTON, (player, i, itemStack, clickAction) -> false);
@@ -118,12 +125,97 @@ public class TinkersSmeltery extends TickingMenuBlock {
         }
 
         caches.put(b.getLocation(), cache);
-        menu.addMenuOpeningHandler((player -> validateMultiblock(menu, player)));
     }
 
-    private void validateMultiblock(BlockMenu blockMenu, Player player) {
+    /**
+     * Refuses to open until the smeltery is built, so an incomplete structure is rejected before the menu
+     * exists rather than flashing one open and closing it a tick later.
+     */
+    @Override
+    protected boolean canOpen(Block b, Player p) {
+        return isComplete(b);
+    }
 
-        // This is garbage - need something better in future - needs to be modular like the real smeltery
+    @Override
+    protected String getAccessDenialMessage(Block b, Player p) {
+        return ThemeUtils.WARNING + TinkerLang.message(p, "smeltery-incomplete");
+    }
+
+    /**
+     * Registers this smeltery's structure with core, so {@code /sf owner} and core's assembled announcement
+     * recognise it the way they recognise a {@link MultiBlock} machine - without giving up the menu and tank
+     * that a {@code MultiBlockMachine} could not have.
+     *
+     * @implNote Core's interact listener is registered before its multiblock listener, which is what lets the
+     *           menu still open even though a structure match cancels the interact event.
+     */
+    public void registerStructure() {
+        Slimefun.getRegistry().getMultiBlocks().add(new SmelteryStructure(this));
+    }
+
+    /**
+     * The smeltery's structure as core sees it, validated by {@link TinkersSmeltery#isComplete(Block)} rather
+     * than by a fixed arrangement of cells.
+     *
+     * @implNote Core matches a literal cell layout whereas the smeltery only counts blocks, so its tank and
+     *           spout may sit in any ring cell. Deferring both matching methods to {@code isComplete} keeps
+     *           ONE registration where enumerating layouts would need 29, and leaves core and the machine
+     *           with a single shared definition of "built". The layout handed to {@code super} is never
+     *           matched against, but it must still name every component {@link Material} because
+     *           {@code MultiBlockListener} pre-filters candidate structures on it.
+     */
+    private static final class SmelteryStructure extends MultiBlock {
+
+        private SmelteryStructure(TinkersSmeltery smeltery) {
+            super(smeltery, componentMaterials(), BlockFace.SELF);
+        }
+
+        private static Material[] componentMaterials() {
+            Material bricks = Materials.SEARED_BRICK_BLOCK.getType();
+
+            return new Material[]{
+                bricks, Materials.SEARED_TANK.getType(), bricks,
+                bricks, Materials.SMELTERY_CONTROLLER.getType(), bricks,
+                bricks, Materials.SPOUT.getType(), bricks
+            };
+        }
+
+        @Override
+        public boolean matches(@Nonnull Block center) {
+            return isComplete(center);
+        }
+
+        @Override
+        public boolean containsBlock(@Nonnull Block center, @Nonnull Block placed) {
+            if (!placed.getWorld().equals(center.getWorld())) {
+                return false;
+            }
+
+            int offsetX = placed.getX() - center.getX();
+            int offsetY = placed.getY() - center.getY();
+            int offsetZ = placed.getZ() - center.getZ();
+
+            if (Math.abs(offsetX) > 1 || Math.abs(offsetY) > 1 || Math.abs(offsetZ) > 1) {
+                return false;
+            }
+
+            // The structure occupies a single vertical plane, so one horizontal offset is always zero.
+            return offsetX == 0 || offsetZ == 0;
+        }
+    }
+
+    /**
+     * Whether the smeltery around {@code controller} is built correctly.
+     *
+     * @implNote Count-based rather than a fixed layout: the structure is valid in either vertical plane, so
+     *           the blocks in each are tallied and compared against the required set.
+     *
+     * @param controller
+     *            The smeltery controller block
+     *
+     * @return Whether the surrounding structure is complete
+     */
+    public static boolean isComplete(@Nonnull Block controller) {
         Map<String, Integer> blockMapMaster = new HashMap<>();
 
         blockMapMaster.put(Materials.SEARED_BRICK_BLOCK.getItemId(), 6);
@@ -131,19 +223,10 @@ public class TinkersSmeltery extends TickingMenuBlock {
         blockMapMaster.put(Materials.SPOUT.getItemId(), 1);
         blockMapMaster.put(Materials.SMELTERY_CONTROLLER.getItemId(), 1);
 
-        Location controllerLoc = blockMenu.getLocation();
-        Block b = controllerLoc.getBlock();
-        Map<String, Integer> blockMapXY = getBlockMapXY(b);
-        Map<String, Integer> blockMapZY = getBlockMapZY(b);
-
-        if (!blockMapXY.equals(blockMapMaster) && !blockMapZY.equals(blockMapMaster)) {
-            player.sendMessage(ThemeUtils.WARNING + "This multiblock has not been setup correctly.");
-            blockMenu.close();
-        }
-
+        return blockMapMaster.equals(getBlockMapXY(controller)) || blockMapMaster.equals(getBlockMapZY(controller));
     }
 
-    private Map<String, Integer> getBlockMapXY(Block b) {
+    private static Map<String, Integer> getBlockMapXY(Block b) {
         Map<String, Integer> blockMapXY = new HashMap<>();
         for (int x = -1; x <= 1; x++) {
             for (int y = -1; y <= 1; y++) {
@@ -160,7 +243,7 @@ public class TinkersSmeltery extends TickingMenuBlock {
         return blockMapXY;
     }
 
-    private Map<String, Integer> getBlockMapZY(Block b) {
+    private static Map<String, Integer> getBlockMapZY(Block b) {
         Map<String, Integer> blockMapZY = new HashMap<>();
         for (int z = -1; z <= 1; z++) {
             for (int y = -1; y <= 1; y++) {

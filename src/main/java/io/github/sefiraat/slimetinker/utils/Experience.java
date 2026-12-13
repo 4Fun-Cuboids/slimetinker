@@ -10,6 +10,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
+import io.github.sefiraat.slimetinker.i18n.Messages;
 
 public final class Experience {
 
@@ -36,29 +37,26 @@ public final class Experience {
             return;
         }
 
-        // Add the EXP given
         int currentExp = Pdc.getInt(im, Keys.ST_EXP_CURRENT.toString(), 0);
         double expRequired = Pdc.getDouble(im, Keys.ST_EXP_REQUIRED.toString(), 0);
         int level = Pdc.getInt(im, Keys.ST_LEVEL.toString(), 0);
         int modSlots = Pdc.getInt(im, Keys.ST_MOD_SLOTS.toString(), 0);
         int newExp = 0;
 
-        // Emerald mod
         Map<String, Integer> modLevels = Modifications.getAllModLevels(itemStack);
 
-        if (modLevels.containsKey(MaterialCompat.safe(XMaterial.EMERALD).toString())) { // EMERALD
+        if (modLevels.containsKey(MaterialCompat.safe(XMaterial.EMERALD).toString())) {
             int eLevel = modLevels.get(MaterialCompat.safe(XMaterial.EMERALD).toString());
             if (eLevel > 0) amount = tool ? amount + eLevel : (int) Math.ceil(amount * (1 + eLevel * 0.1));
         }
 
-        // Check if it's due to level up
         if ((currentExp + amount) >= expRequired) {
 
             level++;
             modSlots++;
             expRequired = (expRequired * EXP_GROWTH);
             promoteMaterial(itemStack, level, player);
-            player.sendMessage(ThemeUtils.SUCCESS + "Your Tinker's tool has leveled up! +1 Modifier Slot");
+            Messages.send(player, ThemeUtils.SUCCESS, "tool.levelled-up", "Your Tinker's tool has leveled up! +1 Modifier Slot");
 
             silverChecks(itemStack, im, player);
 
@@ -96,7 +94,7 @@ public final class Experience {
         if (Guide.getGrowthMap().get(type).containsKey(level)) {
             itemStack.setType(Guide.getGrowthMap().get(type).get(level));
             ItemUtils.repairItem(itemStack);
-            player.sendMessage(ThemeUtils.SUCCESS + "Your tool has been promoted!");
+            Messages.send(player, ThemeUtils.SUCCESS, "tool.promoted", "Your tool has been promoted!");
         }
 
     }
@@ -119,7 +117,8 @@ public final class Experience {
             for (int i = 0; i < amount; i++) {
                 ItemUtils.incrementRandomEnchant(itemStack, im);
             }
-            player.sendMessage(ThemeUtils.SUCCESS + "It also gained [" + amount + "] random enchantment(s)! Hope it's good :>");
+            Messages.send(player, ThemeUtils.SUCCESS, "tool.gained-enchants", "It also gained [%amount%] random enchantment(s)! Hope it's good :>",
+                    line -> line.replace("%amount%", String.valueOf(amount)));
         }
     }
 }

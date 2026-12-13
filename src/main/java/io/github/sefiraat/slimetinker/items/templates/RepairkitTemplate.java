@@ -1,22 +1,19 @@
 package io.github.sefiraat.slimetinker.items.templates;
 
-import io.github.sefiraat.slimetinker.compat.Pdc;
-import io.github.sefiraat.slimetinker.items.tinkermaterials.TinkerMaterial;
-import io.github.sefiraat.slimetinker.items.tinkermaterials.TinkerMaterialManager;
 import io.github.sefiraat.slimetinker.utils.Ids;
 import io.github.sefiraat.slimetinker.utils.Keys;
-import io.github.sefiraat.slimetinker.utils.MaterialCompat;
 import io.github.sefiraat.slimetinker.utils.ThemeUtils;
 import io.github.thebusybiscuit.slimefun5.api.items.ItemGroup;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun5.api.recipes.RecipeType;
 import io.github.thebusybiscuit.slimefun5.implementation.items.blocks.UnplaceableBlock;
-import io.github.thebusybiscuit.slimefun5.libraries.xseries.XMaterial;
+import io.github.sefiraat.slimetinker.compat.Pdc;
 import net.md_5.bungee.api.ChatColor;
+import io.github.sefiraat.slimetinker.utils.MaterialCompat;
+import io.github.thebusybiscuit.slimefun5.libraries.xseries.XMaterial;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -25,27 +22,9 @@ public class RepairkitTemplate extends UnplaceableBlock {
     private final String name;
     private String materialType;
 
-    public RepairkitTemplate(
-        ItemGroup itemGroup,
-        SlimefunItemStack item,
-        RecipeType recipeType,
-        ItemStack[] recipe,
-        String name
-    ) {
+    public RepairkitTemplate(ItemGroup itemGroup, SlimefunItemStack item, RecipeType recipeType, ItemStack[] recipe, String name) {
         super(itemGroup, item, recipeType, recipe);
         this.name = name;
-    }
-
-    @Override
-    @Nonnull
-    public ItemStack getItem() {
-        String mat = materialType != null ? materialType : Ids.IRON;
-        ChatColor color = ChatColor.WHITE;
-        TinkerMaterial tm = TinkerMaterialManager.getById(mat);
-        if (tm != null) {
-            color = tm.getColor();
-        }
-        return getStack(mat, Ids.REPAIR, color);
     }
 
     public static boolean isRepairKit(ItemStack itemStack) {
@@ -69,14 +48,15 @@ public class RepairkitTemplate extends UnplaceableBlock {
     }
 
     public ItemStack getStack(String material, String partClass, ChatColor color) {
-        ItemStack itemStack = super.getItem().clone();
+        ItemStack itemStack = this.getItem().clone();
         itemStack.setType(MaterialCompat.safe(XMaterial.CHEST_MINECART));
         ItemMeta im = itemStack.getItemMeta();
         im.setLore(getLore(material, color));
         im.setDisplayName(color + getName(material));
+        Pdc.setString(im, Keys.PART_MATERIAL.toString(), material);
+        Pdc.setString(im, Keys.PART_CLASS.toString(), partClass);
+
         itemStack.setItemMeta(im);
-        Pdc.setString(itemStack, Keys.PART_MATERIAL.toString(), material);
-        Pdc.setString(itemStack, Keys.PART_CLASS.toString(), partClass);
         return itemStack;
     }
 
@@ -92,3 +72,5 @@ public class RepairkitTemplate extends UnplaceableBlock {
         this.materialType = materialType;
     }
 }
+
+

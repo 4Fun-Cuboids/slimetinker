@@ -1,0 +1,154 @@
+armour-types:
+  BOOTS: מגפיים
+  CHESTPLATE: שריון חזה
+  HELMET: קסדה
+  LEGGINGS: מכנסי שריון
+lore:
+  added_by: נוסף על ידי
+  binder_abbrev: 'מא: '
+  gambeson_abbrev: 'ג: '
+  head_abbrev: 'ר: '
+  level: 'רמה: '
+  links_abbrev: 'ח: '
+  mod_level: ' רמה '
+  mod_max: ' - (מקסימום)'
+  modifier_slots: 'משבצות שדרוג: '
+  part_desc_1: חלק של כלי. חסר תועלת בפני עצמו אך אפשר
+  part_desc_2: להפוך אותו למשהו גדול יותר בעזרת
+  part_desc_3: שולחן האומן.
+  part_material: 'חומר : '
+  plate_abbrev: 'ל: '
+  rod_abbrev: 'מו: '
+  sponsored_by: בחסות
+materials:
+  ADAMANTITE: אדמנטיט
+  ADVANCED_ALLOY: סגסוגת מתקדמת
+  ALUMINUM: אלומיניום
+  ALUMINUM_BRASS: פליז אלומיניום
+  ALUMINUM_BRONZE: ארד אלומיניום
+  ALUMINUM_SINGULARITY: סינגולריות אלומיניום
+  ANNIVERSARIUM: אניברסריום
+  BILLON: בילון
+  BOOMERITE: בומרייט
+  BRASS: פליז
+  BRONZE: ארד
+  CARBON_MESH: רשת פחמן
+  COAL: פחם
+  COBALT: קובלט
+  COPPER: נחושת
+  COPPER_SINGULARITY: סינגולריות נחושת
+  CORINTHIAN_BRONZE: ארד קורינתי
+  CRIMSON_ROOT: שורש ארגמן
+  CRINGLEIUM: קרינגליום
+  DAMASCUS_STEEL: פלדת דמשק
+  DAXI_ABSORPTION: דאקסי של ספיגה
+  DAXI_FORTITUDE: דאקסי של חוסן
+  DAXI_REGENERATION: דאקסי של התחדשות
+  DAXI_SATURATION: דאקסי של רוויה
+  DAXI_STRENGTH: דאקסי של עוצמה
+  DETAILED_DEVOTION: מסירות מפורטת
+  DIAMOND: יהלום
+  DIAMOND_SINGULARITY: סינגולריות יהלום
+  DRACONIC: חומר דרקוני
+  DURALIUM: דורליום
+  EARTH_SINGULARITY: סינגולריות אדמה
+  FERROSILICON: פרוסיליקון
+  FLOWING_FONDNESS: חיבה זורמת
+  FORTUNE_SINGULARITY: סינגולריות מזל
+  GHOSTLY_ESSENCE: מהות רפאים
+  GOLD: זהב
+  GOLD_SINGULARITY: סינגולריות זהב
+  HARDENED_METAL: מתכת מוקשחת
+  INFINITE: החומר האינסופי
+  INFINITY_SINGULARITY: סינגולריות אינסוף
+  INTERDIMENSIONAL_PRESENCE: נוכחות בין-ממדית
+  IRIDIUM: אירידיום
+  IRON: ברזל
+  IRON_SINGULARITY: סינגולריות ברזל
+  LEAD: עופרת
+  LEAD_SINGULARITY: סינגולריות עופרת
+  LEATHER: עור
+  LIQUID_CHRISTMAS: חג מולד נוזלי
+  LIQUID_LOVE: אהבה נוזלית
+  MAGIC_SINGULARITY: סינגולריות קסם
+  MAGNESIUM: מגנזיום
+  MAGNESIUM_SINGULARITY: סינגולריות מגנזיום
+  MAGNONIUM: מגנוניום
+  MAGSTEEL: פלדת מג
+  MAG_THOR: מג תור
+  METAL_SINGULARITY: סינגולריות מתכת
+  MIXED_METAL: מתכת מעורבת
+  MYTHRIL: מיתריל
+  NICEINIUM: נייסיניום
+  NICKEL: ניקל
+  OSMIUM: אוסמיום
+  OSMIUM_SUPERALLOY: סופר-סגסוגת אוסמיום
+  PURIFIED_PASSION: תשוקה מזוקקת
+  REDSTONE: אבן אדומה
+  REDSTONE_ALLOY: סגסוגת אבן אדומה
+  REFINED_IRON: ברזל מזוקק
+  REINFORCED_ALLOY: סגסוגת מחוזקת
+  REINFORCED_DRACONIUM: דרקוניום מחוזק
+  REINFORCED_SLIME_STEEL: פלדת רפש מחוזקת
+  REMOTININIUM: רמוטיניניום
+  RUBBER: גומי
+  SCRAP: גרוטאות
+  SEFIRITE: ספירייט
+  SEGGANESSON: סגנסון
+  SILICON: צורן
+  SILVER: כסף
+  SILVER_SINGULARITY: סינגולריות כסף
+  SLIME: רפש
+  SLIME_STEEL: פלדת רפש
+  SMITHIUM: סמיתיום
+  SOLDER: בדיל הלחמה
+  STAINLESS_STEEL: פלדת אל-חלד
+  STAR_DUST: אבק כוכבים
+  STEEL: פלדה
+  STRING: חוט
+  TESSERACTING_MATERIAL: חומר טסרקטי
+  THORIUM: תוריום
+  TIN: בדיל
+  TIN_SINGULARITY: סינגולריות בדיל
+  TITANIUM: טיטניום
+  TWISTED_VINE: גפן מפותלת
+  ULTIMANINIUM: אולטימניניום
+  UNPATENTABLIUM: אנפטנטבליום
+  VEX_GEM: אבן חן של ווקס
+  VINE: גפן
+  VOID: תהום
+  WARPED_ROOT: שורש מעוות
+  WEEPING_VINE: גפן בוכייה
+  ZINC: אבץ
+  ZINC_SINGULARITY: סינגולריות אבץ
+messages:
+  smeltery-incomplete: כור ההיתוך הזה אינו גמור - השלימו את ה-3x3 האנכי עם 6 בלוקים של לבנה צרובה, מיכל צרוב וזרבובית.
+modifiers:
+  DIAMOND: יהלום
+  EMERALD: אזמרגד
+  LAPIS_LAZULI: לפיס לזולי
+  MOD_PLATE: לוח שדרוג
+  QUARTZ: קוורץ
+  REDSTONE: אבן אדומה
+part-types:
+  BINDING: איגוד
+  GAMBESON: גמבזון
+  HEAD_AXE: ראש גרזן
+  HEAD_HOE: ראש מעדר
+  HEAD_PICK: ראש מכוש
+  HEAD_SHOVEL: ראש את חפירה
+  HEAD_SWORD: להב חרב
+  LINKS: חוליות שריון
+  PLATE_BOOTS: לוחות מגפיים
+  PLATE_CHESTPLATE: לוחות שריון חזה
+  PLATE_HELMET: לוחות קסדה
+  PLATE_LEGGINGS: לוחות מכנסי שריון
+  REPAIR: ערכת תיקון
+  ROD: מוט כלי
+tool-types:
+  AXE: גרזן
+  HOE: מעדר
+  PICK: מכוש
+  PICKAXE: מכוש
+  SHOVEL: את חפירה
+  SWORD: חרב

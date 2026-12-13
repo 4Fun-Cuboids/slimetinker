@@ -10,9 +10,6 @@ import io.github.sefiraat.slimetinker.items.workstations.tooltable.DummyToolTabl
 import io.github.sefiraat.slimetinker.utils.Ids;
 import io.github.sefiraat.slimetinker.utils.MaterialCompat;
 import io.github.sefiraat.slimetinker.utils.SkullTextures;
-import io.github.sefiraat.slimetinker.utils.ThemeUtils;
-import io.github.sefiraat.slimetinker.utils.enums.ThemeItemType;
-import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItem;
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItemStack;
 import io.github.thebusybiscuit.slimefun5.implementation.items.blocks.UnplaceableBlock;
 import io.github.thebusybiscuit.slimefun5.libraries.xseries.XMaterial;
@@ -41,254 +38,66 @@ public final class Guide {
     public static final int LEVEL_ARMOUR_IRON = 6;
     public static final int LEVEL_ARMOUR_CHAIN = 3;
 
-    public static final SlimefunItemStack TOOL_SHOVEL_DUMMY = ThemeUtils.themedItemStack(
-        "TOOL_SHOVEL_DUMMY",
-        MaterialCompat.safe(XMaterial.STONE_SHOVEL),
-        ThemeItemType.TOOL,
-        "Tinker's Shovel",
-        ThemeUtils.PASSIVE + "A shovel formed of three parts.",
-        ThemeUtils.PASSIVE + "Tinker's tools can level up and be",
-        ThemeUtils.PASSIVE + "given extra properties and modifiers."
-    );
+    public static final SlimefunItemStack TOOL_SHOVEL_ENTRY = new BaseItem("TOOL_SHOVEL_ENTRY", MaterialCompat.safe(XMaterial.STONE_SHOVEL));
 
-    public static final SlimefunItemStack TOOL_PICKAXE_DUMMY = ThemeUtils.themedItemStack(
-        "TOOL_PICKAXE_DUMMY",
-        MaterialCompat.safe(XMaterial.STONE_PICKAXE),
-        ThemeItemType.TOOL,
-        "Tinker's Pickaxe",
-        ThemeUtils.PASSIVE + "A pickaxe formed of three parts.",
-        ThemeUtils.PASSIVE + "Tinker's tools can level up and be",
-        ThemeUtils.PASSIVE + "given extra properties and modifiers."
-    );
+    public static final SlimefunItemStack TOOL_PICKAXE_ENTRY = new BaseItem("TOOL_PICKAXE_ENTRY", MaterialCompat.safe(XMaterial.STONE_PICKAXE));
 
-    public static final SlimefunItemStack TOOL_AXE_DUMMY = ThemeUtils.themedItemStack(
-        "TOOL_AXE_DUMMY",
-        MaterialCompat.safe(XMaterial.STONE_AXE),
-        ThemeItemType.TOOL,
-        "Tinker's Axe",
-        ThemeUtils.PASSIVE + "An axe formed of three parts.",
-        ThemeUtils.PASSIVE + "Tinker's tools can level up and be",
-        ThemeUtils.PASSIVE + "given extra properties and modifiers."
-    );
+    public static final SlimefunItemStack TOOL_AXE_ENTRY = new BaseItem("TOOL_AXE_ENTRY", MaterialCompat.safe(XMaterial.STONE_AXE));
 
-    public static final SlimefunItemStack TOOL_HOE_DUMMY = ThemeUtils.themedItemStack(
-        "TOOL_HOE_DUMMY",
-        MaterialCompat.safe(XMaterial.STONE_HOE),
-        ThemeItemType.TOOL,
-        "Tinker's Hoe",
-        ThemeUtils.PASSIVE + "A hoe formed of three parts.",
-        ThemeUtils.PASSIVE + "Tinker's tools can level up and be",
-        ThemeUtils.PASSIVE + "given extra properties and modifiers."
-    );
+    public static final SlimefunItemStack TOOL_HOE_ENTRY = new BaseItem("TOOL_HOE_ENTRY", MaterialCompat.safe(XMaterial.STONE_HOE));
 
-    public static final SlimefunItemStack TOOL_SWORD_DUMMY = ThemeUtils.themedItemStack(
-        "TOOL_SWORD_DUMMY",
-        MaterialCompat.safe(XMaterial.STONE_SWORD),
-        ThemeItemType.TOOL,
-        "Tinker's Sword",
-        ThemeUtils.PASSIVE + "A sword formed of three parts.",
-        ThemeUtils.PASSIVE + "Tinker's tools can level up and be",
-        ThemeUtils.PASSIVE + "given extra properties and modifiers."
-    );
+    public static final SlimefunItemStack TOOL_SWORD_ENTRY = new BaseItem("TOOL_SWORD_ENTRY", MaterialCompat.safe(XMaterial.STONE_SWORD));
 
-    public static final SlimefunItemStack ARMOUR_HELMET_DUMMY = ThemeUtils.themedItemStack(
-        "ARMOUR_HELMET_DUMMY",
-        MaterialCompat.safe(XMaterial.LEATHER_HELMET),
-        ThemeItemType.ARMOUR,
-        "Tinker's Helmet",
-        ThemeUtils.PASSIVE + "A helmet formed of three parts.",
-        ThemeUtils.PASSIVE + "Tinker's armour can level up and be",
-        ThemeUtils.PASSIVE + "given extra properties and modifiers.",
-        ThemeUtils.PASSIVE + "When broken it's unequipped.",
-        ThemeUtils.WARNING + "If there's no room in your inventory",
-        ThemeUtils.WARNING + "then the item drops on the floor"
-    );
+    public static final SlimefunItemStack ARMOUR_HELMET_ENTRY = new BaseItem("ARMOUR_HELMET_ENTRY", MaterialCompat.safe(XMaterial.LEATHER_HELMET));
 
-    public static final SlimefunItemStack ARMOUR_CHESTPLATE_DUMMY = ThemeUtils.themedItemStack(
-        "ARMOUR_CHESTPLATE_DUMMY",
-        MaterialCompat.safe(XMaterial.LEATHER_CHESTPLATE),
-        ThemeItemType.ARMOUR,
-        "Tinker's Chestplate",
-        ThemeUtils.PASSIVE + "A chestplate formed of three parts.",
-        ThemeUtils.PASSIVE + "Tinker's armour can level up and be",
-        ThemeUtils.PASSIVE + "given extra properties and modifiers.",
-        ThemeUtils.PASSIVE + "When broken it's unequipped.",
-        ThemeUtils.WARNING + "If there's no room in your inventory",
-        ThemeUtils.WARNING + "then the item drops on the floor"
-    );
+    public static final SlimefunItemStack ARMOUR_CHESTPLATE_ENTRY = new BaseItem("ARMOUR_CHESTPLATE_ENTRY", MaterialCompat.safe(XMaterial.LEATHER_CHESTPLATE));
 
-    public static final SlimefunItemStack ARMOUR_LEGGINGS_DUMMY = ThemeUtils.themedItemStack(
-        "ARMOUR_LEGGINGS_DUMMY",
-        MaterialCompat.safe(XMaterial.LEATHER_LEGGINGS),
-        ThemeItemType.ARMOUR,
-        "Tinker's Leggings",
-        ThemeUtils.PASSIVE + "A pair of leggings formed of three parts.",
-        ThemeUtils.PASSIVE + "Tinker's armour can level up and be",
-        ThemeUtils.PASSIVE + "given extra properties and modifiers.",
-        ThemeUtils.PASSIVE + "When broken it's unequipped.",
-        ThemeUtils.WARNING + "If there's no room in your inventory",
-        ThemeUtils.WARNING + "then the item drops on the floor"
-    );
+    public static final SlimefunItemStack ARMOUR_LEGGINGS_ENTRY = new BaseItem("ARMOUR_LEGGINGS_ENTRY", MaterialCompat.safe(XMaterial.LEATHER_LEGGINGS));
 
-    public static final SlimefunItemStack ARMOUR_BOOTS_DUMMY = ThemeUtils.themedItemStack(
-        "ARMOUR_BOOTS_DUMMY",
-        MaterialCompat.safe(XMaterial.LEATHER_BOOTS),
-        ThemeItemType.ARMOUR,
-        "Tinker's Boots",
-        ThemeUtils.PASSIVE + "A pair of boots formed of three parts.",
-        ThemeUtils.PASSIVE + "Tinker's armour can level up and be",
-        ThemeUtils.PASSIVE + "given extra properties and modifiers.",
-        ThemeUtils.PASSIVE + "When broken it's unequipped.",
-        ThemeUtils.WARNING + "If there's no room in your inventory",
-        ThemeUtils.WARNING + "then the item drops on the floor"
-    );
+    public static final SlimefunItemStack ARMOUR_BOOTS_ENTRY = new BaseItem("ARMOUR_BOOTS_ENTRY", MaterialCompat.safe(XMaterial.LEATHER_BOOTS));
 
-    public static final SlimefunItemStack TOOL_AXE = ThemeUtils.themedItemStack(
-        "TOOL_AXE",
-        SkullTextures.PART_AXE_HEAD,
-        ThemeItemType.PART,
-        DESC_ERROR,
-        ThemeUtils.PASSIVE + DESC_ERROR
-    );
+    public static final SlimefunItemStack TOOL_AXE = new BaseItem("TOOL_AXE", SkullTextures.PART_AXE_HEAD);
 
-    public static final SlimefunItemStack TOOL_HOE = ThemeUtils.themedItemStack(
-        "TOOL_HOE",
-        SkullTextures.PART_HOE_HEAD,
-        ThemeItemType.PART,
-        DESC_ERROR,
-        ThemeUtils.PASSIVE + DESC_ERROR
-    );
+    public static final SlimefunItemStack TOOL_HOE = new BaseItem("TOOL_HOE", SkullTextures.PART_HOE_HEAD);
 
-    public static final SlimefunItemStack TOOL_PICKAXE = ThemeUtils.themedItemStack(
-        "TOOL_PICKAXE",
-        SkullTextures.PART_PICKAXE_HEAD,
-        ThemeItemType.PART,
-        DESC_ERROR,
-        ThemeUtils.PASSIVE + DESC_ERROR
-    );
+    public static final SlimefunItemStack TOOL_PICKAXE = new BaseItem("TOOL_PICKAXE", SkullTextures.PART_PICKAXE_HEAD);
 
-    public static final SlimefunItemStack TOOL_SHOVEL = ThemeUtils.themedItemStack(
-        "TOOL_SHOVEL",
-        SkullTextures.PART_SHOVEL_HEAD,
-        ThemeItemType.PART,
-        DESC_ERROR,
-        ThemeUtils.PASSIVE + DESC_ERROR
-    );
+    public static final SlimefunItemStack TOOL_SHOVEL = new BaseItem("TOOL_SHOVEL", SkullTextures.PART_SHOVEL_HEAD);
 
-    public static final SlimefunItemStack TOOL_SWORD = ThemeUtils.themedItemStack(
-        "TOOL_SWORD",
-        SkullTextures.PART_SWORD_BLADE,
-        ThemeItemType.PART,
-        DESC_ERROR,
-        ThemeUtils.PASSIVE + DESC_ERROR
-    );
+    public static final SlimefunItemStack TOOL_SWORD = new BaseItem("TOOL_SWORD", SkullTextures.PART_SWORD_BLADE);
 
-    public static final SlimefunItemStack TOOL_AXE_EXP = ThemeUtils.themedItemStack(
-        "TOOL_AXE_EXP",
-        SkullTextures.PART_AXE_HEAD,
-        ThemeItemType.PART,
-        DESC_ERROR,
-        ThemeUtils.PASSIVE + DESC_ERROR
-    );
+    public static final SlimefunItemStack TOOL_AXE_EXP = new BaseItem("TOOL_AXE_EXP", SkullTextures.PART_AXE_HEAD);
 
-    public static final SlimefunItemStack TOOL_HOE_EXP = ThemeUtils.themedItemStack(
-        "TOOL_HOE_EXP",
-        SkullTextures.PART_HOE_HEAD,
-        ThemeItemType.PART,
-        DESC_ERROR,
-        ThemeUtils.PASSIVE + DESC_ERROR
-    );
+    public static final SlimefunItemStack TOOL_HOE_EXP = new BaseItem("TOOL_HOE_EXP", SkullTextures.PART_HOE_HEAD);
 
-    public static final SlimefunItemStack TOOL_PICKAXE_EXP = ThemeUtils.themedItemStack(
-        "TOOL_PICKAXE_EXP",
-        SkullTextures.PART_PICKAXE_HEAD,
-        ThemeItemType.PART,
-        DESC_ERROR,
-        ThemeUtils.PASSIVE + DESC_ERROR
-    );
+    public static final SlimefunItemStack TOOL_PICKAXE_EXP = new BaseItem("TOOL_PICKAXE_EXP", SkullTextures.PART_PICKAXE_HEAD);
 
-    public static final SlimefunItemStack TOOL_SHOVEL_EXP = ThemeUtils.themedItemStack(
-        "TOOL_SHOVEL_EXP",
-        SkullTextures.PART_SHOVEL_HEAD,
-        ThemeItemType.PART,
-        DESC_ERROR,
-        ThemeUtils.PASSIVE + DESC_ERROR
-    );
+    public static final SlimefunItemStack TOOL_SHOVEL_EXP = new BaseItem("TOOL_SHOVEL_EXP", SkullTextures.PART_SHOVEL_HEAD);
 
-    public static final SlimefunItemStack TOOL_SWORD_EXP = ThemeUtils.themedItemStack(
-        "TOOL_SWORD_EXP",
-        SkullTextures.PART_SWORD_BLADE,
-        ThemeItemType.PART,
-        DESC_ERROR,
-        ThemeUtils.PASSIVE + DESC_ERROR
-    );
+    public static final SlimefunItemStack TOOL_SWORD_EXP = new BaseItem("TOOL_SWORD_EXP", SkullTextures.PART_SWORD_BLADE);
 
-    public static final SlimefunItemStack ARMOUR_HELM = ThemeUtils.themedItemStack(
-        "ARMOUR_HELM",
-        SkullTextures.PART_HELM_PLATES,
-        ThemeItemType.PART,
-        DESC_ERROR,
-        ThemeUtils.PASSIVE + DESC_ERROR
-    );
+    public static final SlimefunItemStack ARMOUR_HELM = new BaseItem("ARMOUR_HELM", SkullTextures.PART_HELM_PLATES);
 
-    public static final SlimefunItemStack ARMOUR_CHESTPLATE = ThemeUtils.themedItemStack(
-        "ARMOUR_CHESTPLATE",
-        SkullTextures.PART_CHEST_PLATES,
-        ThemeItemType.PART,
-        DESC_ERROR,
-        ThemeUtils.PASSIVE + DESC_ERROR
-    );
+    public static final SlimefunItemStack ARMOUR_CHESTPLATE = new BaseItem("ARMOUR_CHESTPLATE", SkullTextures.PART_CHEST_PLATES);
 
-    public static final SlimefunItemStack ARMOUR_LEGGINGS = ThemeUtils.themedItemStack(
-        "ARMOUR_LEGGINGS",
-        SkullTextures.PART_LEG_PLATES,
-        ThemeItemType.PART,
-        DESC_ERROR,
-        ThemeUtils.PASSIVE + DESC_ERROR
-    );
+    public static final SlimefunItemStack ARMOUR_LEGGINGS = new BaseItem("ARMOUR_LEGGINGS", SkullTextures.PART_LEG_PLATES);
 
-    public static final SlimefunItemStack ARMOUR_BOOTS = ThemeUtils.themedItemStack(
-        "ARMOUR_BOOTS",
-        SkullTextures.PART_BOOTS_PLATES,
-        ThemeItemType.PART,
-        DESC_ERROR,
-        ThemeUtils.PASSIVE + DESC_ERROR
-    );
+    public static final SlimefunItemStack ARMOUR_BOOTS = new BaseItem("ARMOUR_BOOTS", SkullTextures.PART_BOOTS_PLATES);
 
-    public static final SlimefunItemStack TOOL_INFO = ThemeUtils.themedItemStack(
-        "TOOL_INFO",
-        SkullTextures.INFO,
-        ThemeItemType.INFO,
-        "Tinker's Tools Info",
-        ThemeUtils.PASSIVE + "Tinker's tools start at Stone. As you",
-        ThemeUtils.PASSIVE + "level the tools up, they will promote",
-        ThemeUtils.PASSIVE + "through Gold > Iron > Diamond > Netherite."
-    );
-
-    public static final SlimefunItemStack ARMOUR_INFO = ThemeUtils.themedItemStack(
-        "ARMOUR_INFO",
-        SkullTextures.INFO,
-        ThemeItemType.INFO,
-        "Tinker's Armour Info",
-        ThemeUtils.PASSIVE + "Tinker's armour starts at Leather. As you",
-        ThemeUtils.PASSIVE + "level the pieces up, they will promote",
-        ThemeUtils.PASSIVE + "through Chain > Iron > Diamond > Netherite."
-    );
-
-    public static final ToolTemplate SHOVEL = new ToolTemplate(ItemGroups.DUMMY, TOOL_SHOVEL, DummyToolTable.TYPE, new ItemStack[9], Ids.SHOVEL);
-    public static final ToolTemplate PICKAXE = new ToolTemplate(ItemGroups.DUMMY, TOOL_PICKAXE, DummyToolTable.TYPE, new ItemStack[9], Ids.PICKAXE);
-    public static final ToolTemplate AXE = new ToolTemplate(ItemGroups.DUMMY, TOOL_AXE, DummyToolTable.TYPE, new ItemStack[9], Ids.AXE);
-    public static final ToolTemplate HOE = new ToolTemplate(ItemGroups.DUMMY, TOOL_HOE, DummyToolTable.TYPE, new ItemStack[9], Ids.HOE);
-    public static final ToolTemplate SWORD = new ToolTemplate(ItemGroups.DUMMY, TOOL_SWORD, DummyToolTable.TYPE, new ItemStack[9], Ids.SWORD);
-    public static final ToolTemplateExplosive EXP_SHOVEL = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_SHOVEL_EXP, DummyToolTable.TYPE, new ItemStack[9], Ids.SHOVEL);
-    public static final ToolTemplateExplosive EXP_PICKAXE = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_PICKAXE_EXP, DummyToolTable.TYPE, new ItemStack[9], Ids.PICKAXE);
-    public static final ToolTemplateExplosive EXP_AXE = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_AXE_EXP, DummyToolTable.TYPE, new ItemStack[9], Ids.AXE);
-    public static final ToolTemplateExplosive EXP_HOE = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_HOE_EXP, DummyToolTable.TYPE, new ItemStack[9], Ids.HOE);
-    public static final ToolTemplateExplosive EXP_SWORD = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_SWORD_EXP, DummyToolTable.TYPE, new ItemStack[9], Ids.SWORD);
-    public static final ArmourTemplate HELM = new ArmourTemplate(ItemGroups.DUMMY, ARMOUR_HELM, DummyArmourTable.TYPE, new ItemStack[9], Ids.HELMET);
-    public static final ArmourTemplate CHEST = new ArmourTemplate(ItemGroups.DUMMY, ARMOUR_CHESTPLATE, DummyArmourTable.TYPE, new ItemStack[9], Ids.CHESTPLATE);
-    public static final ArmourTemplate LEG = new ArmourTemplate(ItemGroups.DUMMY, ARMOUR_LEGGINGS, DummyArmourTable.TYPE, new ItemStack[9], Ids.LEGGINGS);
-    public static final ArmourTemplate BOOT = new ArmourTemplate(ItemGroups.DUMMY, ARMOUR_BOOTS, DummyArmourTable.TYPE, new ItemStack[9], Ids.BOOTS);
+    public static final ToolTemplate SHOVEL = new ToolTemplate(ItemGroups.DUMMY, TOOL_SHOVEL, DummyToolTable.TYPE, new ItemStack[9]);
+    public static final ToolTemplate PICKAXE = new ToolTemplate(ItemGroups.DUMMY, TOOL_PICKAXE, DummyToolTable.TYPE, new ItemStack[9]);
+    public static final ToolTemplate AXE = new ToolTemplate(ItemGroups.DUMMY, TOOL_AXE, DummyToolTable.TYPE, new ItemStack[9]);
+    public static final ToolTemplate HOE = new ToolTemplate(ItemGroups.DUMMY, TOOL_HOE, DummyToolTable.TYPE, new ItemStack[9]);
+    public static final ToolTemplate SWORD = new ToolTemplate(ItemGroups.DUMMY, TOOL_SWORD, DummyToolTable.TYPE, new ItemStack[9]);
+    public static final ToolTemplateExplosive EXP_SHOVEL = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_SHOVEL_EXP, DummyToolTable.TYPE, new ItemStack[9]);
+    public static final ToolTemplateExplosive EXP_PICKAXE = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_PICKAXE_EXP, DummyToolTable.TYPE, new ItemStack[9]);
+    public static final ToolTemplateExplosive EXP_AXE = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_AXE_EXP, DummyToolTable.TYPE, new ItemStack[9]);
+    public static final ToolTemplateExplosive EXP_HOE = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_HOE_EXP, DummyToolTable.TYPE, new ItemStack[9]);
+    public static final ToolTemplateExplosive EXP_SWORD = new ToolTemplateExplosive(ItemGroups.DUMMY, TOOL_SWORD_EXP, DummyToolTable.TYPE, new ItemStack[9]);
+    public static final ArmourTemplate HELM = new ArmourTemplate(ItemGroups.DUMMY, ARMOUR_HELM, DummyArmourTable.TYPE, new ItemStack[9]);
+    public static final ArmourTemplate CHEST = new ArmourTemplate(ItemGroups.DUMMY, ARMOUR_CHESTPLATE, DummyArmourTable.TYPE, new ItemStack[9]);
+    public static final ArmourTemplate LEG = new ArmourTemplate(ItemGroups.DUMMY, ARMOUR_LEGGINGS, DummyArmourTable.TYPE, new ItemStack[9]);
+    public static final ArmourTemplate BOOT = new ArmourTemplate(ItemGroups.DUMMY, ARMOUR_BOOTS, DummyArmourTable.TYPE, new ItemStack[9]);
 
     private static final Map<String, Map<Integer, Material>> GROWTH_MAP = new HashMap<>();
 
@@ -405,35 +214,32 @@ public final class Guide {
     }
 
     public static void set(SlimeTinker p) {
-        new UnplaceableBlock(ItemGroups.TOOLS, TOOL_INFO, DummyToolTable.TYPE, new ItemStack[9]).register(p);
-        new UnplaceableBlock(ItemGroups.TOOLS, TOOL_SHOVEL_DUMMY, DummyToolTable.TYPE, getDummyToolRecipe(Parts.PART_SHOVEL_HEAD_DUMMY.item())).register(p);
-        new UnplaceableBlock(ItemGroups.TOOLS, TOOL_PICKAXE_DUMMY, DummyToolTable.TYPE, getDummyToolRecipe(Parts.PART_PICKAXE_HEAD_DUMMY.item())).register(p);
-        new UnplaceableBlock(ItemGroups.TOOLS, TOOL_AXE_DUMMY, DummyToolTable.TYPE, getDummyToolRecipe(Parts.PART_AXE_HEAD_DUMMY.item())).register(p);
-        new UnplaceableBlock(ItemGroups.TOOLS, TOOL_HOE_DUMMY, DummyToolTable.TYPE, getDummyToolRecipe(Parts.PART_HOE_HEAD_DUMMY.item())).register(p);
-        new UnplaceableBlock(ItemGroups.TOOLS, TOOL_SWORD_DUMMY, DummyToolTable.TYPE, getDummyToolRecipe(Parts.PART_SWORD_BLADE_DUMMY.item())).register(p);
+        new UnplaceableBlock(ItemGroups.TOOLS, TOOL_SHOVEL_ENTRY, DummyToolTable.TYPE, getDummyToolRecipe(Parts.PART_SHOVEL_HEAD_DUMMY.item())).register(p);
+        new UnplaceableBlock(ItemGroups.TOOLS, TOOL_PICKAXE_ENTRY, DummyToolTable.TYPE, getDummyToolRecipe(Parts.PART_PICKAXE_HEAD_DUMMY.item())).register(p);
+        new UnplaceableBlock(ItemGroups.TOOLS, TOOL_AXE_ENTRY, DummyToolTable.TYPE, getDummyToolRecipe(Parts.PART_AXE_HEAD_DUMMY.item())).register(p);
+        new UnplaceableBlock(ItemGroups.TOOLS, TOOL_HOE_ENTRY, DummyToolTable.TYPE, getDummyToolRecipe(Parts.PART_HOE_HEAD_DUMMY.item())).register(p);
+        new UnplaceableBlock(ItemGroups.TOOLS, TOOL_SWORD_ENTRY, DummyToolTable.TYPE, getDummyToolRecipe(Parts.PART_SWORD_BLADE_DUMMY.item())).register(p);
 
-        new UnplaceableBlock(ItemGroups.ARMOUR, ARMOUR_INFO, DummyArmourTable.TYPE, new ItemStack[9]).register(p);
-        new UnplaceableBlock(ItemGroups.ARMOUR, ARMOUR_HELMET_DUMMY, DummyArmourTable.TYPE, getDummyArmourRecipe(Parts.PART_HELM_PLATE_DUMMY.item())).register(p);
-        new UnplaceableBlock(ItemGroups.ARMOUR, ARMOUR_CHESTPLATE_DUMMY, DummyArmourTable.TYPE, getDummyArmourRecipe(Parts.PART_CHEST_PLATE_DUMMY.item())).register(p);
-        new UnplaceableBlock(ItemGroups.ARMOUR, ARMOUR_LEGGINGS_DUMMY, DummyArmourTable.TYPE, getDummyArmourRecipe(Parts.PART_LEG_PLATE_DUMMY.item())).register(p);
-        new UnplaceableBlock(ItemGroups.ARMOUR, ARMOUR_BOOTS_DUMMY, DummyArmourTable.TYPE, getDummyArmourRecipe(Parts.PART_BOOT_PLATE_DUMMY.item())).register(p);
+        new UnplaceableBlock(ItemGroups.ARMOUR, ARMOUR_HELMET_ENTRY, DummyArmourTable.TYPE, getDummyArmourRecipe(Parts.PART_HELM_PLATE_DUMMY.item())).register(p);
+        new UnplaceableBlock(ItemGroups.ARMOUR, ARMOUR_CHESTPLATE_ENTRY, DummyArmourTable.TYPE, getDummyArmourRecipe(Parts.PART_CHEST_PLATE_DUMMY.item())).register(p);
+        new UnplaceableBlock(ItemGroups.ARMOUR, ARMOUR_LEGGINGS_ENTRY, DummyArmourTable.TYPE, getDummyArmourRecipe(Parts.PART_LEG_PLATE_DUMMY.item())).register(p);
+        new UnplaceableBlock(ItemGroups.ARMOUR, ARMOUR_BOOTS_ENTRY, DummyArmourTable.TYPE, getDummyArmourRecipe(Parts.PART_BOOT_PLATE_DUMMY.item())).register(p);
 
-        // Runtime templates — guide uses *_DUMMY entries above; hide these from Misc fallback.
-        registerHidden(SHOVEL, p);
-        registerHidden(PICKAXE, p);
-        registerHidden(AXE, p);
-        registerHidden(HOE, p);
-        registerHidden(SWORD, p);
-        registerHidden(EXP_SHOVEL, p);
-        registerHidden(EXP_PICKAXE, p);
-        registerHidden(EXP_AXE, p);
-        registerHidden(EXP_HOE, p);
-        registerHidden(EXP_SWORD, p);
+        SHOVEL.register(p);
+        PICKAXE.register(p);
+        AXE.register(p);
+        HOE.register(p);
+        SWORD.register(p);
+        EXP_SHOVEL.register(p);
+        EXP_PICKAXE.register(p);
+        EXP_AXE.register(p);
+        EXP_HOE.register(p);
+        EXP_SWORD.register(p);
 
-        registerHidden(HELM, p);
-        registerHidden(CHEST, p);
-        registerHidden(LEG, p);
-        registerHidden(BOOT, p);
+        HELM.register(p);
+        CHEST.register(p);
+        LEG.register(p);
+        BOOT.register(p);
 
         GROWTH_MAP.put(Ids.SHOVEL, getShovelMap());
         GROWTH_MAP.put(Ids.PICKAXE, getPickaxeMap());
@@ -445,17 +251,6 @@ public final class Guide {
         GROWTH_MAP.put(Ids.CHESTPLATE, getChestplateMap());
         GROWTH_MAP.put(Ids.LEGGINGS, getLeggingsMap());
         GROWTH_MAP.put(Ids.BOOTS, getBootsMap());
-    }
-
-    /**
-     * Hides a runtime-only template from the guide. {@link SlimefunItem#register} re-reads
-     * {@code hide-in-guide} from Items.yml, so an entry written while the item was still visible
-     * would un-hide it; hiding again after registering keeps the stored value from overriding this.
-     */
-    private static void registerHidden(SlimefunItem item, SlimeTinker p) {
-        item.setHidden(true); // default written to Items.yml on a fresh server
-        item.register(p);
-        item.setHidden(true); // overrides a stale "hide-in-guide: false" from earlier builds
     }
 }
 

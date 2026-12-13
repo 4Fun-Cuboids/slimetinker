@@ -21,6 +21,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import javax.annotation.Nonnull;
 import java.util.concurrent.ThreadLocalRandom;
+import io.github.sefiraat.slimetinker.i18n.Messages;
 
 public class RepairBench extends MenuBlock {
 
@@ -39,30 +40,21 @@ public class RepairBench extends MenuBlock {
         ItemStack item = blockMenu.getItemInSlot(INPUT_TOOL);
         ItemStack kit = blockMenu.getItemInSlot(INPUT_KIT);
 
-        // No item dummy!
         if (item == null) {
-            player.sendMessage(ThemeUtils.WARNING + "Input a item into the first slot.");
+            Messages.send(player, ThemeUtils.WARNING, "repair.input-item", "Input a item into the first slot.");
             return;
         }
 
-        // Still no item, nice try
         if (!ItemUtils.isTool(item) && !ItemUtils.isArmour(item)) {
-            player.sendMessage(ThemeUtils.WARNING + "The item in the first slot isn't a Tinker's item.");
+            Messages.send(player, ThemeUtils.WARNING, "repair.not-tinkers-item", "The item in the first slot isn't a Tinker's item.");
             return;
         }
 
-        if (item.getItemMeta() instanceof Damageable damageable && damageable.getDamage() == 0) {
-            player.sendMessage(ThemeUtils.WARNING + "This item is not damaged.");
-            return;
-        }
-
-        // No kit!
         if (kit == null || !RepairkitTemplate.isRepairKit(kit)) {
-            player.sendMessage(ThemeUtils.WARNING + "Input a repair kit into the second slot.");
+            Messages.send(player, ThemeUtils.WARNING, "repair.input-kit", "Input a repair kit into the second slot.");
             return;
         }
 
-        // All items present, are they correct?
         String toolMaterial = ItemUtils.getToolMaterial(item);
         String armourMaterial = ItemUtils.getArmourMaterial(item);
         String partMaterial = ItemUtils.getPartMaterial(kit);
@@ -73,21 +65,21 @@ public class RepairBench extends MenuBlock {
 
             repairItemStack(newItem, fixAll);
             if (!blockMenu.fits(newItem, OUTPUT_SLOT)) {
-                player.sendMessage(ThemeUtils.WARNING + "Clear the output slot first");
+                Messages.send(player, ThemeUtils.WARNING, "modification.clear-output", "Clear the output slot first");
                 return;
             }
             blockMenu.pushItem(newItem, OUTPUT_SLOT);
-            blockMenu.getItemInSlot(INPUT_TOOL).setAmount(blockMenu.getItemInSlot(INPUT_TOOL).getAmount() - 1);
+            blockMenu.consumeItem(INPUT_TOOL);
 
             boolean freeFix = ItemUtils.repairBenchCraftsman(newItem) && ThreadLocalRandom.current().nextInt(1, 5) == 1;
 
             if (!freeFix) {
-                blockMenu.getItemInSlot(INPUT_KIT).setAmount(blockMenu.getItemInSlot(INPUT_KIT).getAmount() -1);
+                blockMenu.consumeItem(INPUT_KIT);
             } else {
-                player.sendMessage(ThemeUtils.SUCCESS + "Free repair!");
+                Messages.send(player, ThemeUtils.SUCCESS, "repair.free-repair", "Free repair!");
             }
         } else {
-            player.sendMessage(ThemeUtils.WARNING + "The kit type does not match the item material.");
+            Messages.send(player, ThemeUtils.WARNING, "repair.kit-mismatch", "The kit type does not match the item material.");
         }
     }
 

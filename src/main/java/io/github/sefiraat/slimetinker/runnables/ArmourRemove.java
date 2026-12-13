@@ -6,47 +6,45 @@ import io.github.sefiraat.slimetinker.utils.ThemeUtils;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+import java.util.function.Consumer;
+import io.github.sefiraat.slimetinker.i18n.Messages;
 
 public class ArmourRemove extends BukkitRunnable {
 
     @Override
     public void run() {
         for (Player player : SlimeTinker.getInstance().getServer().getOnlinePlayers()) {
-
-            ItemStack helmet = player.getInventory().getHelmet();
-            ItemStack chestplate = player.getInventory().getChestplate();
-            ItemStack leggings = player.getInventory().getLeggings();
-            ItemStack boots = player.getInventory().getBoots();
-
-            if (ItemUtils.isArmour(helmet) && ItemUtils.isTinkersBroken(helmet) && ItemUtils.doesUnequipWhenBroken(helmet)) {
-                unequip(player, helmet);
-            }
-            if (ItemUtils.isArmour(chestplate) && ItemUtils.isTinkersBroken(chestplate) && ItemUtils.doesUnequipWhenBroken(chestplate)) {
-                unequip(player, chestplate);
-            }
-            if (ItemUtils.isArmour(leggings) && ItemUtils.isTinkersBroken(leggings) && ItemUtils.doesUnequipWhenBroken(leggings)) {
-                unequip(player, leggings);
-            }
-            if (ItemUtils.isArmour(boots) && ItemUtils.isTinkersBroken(boots) && ItemUtils.doesUnequipWhenBroken(boots)) {
-                unequip(player, boots);
-            }
-
+            PlayerInventory inventory = player.getInventory();
+            unequipIfBroken(player, inventory.getHelmet(), inventory::setHelmet);
+            unequipIfBroken(player, inventory.getChestplate(), inventory::setChestplate);
+            unequipIfBroken(player, inventory.getLeggings(), inventory::setLeggings);
+            unequipIfBroken(player, inventory.getBoots(), inventory::setBoots);
         }
     }
 
-    private void unequip(@Nonnull Player player, @Nonnull ItemStack itemStack) {
+    /**
+     * @implNote Clears the armour slot through {@code equipSlot} rather than emptying the stack: on 1.8 to 1.10 a live
+     *           stack set to amount 0 stays equipped, so the broken piece was both worn and handed back (see core's
+     *           {@code InventoryCompat#consumeSlot}).
+     */
+    private void unequipIfBroken(@Nonnull Player player, @Nullable ItemStack itemStack, @Nonnull Consumer<ItemStack> equipSlot) {
+        if (!ItemUtils.isArmour(itemStack) || !ItemUtils.isTinkersBroken(itemStack) || !ItemUtils.doesUnequipWhenBroken(itemStack)) {
+            return;
+        }
         Inventory i = player.getInventory();
         ItemStack newItem = itemStack.clone();
-        itemStack.setAmount(0);
+        equipSlot.accept(null);
         if (i.firstEmpty() > -1) {
             i.addItem(newItem);
-            player.sendMessage(ThemeUtils.WARNING + "A piece of armour has broken! It's been placed in your inventory.");
+            Messages.send(player, ThemeUtils.WARNING, "armour.broken-stored", "A piece of armour has broken! It's been placed in your inventory.");
         } else {
             player.getWorld().dropItemNaturally(player.getLocation(), newItem);
-            player.sendMessage(ThemeUtils.WARNING + "A piece of armour has broken! You had no room for it and it has been dropped.");
+            Messages.send(player, ThemeUtils.WARNING, "armour.broken-dropped", "A piece of armour has broken! You had no room for it and it has been dropped.");
         }
     }
 }

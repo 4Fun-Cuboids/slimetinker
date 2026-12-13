@@ -25,6 +25,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import io.github.sefiraat.slimetinker.i18n.Messages;
 
 public final class TinkersSmelteryCache extends AbstractCache {
 
@@ -63,18 +64,17 @@ public final class TinkersSmelteryCache extends AbstractCache {
 
     public void input() {
         ItemStack input = blockMenu.getItemInSlot(TinkersSmeltery.INPUT_SLOT);
-        if (input == null) { // Null, no item - moving on!
+        if (input == null) {
             return;
         }
 
-        // Inputting Lava into the tank
         if (input.getType() == MaterialCompat.safe(XMaterial.LAVA_BUCKET)) {
             if (levelLava <= (LAVA_MAX - LAVA_PER_BUCKET) && blockMenu.fits(new ItemStack(MaterialCompat.safe(XMaterial.BUCKET)), TinkersSmeltery.OUTPUT_SLOT)) {
-                input.setAmount(input.getAmount() - 1);
+                blockMenu.consumeItem(TinkersSmeltery.INPUT_SLOT);
                 blockMenu.pushItem(new ItemStack(MaterialCompat.safe(XMaterial.BUCKET)), TinkersSmeltery.OUTPUT_SLOT);
                 levelLava += LAVA_PER_BUCKET;
             } else if (blockMenu.fits(new ItemStack(MaterialCompat.safe(XMaterial.LAVA_BUCKET)), TinkersSmeltery.OUTPUT_SLOT)) {
-                input.setAmount(input.getAmount() - 1);
+                blockMenu.consumeItem(TinkersSmeltery.INPUT_SLOT);
                 blockMenu.pushItem(new ItemStack(MaterialCompat.safe(XMaterial.LAVA_BUCKET)), TinkersSmeltery.OUTPUT_SLOT);
             }
             return;
@@ -89,7 +89,7 @@ public final class TinkersSmelteryCache extends AbstractCache {
 
         if (canFit(result.getAmount())) {
             addMetal(result);
-            input.setAmount(input.getAmount() - 1);
+            blockMenu.consumeItem(TinkersSmeltery.INPUT_SLOT);
             levelLava -= result.getAmount();
         }
     }
@@ -235,17 +235,15 @@ public final class TinkersSmelteryCache extends AbstractCache {
 
         ItemStack inputItem = blockMenu.getItemInSlot(TinkersSmeltery.CAST_SLOT);
 
-        // Cast item is null or not a cast
         if (inputItem == null || !SlimeTinker.getInstance().getCmManager().castingRecipes.containsKey(StackUtils.getIdOrType(inputItem))) {
-            player.sendMessage(ThemeUtils.WARNING + "Please input a valid cast before trying to pour metals.");
+            Messages.send(player, ThemeUtils.WARNING, "smeltery.need-cast", "Please input a valid cast before trying to pour metals.");
             return;
         }
 
         Optional<String> first = tankContent.keySet().stream().findFirst();
 
-        // No metals in the tank - cant pour
         if (!first.isPresent()) {
-            player.sendMessage(ThemeUtils.WARNING + "There isn't any metal to pour.");
+            Messages.send(player, ThemeUtils.WARNING, "smeltery.no-metal", "There isn't any metal to pour.");
             return;
         }
 
@@ -253,32 +251,28 @@ public final class TinkersSmelteryCache extends AbstractCache {
         TinkerMaterial tinkerMaterial = TinkerMaterialManager.getById(metalID);
         CastResult result = SlimeTinker.getInstance().getCmManager().castingRecipes.get(StackUtils.getIdOrType(inputItem));
 
-        // Cast valid, but this cast and metal combination doesn't work
         if (!result.getOutputs().containsKey(tinkerMaterial)) {
-            player.sendMessage(ThemeUtils.WARNING + "The selected metal cannot be shaped into the selected cast.");
+            Messages.send(player, ThemeUtils.WARNING, "smeltery.cannot-shape", "The selected metal cannot be shaped into the selected cast.");
             return;
         }
 
         ItemStack outputItem = result.getOutputs().get(tinkerMaterial).clone();
         int metalAmount = result.getAmount();
 
-        // Does not have enough metal to cats this specific item
         if (tankContent.get(metalID) < metalAmount) {
-            player.sendMessage(ThemeUtils.WARNING + "You do not have enough metal to fill this cast");
+            Messages.send(player, ThemeUtils.WARNING, "smeltery.not-enough-metal", "You do not have enough metal to fill this cast");
             return;
         }
 
-        // Lastly, can we fit the output?
         if (!blockMenu.fits(outputItem, TinkersSmeltery.OUTPUT_SLOT)) {
-            player.sendMessage(ThemeUtils.WARNING + "Please clear your casting table first");
+            Messages.send(player, ThemeUtils.WARNING, "smeltery.clear-casting-table", "Please clear your casting table first");
             return;
         }
 
-        // Finally, let's actually pour
         removeMetal(metalID, result.getAmount());
         blockMenu.pushItem(outputItem, TinkersSmeltery.OUTPUT_SLOT);
         if (result.isInputBurns()) {
-            inputItem.setAmount(inputItem.getAmount() - 1);
+            blockMenu.consumeItem(TinkersSmeltery.CAST_SLOT);
         }
     }
 

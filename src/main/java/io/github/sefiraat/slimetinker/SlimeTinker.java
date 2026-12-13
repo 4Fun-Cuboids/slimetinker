@@ -16,14 +16,16 @@ import io.github.thebusybiscuit.slimefun5.core.guide.wiki.WikiText;
 import io.github.thebusybiscuit.slimefun5.core.guide.wiki.WikiTopic;
 import io.github.thebusybiscuit.slimefun5.libraries.xseries.XMaterial;
 
+import io.github.sefiraat.slimetinker.i18n.TinkerItemResolver;
 import io.github.sefiraat.slimetinker.i18n.TinkerLang;
-import io.github.sefiraat.slimetinker.i18n.TinkerTranslationListener;
+import io.github.sefiraat.slimetinker.itemgroups.GuideCategoryListener;
 import io.github.sefiraat.slimetinker.itemgroups.ItemGroups;
 import io.github.sefiraat.slimetinker.items.Casts;
 import io.github.sefiraat.slimetinker.items.Dies;
 import io.github.sefiraat.slimetinker.items.Guide;
 import io.github.sefiraat.slimetinker.items.Materials;
 import io.github.sefiraat.slimetinker.items.Mods;
+import io.github.sefiraat.slimetinker.items.PartVariantGroups;
 import io.github.sefiraat.slimetinker.items.Parts;
 import io.github.sefiraat.slimetinker.items.Workstations;
 import io.github.sefiraat.slimetinker.items.tinkermaterials.TinkerMaterialManager;
@@ -33,11 +35,10 @@ import io.github.sefiraat.slimetinker.managers.DispatchManager;
 import io.github.sefiraat.slimetinker.managers.MemoryManager;
 import io.github.sefiraat.slimetinker.managers.TraitManager;
 import io.github.sefiraat.slimetinker.runnables.RunnableManager;
-import io.github.sefiraat.slimetinker.utils.Ids;
-import io.github.sefiraat.slimetinker.utils.Keys;
-import io.github.sefiraat.slimetinker.utils.ThemeUtils;
 import io.github.thebusybiscuit.slimefun5.api.SlimefunAddon;
 import io.github.thebusybiscuit.slimefun5.implementation.Slimefun;
+import io.github.thebusybiscuit.slimefun5.core.guide.widgets.GuideWidget;
+import io.github.thebusybiscuit.slimefun5.core.guide.wiki.WikiIndex;
 import io.github.thebusybiscuit.slimefun5.libraries.dough.updater.BlobBuildUpdater;
 
 import org.bukkit.plugin.java.JavaPlugin;
@@ -75,9 +76,7 @@ public class SlimeTinker extends JavaPlugin implements SlimefunAddon {
         
         instance = this;
 
-        getLogger().info("########################################");
-        getLogger().info("   Slime Tinker - Created by Sefiraat   ");
-        getLogger().info("########################################");
+        // Startup banner intentionally omitted: Slimefun core logs every installed addon uniformly.
 
         ItemGroups.set(this);
         Materials.set(this);
@@ -90,22 +89,16 @@ public class SlimeTinker extends JavaPlugin implements SlimefunAddon {
 
         traitManager = new TraitManager();
         tinkerMaterialManager = new TinkerMaterialManager();
+
+        // After the materials: a material only registers the parts its traits allow, so the groups can
+        // only be built once every per-material part item exists.
+        PartVariantGroups.set(this);
+
+        getServer().getPluginManager().registerEvents(new GuideCategoryListener(), this);
+
         runnableManager = new RunnableManager();
         dispatchManager = new DispatchManager();
         memoryManager = new MemoryManager();
-
-        // Boot self-check: cast-map parts must carry PART_CLASS or Tool Table will reject everything.
-        try {
-            org.bukkit.inventory.ItemStack sample = Parts.PICKAXE_HEAD.getStack("IRON", Ids.HEAD, Ids.PICKAXE, net.md_5.bungee.api.ChatColor.WHITE);
-            String sampleClass = io.github.sefiraat.slimetinker.compat.Pdc.getString(sample, Keys.PART_CLASS.toString());
-            if (Ids.HEAD.equals(sampleClass)) {
-                getLogger().info("PDC part tags OK (sample PART_CLASS=" + sampleClass + ", key=" + Keys.PART_CLASS + ")");
-            } else {
-                getLogger().severe("PDC part tags BROKEN — Tool Table will reject parts (PART_CLASS=" + sampleClass + ", key=" + Keys.PART_CLASS + ")");
-            }
-        } catch (Throwable t) {
-            getLogger().severe("PDC part tag self-check failed: " + t.getMessage());
-        }
 
         this.listenerManager = new ListenerManager(this, this.getServer().getPluginManager());
 
@@ -114,24 +107,45 @@ public class SlimeTinker extends JavaPlugin implements SlimefunAddon {
         }
 
         Slimefun.getItemTranslationService().registerTranslations(this);
+        Slimefun.getLocalization().registerItemGroupTranslations(this);
+        Slimefun.getAddonMessageService().registerTranslations(this);
         TinkerLang.load(this);
-        new TinkerTranslationListener(this);
-        // ItemTextResolver (SF 5.3+) — isolated hook so older SF still boots.
-        io.github.sefiraat.slimetinker.i18n.TinkerItemTextResolverHook.register(getLogger());
-        if (getConfig().getBoolean("dump-en-items", false)) {
-            String yaml = ThemeUtils.dumpCapturedEnglishYaml();
-            if (yaml != null) {
-                java.nio.file.Path out = getDataFolder().toPath().resolve("dump-en-items.yml");
-                try {
-                    java.nio.file.Files.createDirectories(out.getParent());
-                    java.nio.file.Files.writeString(out, yaml);
-                    getLogger().info("Dumped captured English item names to " + out);
-                } catch (Exception e) {
-                    getLogger().warning("Failed to dump en items: " + e.getMessage());
-                }
-            }
-        }
+        // Assembled tools/armour/parts are named+lored at runtime from their PDC, so they route through
+        // core's per-viewer packet layer via an item-aware resolver (replaces the old re-skin listener).
+        Slimefun.getItemTranslationService().registerResolver(new TinkerItemResolver());
+
         registerWiki();
+        registerGuideWidgets();
+    }
+
+    /**
+     * Puts this addon's reference material on the bottom row of its guide menu, replacing the info items
+     * that used to sit among the tools and armour as if they were craftable. The declared category is
+     * what also surfaces it in the categorized layout, which has no addon menu to hang it off.
+     */
+    private void registerGuideWidgets() {
+        registerGuideWidget("tools", "&bTinker's Tools Guide", XMaterial.DIAMOND_PICKAXE, 0);
+        registerGuideWidget("armor", "&bTinker's Armour Guide", XMaterial.DIAMOND_CHESTPLATE, 1);
+        registerGuideWidget("resources", "&bParts & Building Guide", XMaterial.ANVIL, 2);
+        registerGuideWidget("magic", "&bModifiers & Traits Guide", XMaterial.REDSTONE, 3);
+    }
+
+    /**
+     * One guide button per category this addon has items in, so a section only offers the pages that
+     * belong to it: the tools section should not open the armour and casting guides alongside them.
+     */
+    private void registerGuideWidget(String category, String name, XMaterial icon, int order) {
+        Slimefun.getGuideWidgets().register(new GuideWidget(
+            "slimetinker_guide_" + category,
+            name,
+            icon,
+            order,
+            GuideWidget.Position.BOTTOM,
+            (player, profile) -> WikiIndex.openAddonWiki(player, profile, getName(), category),
+            getName(),
+            category)
+            .setNameResolver(viewer -> Slimefun.getAddonMessageService()
+                .getMessage(viewer, this, "guide.widgets." + category, name)));
     }
 
     private void registerWiki() {
@@ -381,32 +395,23 @@ public class SlimeTinker extends JavaPlugin implements SlimefunAddon {
             "&7Used at the Repair Bench to restore the",
             "&7durability of a matching tool or armour piece."));
 
-        // Tools & armour info
-        wiki.set("TOOL_INFO", Arrays.asList(
-            "&7Tinker's tools start as Stone. As they gain",
-            "&7EXP they promote &eGold > Iron > Diamond >",
-            "&7Netherite&7, unlocking modifier slots as they go."));
-        wiki.set("ARMOUR_INFO", Arrays.asList(
-            "&7Tinker's armour starts as Leather and promotes",
-            "&7&eChain > Iron > Diamond > Netherite &7as it levels."));
-
         // Modifications
-        wiki.set("MOD_REDSTONE_DUMMY", Arrays.asList(
+        wiki.set("MOD_REDSTONE_ENTRY", Arrays.asList(
             "&7Grants the holder &eHaste &7matching the",
             "&7modification's level."));
-        wiki.set("MOD_LAPIS_DUMMY", Arrays.asList(
+        wiki.set("MOD_LAPIS_ENTRY", Arrays.asList(
             "&7Drops bonus items from blocks and kills,",
             "&7calculated after Fortune/Looting. +10% per level."));
-        wiki.set("MOD_QUARTZ_DUMMY", Arrays.asList(
+        wiki.set("MOD_QUARTZ_ENTRY", Arrays.asList(
             "&7Deals bonus damage on top of Sharpness and",
             "&7similar enchants. +20% per level."));
-        wiki.set("MOD_DIAMOND_DUMMY", Arrays.asList(
+        wiki.set("MOD_DIAMOND_ENTRY", Arrays.asList(
             "&7Reflects a share of damage taken back at the",
             "&7attacker. 10% per level."));
-        wiki.set("MOD_EMERALD_DUMMY", Arrays.asList(
+        wiki.set("MOD_EMERALD_ENTRY", Arrays.asList(
             "&7Grants bonus tool EXP per action: +1 for tools,",
             "&7+10% for weapons."));
-        wiki.set("MOD_PLATE_DUMMY", Arrays.asList(
+        wiki.set("MOD_PLATE_ENTRY", Arrays.asList(
             "&7Chance to skip durability damage. 10% per level;",
             "&7at Level 10 the tool becomes unbreakable."));
     }

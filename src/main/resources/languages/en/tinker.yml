@@ -129,6 +129,12 @@ part-types:
   LINKS: 'Mail Links'
   REPAIR: 'Repair Kit'
 lore:
+  added_by: 'Added by'
+  sponsored_by: 'Sponsored by'
+  part_desc_1: 'A tool part. Useless on its own but can'
+  part_desc_2: 'be made into something greater at the'
+  part_desc_3: 'Tinker''s table.'
+  part_material: 'Material : '
   head_abbrev: 'H: '
   binder_abbrev: 'B: '
   rod_abbrev: 'R: '
@@ -146,3 +152,5 @@ modifiers:
   DIAMOND: 'Diamond'
   EMERALD: 'Emerald'
   MOD_PLATE: 'Mod Plate'
+messages:
+  smeltery-incomplete: 'This smeltery is not finished - complete the vertical 3x3 with 6 Seared Brick Blocks, a Seared Tank and a Spout.'
